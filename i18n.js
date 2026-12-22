@@ -18,6 +18,14 @@ const EN = {
   'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.': 'Swipe toward a stone and release to jump.', 'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!': 'Swipe toward a stone and release to jump. Don’t linger: stones sink!', 'השיא שלך: {best}': 'Your best: {best}',
   'המשחק לא נטען. נסה לרענן את הדף.': 'The game did not load. Try refreshing the page.',
   'סובב את הטלפון לאורך': 'Turn your phone upright', 'התקנה למסך הבית': 'Add to home screen', 'להתקנה: לחץ על כפתור השיתוף של הדפדפן ואז ״הוסף למסך הבית״.': 'To install: tap your browser’s share button, then “Add to Home Screen”.',
+  // Menu, profile and achievements
+  'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מרוץ נגד בוט': 'Race a bot', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
+  'כמה רחוק תגיע? השיא שלך: {best}': 'How far can you get? Your best: {best}', 'ראשונים לאבן ה-30. ניצחונות: {n}': 'First to stone 30. Wins: {n}', 'שלום, {name}!': 'Hi, {name}!', 'ברוך הבא, נינג׳ה!': 'Welcome, ninja!',
+  'השם שלך': 'Your name', 'נינג׳ה': 'Ninja', 'צבע השבט': 'Clan colour', 'הנתונים שלי': 'My numbers', 'שיא': 'Best', 'משחקים': 'Runs', 'אבנים': 'Stones', 'מושלמות': 'Perfects', 'דרקונים': 'Dragons', 'בוסים': 'Bosses', 'מרוצים': 'Races', 'ניצחונות': 'Wins', 'מטבעות שנאספו': 'Coins earned',
+  'טירון': 'Rookie', 'לוחם': 'Warrior', 'מאסטר': 'Master', 'אגדה': 'Legend', 'השגת {n} מתוך {all}': '{n} of {all} unlocked', 'הישג: {name} (+{n} מטבעות)': 'Achievement: {name} (+{n} coins)',
+  'צעדים ראשונים': 'First steps', 'דרך ארוכה': 'The long road', 'נחת על {n} אבנים': 'Land on {n} stones', 'בול במרכז': 'Dead centre', 'בצע {n} נחיתות מושלמות': 'Make {n} perfect landings', 'מטפס': 'Climber', 'אגדת הנחל': 'River legend', 'הגע לשיא של {n} נקודות': 'Reach a record of {n} points',
+  'צייד דרקונים': 'Dragon hunter', 'נצח דרקון ראשון': 'Beat your first dragon', 'אימת הדרקונים': 'Dragon bane', 'נצח {n} דרקונים': 'Beat {n} dragons', 'מפיל בוסים': 'Boss breaker', 'נצח בוס ראשון': 'Beat your first boss', 'שליט העולמות': 'Ruler of worlds', 'נצח {n} בוסים': 'Beat {n} bosses', 'מטייל': 'Traveller', 'הגע לכל {n} העולמות': 'Reach all {n} worlds',
+  'ניצחון ראשון': 'First win', 'נצח את הבוט במרוץ': 'Beat the bot in a race', 'אלוף המרוצים': 'Race champion', 'נצח {n} מרוצים': 'Win {n} races', 'קנייה ראשונה': 'First purchase', 'קנה פריט בחנות': 'Buy something in the shop', 'אספן': 'Collector', 'קנה {n} פריטים בחנות': 'Buy {n} things in the shop',
   // Race
   'הבועה חסמה!': 'The bubble blocked it!', 'למים!': 'Splash!', 'מלכודת!': 'Trap set!', 'היריב נתקע במלכודת!': 'Your rival is stuck in your trap!', 'נתקעת במלכודת!': 'You are stuck in a trap!', 'קדימה!': 'Go!', 'נפגעת!': 'You were hit!',
   // Shop

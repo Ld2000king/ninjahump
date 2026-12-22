@@ -95,17 +95,26 @@ h1{margin:0 0 4px;font:italic 900 38px/1.15 'Dela Gothic One',Rubik,sans-serif}
 #panel p{margin:0 auto 14px}
 #panel button{pointer-events:auto;min-height:48px;border:0;border-radius:12px;font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#again[hidden]{display:none}
 #row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px!important}
 #row button{flex:1;white-space:nowrap;padding:0 12px;font-size:18px;color:#1d1230;background:var(--sun)}
 #row #open{background:#ffc62e}
-#row #versus{flex-basis:100%;order:-1;background:var(--accent);color:#fff}
+#row button.off,#row button[hidden]{display:none}
+#row button{min-width:40%}
+#row #play,#row #again{flex-basis:100%;background:var(--accent);color:#fff;font-size:24px;min-height:56px}
+#row .mode{flex-basis:100%;display:grid;gap:2px;padding:12px;min-height:76px}
+#row .mode b{font-size:22px}
+#row .mode small{font-size:14px;opacity:.85}
+#row #versus{background:var(--accent);color:#fff}
 #clans{display:flex;gap:8px}
 #clans button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel"><img id="logo" src="icons/logo-512.png" alt="" width="132" height="132"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button><button id="versus">תחרות נגד בוט</button><button id="install" hidden>התקנה למסך הבית</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
+<section id="panel" data-view="home"><img id="logo" src="icons/logo-512.png" alt="" width="132" height="132"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="play" data-v="home">שחק</button><button id="solo" class="mode" data-v="modes"><b>משחק אינסופי</b><small id="solo-best"></small></button><button id="versus" class="mode" data-v="modes"><b>מרוץ נגד בוט</b><small id="race-best"></small></button><button id="again" data-v="result">עוד פעם</button><button id="achieve" data-v="home">הישגים</button><button id="profile" data-v="home">פרופיל</button><button id="open" data-v="home result">חנות</button><button id="storyReplay" data-v="home" hidden>קומיקס</button><button id="menu" data-v="result">תפריט</button><button id="back" class="ghost" data-v="modes">חזרה</button><button id="install" class="ghost" data-v="home" hidden>התקנה למסך הבית</button></div></section>
+<section id="sheet" hidden aria-labelledby="sheet-title"><header><b id="sheet-title"></b><button id="sheet-shut">סגור</button></header>
+<div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><h2>הנתונים שלי</h2><div id="stats"></div></div>
+<div id="s-achieve"><p id="got"></p><ul id="ach"></ul></div></section>
+<div id="toast" role="status"></div>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -132,7 +141,41 @@ body,#panel button,#shop button{font-weight:700}
 #score,#pop,h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent)}
 #pop{rotate:-5deg}
 #logo{display:block;width:min(132px,19vh);height:auto;margin-bottom:12px;border:3px solid #fff;border-radius:24%;outline:3px solid var(--ink);box-shadow:5px 6px 0 #0006}
-#panel:has(#again:not([hidden])) #logo{display:none}
+#panel:not([data-view=home]) #logo{display:none}
+#sheet{position:absolute;inset:calc(64px + var(--sat)) 0 0;z-index:5;margin:auto;max-width:560px;overflow-y:auto;touch-action:pan-y;padding:12px 14px calc(16px + var(--sab));border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
+#sheet[hidden],#sheet>div[hidden]{display:none}
+#sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#sheet-title{font:italic 900 24px/1.2 'Dela Gothic One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
+#sheet button{border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:700 16px Rubik,sans-serif;min-height:44px;padding:0 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+#sheet h2{margin:16px 0 8px;font:italic 900 17px/1 Rubik,sans-serif}
+#who{display:flex;gap:12px;align-items:center}
+#face{width:92px;height:92px;flex:none;object-fit:contain;border:2.5px solid var(--ink);border-radius:16px;background:#f7e6c4;box-shadow:4px 4px 0 var(--ink)}
+#who div{flex:1;display:grid;gap:5px;justify-items:start}
+#who label{font-size:13px}
+#pname-in{width:100%;min-height:44px;padding:0 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:700 18px Rubik,sans-serif;user-select:text;-webkit-user-select:text}
+#rank{padding:2px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px}
+#sheet #clans{gap:6px}
+#sheet #clans button{flex:1;padding:0 4px;color:var(--ink);background:#fff}
+#sheet #clans button[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+#sheet #clans i{border-color:var(--ink)}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#stats div{display:grid;justify-items:center;text-align:center;padding:8px 4px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+#stats b{font:400 22px/1.2 'Dela Gothic One',sans-serif}
+#stats small{font-size:12px;line-height:1.2}
+#got{margin:0 0 10px;text-align:center}
+#ach{margin:0;padding:0 2px;list-style:none;display:grid;gap:10px}
+#ach li{display:flex;gap:10px;align-items:center;padding:9px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+#ach li>i{width:44px;height:44px;flex:none;display:grid;place-content:center;border:2.5px solid var(--ink);border-radius:8px;background:#ddd3bd;color:#6b6152;font:400 22px/1 'Dela Gothic One',serif;font-style:normal}
+#ach li.got>i{background:var(--accent);color:#fff}
+#ach div{flex:1;display:grid;gap:2px}
+#ach b{font-style:italic;font-weight:900}
+#ach small{font-size:13px;line-height:1.25}
+#ach .bar{height:8px;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}
+#ach .bar s{display:block;height:100%;background:var(--accent)}
+#ach em{flex:none;min-width:52px;text-align:center;font-style:normal;font-size:13px;line-height:1.5}
+#ach li.got em{font-size:26px;color:#1f9d55}
+#toast{position:absolute;left:50%;top:calc(70px + var(--sat));translate:-50% 0;z-index:6;width:max-content;max-width:88%;padding:9px 16px;border:3px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);background:var(--ink);box-shadow:5px 5px 0 var(--accent);text-align:center;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:none}
 h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;height:1.35em;margin-inline-end:10px;vertical-align:.15em;background:var(--accent);color:#fff;border:2.5px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);font:24px/1 'Dela Gothic One',serif;-webkit-text-stroke:0;text-shadow:none;rotate:-8deg}
 #shop{border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
 #shophead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -192,8 +235,7 @@ button{touch-action:manipulation}
 #turn{display:none}
 @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#turn{display:grid;place-content:center;justify-items:center;gap:14px;position:fixed;inset:0;z-index:10001;background:#123f52;color:#fff;font:italic 900 24px/1.3 'Dela Gothic One',Rubik,sans-serif;text-align:center;padding:24px}#turn i{width:54px;height:92px;border:4px solid #fff;border-radius:12px;animation:turn 1.8s ease-in-out infinite}}
 @keyframes turn{0%,20%{rotate:-90deg}60%,100%{rotate:0deg}}
-#row #install{flex-basis:100%;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88;font-size:16px;min-height:44px}
-#row #install[hidden]{display:none}
+#row .ghost{flex-basis:100%;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88;font-size:16px;min-height:44px}
 #story { margin:0; padding:0; border:0; max-width:none; max-height:none; width:100%; height:100%; background:#110f19; color:#fff1cd }
 #story[open] { display:flex; flex-direction:column; padding-top:env(safe-area-inset-top,0px) }
 #story::backdrop { background:#110f19 }
@@ -236,6 +278,7 @@ try {
   translatePage(); $('lang').textContent = lang === 'en' ? 'עב' : 'EN'; $('lang').setAttribute('aria-label', lang === 'en' ? 'עברית' : 'English'); $('lang').onclick = toggleLang;
   const manga = await import('./manga.js');
   const { setupPwa, buzz } = await import('./pwa.js');
+  const { STATS, ACHIEVEMENTS, cleanStats, cleanDone, rank, achievementList, statList } = await import('./progress.js');
   setupPwa({ T, button: $('install'), message: $('txt') });
   const THREE = await import('three');
   const { buildNinja, CLANS } = await import('./ninja.js');
@@ -389,7 +432,7 @@ try {
   let best = +load('nahal-best', 0) || 0, state = 'aim', streak = 0, cur, target, power = 0, F = null, rec = 1, overAt = 0, yaw = 0, time = 0, ammo = G.stars, kills = 0, buffered = false, S = null, shot = null, burnt = false;
   // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned.
   const SHOP = { suit: SUITS, sword: SWORDS, star: STARS }, item = (t, id) => SHOP[t].find(x => x.id === id), has = (t, id) => { const x = item(t, id); return !!x && (!x.price || bank.owned.includes(t + ':' + id)); };
-  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star') });
+  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star'), name: String(d?.name || '').slice(0, 16), stats: cleanStats(d?.stats), done: cleanDone(d?.done) });
   let bank; { let d = null; try { d = JSON.parse(load('nahal-bank', 'null')); } catch { } bank = clean(d); best = bank.best = Math.max(best, bank.best); }
   const coins = () => Math.max(0, bank.earned - bank.owned.reduce((a, k) => a + (item(...k.split(':'))?.price || 0), 0));
   const using = t => item(t, has(t, bank[t]) ? bank[t] : SHOP[t][0].id);
@@ -430,11 +473,17 @@ try {
   const grow = () => { while (row < Math.max(cur.i, race.bot.s.i) + G.ahead) nextRow(); };
   // Stones are recycled once both racers have passed them
   const prune = () => { const b = race.on && race.bot, z = b ? Math.min(cur.z, b.s.z) : cur.z; for (let i = stones.length - 1; i >= 0; i--) { const s = stones[i]; if (s.z < z - 5 && s !== cur && !(b && (s === b.s || s === b.to))) drop(stones.splice(i, 1)[0]); } };
+  // Lifetime numbers and achievements
+  const values = () => ({ ...bank.stats, best: Math.max(best, race.on ? 0 : score), items: bank.owned.length });
+  const toasts = []; let toasting = false;
+  const toast = () => { if (toasting || !toasts.length) return; toasting = true; const el = $('toast'), a = toasts.shift(); el.textContent = T('הישג: {name} (+{n} מטבעות)', { name: T(a.name), n: a.reward }); el.classList.add('on'); [784, 988, 1319].forEach((f, i) => tone(f, f, 0.2, 0.07, 'triangle', i * 0.07)); setTimeout(() => { el.classList.remove('on'); setTimeout(() => { toasting = false; toast(); }, 300); }, 2200); };
+  const achieve = () => { const v = values(); for (const a of ACHIEVEMENTS) if (!bank.done.includes(a.id) && v[a.key] >= a.goal) { bank.done.push(a.id); bank.earned += a.reward; toasts.push(a); } store(false); toast(); };
+  const count = (k, n = 1) => { bank.stats[k] += n; achieve(); };
   const track = () => { $('score').textContent = top + '/' + race.goal; };
   const add = n => { const l = level(); score += n; $('score').textContent = score; if (level() > l) { $('lvl').textContent = T('שלב {n}', { n: level() }); [392, 523, 659].forEach((f, i) => tone(f, f, 0.16, 0.06, 'triangle', 0.25 + i * 0.09)); } };
   const kill = (e, dx, dz, pts, word, bonus = 0) => {
     if (e.drake) { pts += G.drakePts; bonus += G.drakeCoins; e.t = 0; e.ball.r.visible = e.ball.g.visible; }
-    const p = e.root.position; collect(G.killCoins + bonus, p.x, 1.2, p.z); e.stone.e = null; e.stone = null; e.dead = true; e.rage = 0; e.v.set(dx * 3.4, 5.2, dz * 3.4); kills++; add(pts); pop(word + ' \u200e+' + pts);
+    const p = e.root.position; collect(G.killCoins + bonus, p.x, 1.2, p.z); e.stone.e = null; e.stone = null; e.dead = true; e.rage = 0; e.v.set(dx * 3.4, 5.2, dz * 3.4); kills++; add(pts); count('dragons'); pop(word + ' \u200e+' + pts);
     puff(p.x, 1.4, p.z, 14, ['#ffffff', '#ffe14a', '#c9f0ff'], 3); tone(700, 120, 0.25, 0.16, 'square'); tone(140, 50, 0.3, 0.25, 'triangle');
   };
   const slash = () => { S = { t: 0, e: alive(cur) }; trail.visible = true; trail.t = -0.07; state = 'slash'; rec = 1; buffered = false; blend(slashA, 0.05); slashA.time = 0.24; tone(1500, 300, 0.14, 0.07, 'sawtooth'); };
@@ -449,8 +498,10 @@ try {
   };
   let seen = 0, wasHot = false, unthrow = 0;
   const arms = () => {
-    $('lang').hidden = $('panel').hidden; $('ammo').textContent = ammo; const racing = race.on; main.classList.toggle('race', racing); $('trap').hidden = !racing; $('vs').hidden = !racing || !$('panel').hidden;
-    if (racing) { $('vs-me').style.left = Math.min(1, cur.i / race.goal) * 100 + '%'; $('vs-bot').style.left = Math.min(1, race.bot.s.i / race.goal) * 100 + '%'; } $('arms').hidden = !$('panel').hidden || state === 'shop'; $('score').style.visibility = $('lvl').style.visibility = $('mute').style.visibility = state === 'shop' ? 'hidden' : '';
+    $('lang').hidden = $('panel').hidden || $('panel').dataset.view !== 'home';
+    const inMenu = !$('sheet').hidden || !$('panel').hidden && $('panel').dataset.view !== 'result', bare = inMenu || state === 'shop';
+    $('score').style.visibility = $('lvl').style.visibility = bare ? 'hidden' : ''; $('mute').style.visibility = state === 'shop' ? 'hidden' : ''; $('ammo').textContent = ammo; const racing = race.on; main.classList.toggle('race', racing); $('trap').hidden = !racing; $('vs').hidden = !racing || !$('panel').hidden;
+    if (racing) { $('vs-me').style.left = Math.min(1, cur.i / race.goal) * 100 + '%'; $('vs-bot').style.left = Math.min(1, race.bot.s.i / race.goal) * 100 + '%'; } $('arms').hidden = !$('panel').hidden || state === 'shop';
     $('sword').setAttribute('aria-disabled', !(canStrike() || state === 'duel' || state === 'fly' && F.hit && !!alive(target) && !buffered)); $('star').setAttribute('aria-disabled', !(state === 'aim' && !shot && ammo > 0 && (racing ? race.canStar() : foeAhead())));
     if (racing) { $('sword').setAttribute('aria-disabled', !(state === 'aim' && race.canSlash())); $('trap').setAttribute('aria-disabled', !(state === 'aim' && race.canTrap())); $('tname').textContent = race.trapLeft || T('מלכודת'); }
     const pw = suitDef.power, left = Math.max(0, pw.cd - juice); $('power').style.setProperty('--p', Math.min(100, juice / pw.cd * 100) + '%'); $('power').setAttribute('aria-disabled', !canPower()); $('pleft').textContent = pw.id === 'slow' && slow > 0 || shield ? T('פעיל') : left ? T('עוד {n}', { n: left }) : '';
@@ -459,7 +510,7 @@ try {
     const hot = foes.some(e => e.drake && e.root.visible && !e.dead && (e.rage > 0 && e.stone !== cur || e.ball.f < 1)); if (hot && !wasHot) seen++; wasHot = hot;
     const near = state === 'fly' ? alive(target) : foesIn(4.4).length > 0, t = fighting() && won < 2 && $('panel').hidden ? (arena.mode === 'open' ? 'עכשיו! הכה בחרב' : arena.mode === 'slam' ? 'קפוץ לאבן בלי סימון!' : arena.mode === 'rest' ? '' : 'קפוץ! הוא מכוון אליך') : hot && seen < 4 && !duel && state !== 'fly' && $('panel').hidden ? 'אש בדרך! קפוץ לאבן אחרת' : kills > 2 || state === 'shop' || !$('panel').hidden ? '' : state === 'duel' ? 'עכשיו! הכה בחרב' : near && state === 'fly' ? 'לחץ כדי להכות בחרב' : near && state === 'aim' && !shot ? 'דרקון! זרוק כוכב, הכה או עקוף אותו' : '';
     const said = !racing ? t : !$('panel').hidden || cur.i > 0 || race.bot.s.i > 0 ? '' : 'ראשונים לשער מנצחים! כוכב עוצר, חרב מפילה מקרוב, מלכודת תוקעת';
-    const words = said && T(said); if ($('tip').textContent !== words) $('tip').textContent = words;
+    const words = said ? T(said) : !racing && cur.i === 0 && $('panel').hidden && (state === 'aim' || state === 'charge') ? T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!') : ''; if ($('tip').textContent !== words) $('tip').textContent = words;
   };
   // Outfit powers, recharged by landing on stones
   let shield = false;
@@ -491,11 +542,11 @@ try {
     for (const s of stones) s.born = 1;
     for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w <= 0; }
     N.position.set(0, TOP, 0); N.visible = true; mixer.stopAllAction(); idle.reset().play(); state = 'aim'; rec = 1; goal(); eye.copy(look);
-    unthrow = 0; $('versus').textContent = T(race.on ? 'משחק רגיל' : 'תחרות נגד בוט'); $('again').textContent = T(race.on ? 'מרוץ חוזר' : 'עוד פעם');
+    unthrow = 0; $('again').textContent = T(race.on ? 'מרוץ חוזר' : 'עוד פעם');
     if (race.on) { race.start(); track(); $('lvl').textContent = T('מרוץ מול בוט'); } else race.stop();
   };
   const press = d => {
-    if (race.frozen) return;
+    if (race.frozen || !$('panel').hidden || !$('sheet').hidden) return;
     if (state === 'fly' && !F.auto || state === 'duel') return sword();
     if (state !== 'aim' || shot && !shot.from) return; wake(); $('panel').hidden = true;
     drag = d; aim = null; state = 'charge'; power = 0; rec = 1; blend(jump, 0.1); jump.paused = true; jump.time = 0;
@@ -511,7 +562,7 @@ try {
   const cancel = () => { if (state === 'charge') { state = 'aim'; drag = aim = null; blend(idle, 0.12); } };
   const land = () => {
     cur = target; target.held = false; cur.dip = 1; target = null; const adv = Math.max(0, cur.i - top), perfect = !F.auto && adv > 0 && F.off < G.perfect; top = Math.max(top, cur.i); if (race.on) score = top; if (perfect) streak++; else if (!F.auto) streak = 0; const pts = adv + (perfect ? Math.min(streak, 3) : 0); juice++; if (F.kind === 'dash') puff(cur.x, 1, cur.z, 14, ['#2b1c4d', '#7a3cf0', '#fff'], 2);
-    if (race.on) track(); else add(pts); ripple(cur.x, cur.z, cur.r); if (cur.coin && (cur.sure || F.off < G.coinReach)) { collect(cur.coin, cur.x, TOP + 0.4, cur.z); cur.coin = 0; cur.c.visible = false; }
+    if (race.on) track(); else add(pts); bank.stats.stones++; if (perfect) bank.stats.perfects++; achieve(); ripple(cur.x, cur.z, cur.r); if (cur.coin && (cur.sure || F.off < G.coinReach)) { collect(cur.coin, cur.x, TOP + 0.4, cur.z); cur.coin = 0; cur.c.visible = false; }
     if (perfect) { buzz(15); pop(race.on ? T('מושלם!') : T('מושלם!') + ' \u200e+' + pts); [0, 1, 2].forEach(i => tone(520 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 530 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 0.22, 0.08, 'sine', i * 0.05)); splash(cur.x, cur.z, 12, 2.6); } else tone(190, 90, 0.12, 0.16, 'triangle');
     state = 'aim'; rec = 0; face = 0; journey();
     if (alive(cur)) { state = 'duel'; face = Math.atan2(cur.e.ax, cur.e.az); S = { t: 0, T: quick(G.duel) + (using('sword').time || 0) }; if (buffered) slash(); }
@@ -520,13 +571,13 @@ try {
   };
   const fall = () => { if (shield && rescue()) return; slow = 0; state = 'fall'; if (race.on) race.fell(); F = { v: 0, t: 0, y: N.position.y }; shot = null; star.visible = false; marker.visible = false; if (!burnt) { ripple(N.position.x, N.position.z, 0.6); splash(N.position.x, N.position.z, 26, 4.6); } tone(420, 60, 0.45, 0.2); tone(900, 200, 0.25, 0.05, 'sawtooth'); };
   const over = () => {
-    state = 'over'; overAt = time; const rec = score > best; if (rec) { best = bank.best = score; save('nahal-best', best); } store(true);
-    $('ttl').textContent = rec ? T('שיא חדש: {n}', { n: score }) : burnt === 'boss' ? T('{boss} ניצח הפעם', { boss: lostTo }) : burnt === 'fire' ? T('כדור אש פגע בך') : burnt ? T('הדרקון העיף אותך') : T('פלופ! נפלת') + ' ' + WORLDS[world].fall; $('txt').textContent = T(rec ? 'הנינג׳ה רטוב, אבל גאה.' : kills === 1 ? '{score} נקודות, דרקון אחד הובס. השיא שלך: {best}' : '{score} נקודות, {kills} דרקונים הובסו. השיא שלך: {best}', { score, kills, best }); $('again').hidden = false; $('panel').hidden = false;
+    state = 'over'; overAt = time; const rec = score > best; if (rec) { best = bank.best = score; save('nahal-best', best); } count('games'); store(true);
+    $('ttl').textContent = rec ? T('שיא חדש: {n}', { n: score }) : burnt === 'boss' ? T('{boss} ניצח הפעם', { boss: lostTo }) : burnt === 'fire' ? T('כדור אש פגע בך') : burnt ? T('הדרקון העיף אותך') : T('פלופ! נפלת') + ' ' + WORLDS[world].fall; $('txt').textContent = T(rec ? 'הנינג׳ה רטוב, אבל גאה.' : kills === 1 ? '{score} נקודות, דרקון אחד הובס. השיא שלך: {best}' : '{score} נקודות, {kills} דרקונים הובסו. השיא שלך: {best}', { score, kills, best }); view('result'); $('panel').hidden = false;
   };
   const again = () => { $('pop').classList.remove('on'); reset(); $('panel').hidden = true; };
   const finishRace = win => {
-    buzz(win ? [40, 60, 40, 60, 120] : 120); cancel(); state = 'over'; overAt = time; marker.visible = false; const n = win ? R.winCoins : R.loseCoins; collect(n, N.position.x, N.position.y + 1, N.position.z); store(true);
-    $('ttl').textContent = T(win ? 'ניצחת במרוץ!' : 'הבוט הגיע ראשון'); $('txt').textContent = T(win ? 'הגעת ראשונים לשער. קיבלת {n} מטבעות.' : 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.', { n, top, goal: race.goal }); $('again').hidden = false; $('panel').hidden = false;
+    buzz(win ? [40, 60, 40, 60, 120] : 120); cancel(); state = 'over'; overAt = time; marker.visible = false; const n = win ? R.winCoins : R.loseCoins; collect(n, N.position.x, N.position.y + 1, N.position.z); bank.stats.races++; if (win) bank.stats.wins++; achieve(); store(true);
+    $('ttl').textContent = T(win ? 'ניצחת במרוץ!' : 'הבוט הגיע ראשון'); $('txt').textContent = T(win ? 'הגעת ראשונים לשער. קיבלת {n} מטבעות.' : 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.', { n, top, goal: race.goal }); view('result'); $('panel').hidden = false;
     (win ? [523, 659, 784, 1047] : [392, 330, 262]).forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.12));
   };
   // In a race a fall only costs time: climb back onto the last stone
@@ -539,7 +590,7 @@ try {
   let melt = 0;
   const dress = now => { const w = WORLDS[world], L = { ...LOOK[CLANS[clanAt].id], ...w }; for (const t of TINT) { const v = t.i === undefined ? L[t.k] : L[t.k][t.i]; if (v) { t.to.set(v); if (now) t.c.copy(t.to); } } for (const m of tones) m.metalness = w.metal || 0; melt = now ? 0 : 1.6; document.documentElement.style.setProperty('--deep', L.deep); };
   const enter = (w, now) => {
-    world = w; worldAt = score + G.worldEvery; bossAt = score + Math.round(rnd(G.bossFrom, G.bossTo)); beaten = false; dress(now); if (now) return;
+    world = w; if (w + 1 > bank.stats.worlds) count('worlds', w + 1 - bank.stats.worlds); worldAt = score + G.worldEvery; bossAt = score + Math.round(rnd(G.bossFrom, G.bossTo)); beaten = false; dress(now); if (now) return;
     if (w && !deco.some(o => o.userData.w === w)) { const k = scenery(WORLDS[w].id); for (let i = 0; i < 16; i++) { const o = k[(i >> 1) % 8 ^ (i & 1 ? 3 : 0)](i); o.position.set((i % 2 ? 1 : -1) * (4.05 + i * 53 % 10 / 10), 0.33, 0); o.rotation.y = i * 0.7 % 0.9 - 0.4; o.userData = { w, z0: 0 }; o.visible = false; plant(o); deco.push(o); } }
     const z = N.position.z + 9; let i = 0; for (const o of deco) if (o.userData.w >= 0) { if (o.userData.w === w) { o.visible = true; o.position.z = z + i++ * SPAN / 16; } else if (o.position.z > z - 1) o.visible = false; }
     pop(WORLDS[w].name); [294, 392, 494, 587].forEach((f, k) => tone(f, f, 0.4, 0.07, 'triangle', k * 0.1));
@@ -565,7 +616,7 @@ try {
   const hurtBoss = n => {
     if (!fighting()) return; const p = arena.root.position; arena.hp -= n; arena.hurt = 0.25; hold = 0.06; quake = 0.2; puff(p.x, 1.6, p.z, 14, ['#fff', ...arena.w.bolt], 3); tone(700, 90, 0.25, 0.2, 'square');
     if (arena.hp > 0) return pop('\u200e-' + n);
-    const k = arena, last5 = arena.ring; hush(); gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; bossRock.visible = false; quake = 0.5;
+    const k = arena, last5 = arena.ring; hush(); gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; count('bosses'); bossRock.visible = false; quake = 0.5;
     const c = addStone(0, k.Z, 1.3, ++row); c.born = 1; c.coin = 0; c.c.visible = false; c.drift = 0; c.sinks = false; last = [c]; rowZ = k.Z + 0.5; for (const s of last5) s.arena = false;
     puff(p.x, 1.6, p.z, 30, ['#fff', '#ffe14a', ...k.w.bolt], 5); add(G.bossPts); collect(G.bossCoins, p.x, 1.8, p.z); ammo = Math.max(ammo, G.starsMax); store(true); while (row < cur.i + G.ahead) nextRow();
     pop(T('הבוס הובס!') + ' \u200e+' + G.bossPts); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.1));
@@ -717,15 +768,37 @@ try {
   };
   const tryOn = id => { pick = id; wear({ [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab !== 'suit') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); };
   const openShop = () => { $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; yaw = 0.35; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); kept(); tryOn(using(tab).id); };
-  const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); reset(); yaw = 0; $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.'); $('again').hidden = true; $('panel').hidden = false; };
+  const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); home(); yaw = 0; };
+  // Menu screens
+  const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
+  const greet = () => bank.name ? T('שלום, {name}!', { name: bank.name }) : T('ברוך הבא, נינג׳ה!');
+  const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = greet(); view('home'); $('panel').hidden = false; };
+  const modes = () => { $('ttl').textContent = T('בחר מצב משחק'); $('txt').textContent = ''; $('solo-best').textContent = T('כמה רחוק תגיע? השיא שלך: {best}', { best }); $('race-best').textContent = T('ראשונים לאבן ה-30. ניצחונות: {n}', { n: bank.stats.wins }); view('modes'); };
+  const start = versus => { wake(); race.on = versus; again(); };
+  const profile = () => {
+    if (!thumbs) { snap(); wear(); } $('face').src = thumbs['suit:' + using('suit').id];
+    const s = bank.stats; $('rank').textContent = rank(bank.done.length); $('pname-in').value = bank.name; $('pname-in').placeholder = T('נינג׳ה');
+    $('stats').innerHTML = statList([['שיא', best], ['משחקים', s.games], ['אבנים', s.stones], ['מושלמות', s.perfects], ['דרקונים', s.dragons], ['בוסים', s.bosses], ['מרוצים', s.races], ['ניצחונות', s.wins], ['מטבעות שנאספו', bank.earned]]);
+  };
+  const sheet = which => {
+    $('sheet').hidden = false; $('panel').hidden = true; $('sheet').scrollTop = 0;
+    $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'הישגים');
+    if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); }
+  };
+  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = greet(); view('home'); };
+  $('solo').onclick = () => start(false); $('versus').onclick = () => start(true); $('menu').onclick = home;
+  $('achieve').onclick = () => sheet('achieve'); $('profile').onclick = () => sheet('profile');
+  $('sheet-shut').onclick = () => { $('sheet').hidden = true; $('panel').hidden = false; $('txt').textContent = greet(); };
+  $('pname-in').onchange = e => { bank.name = e.target.value.trim().slice(0, 16); store(true); };
+  $('pname-in').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   const middle = id => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
   const buy = () => {
     const x = item(tab, pick); if (using(tab).id === pick) return; wake();
     if (!has(tab, pick)) { if (coins() < x.price) { const [bx, by, r] = middle('buy'); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); return tone(200, 140, 0.18, 0.12, 'square'); } bank.owned.push(tab + ':' + pick); [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.08)); puff(0, 1.2, 0.3, 20, ['#ffc62e', '#fff', '#ff5a3c'], 3.2); }
-    bank[tab] = pick; picked = true; store(true); wear(); goods();
+    bank[tab] = pick; picked = true; achieve(); store(true); wear(); goods();
     const [bx, by, r] = middle('buy'); buzz(30); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
-  $('open').onclick = openShop; $('versus').onclick = () => { wake(); $('pop').classList.remove('on'); if (race.on) { race.on = false; shutShop(); } else { race.on = true; again(); } }; $('shut').onclick = shutShop; $('buy').onclick = buy;
+  $('open').onclick = openShop; $('shut').onclick = shutShop; $('buy').onclick = buy;
   $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
   $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); const [, y, r] = middle('g-' + id); manga.puff(r.right - 8, r.top + 8, 14); manga.ticks(r.left + 10, r.top + 4); } };
 
@@ -735,29 +808,29 @@ try {
     [...$('clans').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); save('nahal-clan', i);
   };
   $('clans').innerHTML = CLANS.map((c, i) => `<button id="c-${c.id}" data-i="${i}"><i style="background:${c.suit}"></i>${c.name}</button>`).join('');
-  $('clans').onclick = e => { const b = e.target.closest('button'); if (b) clan(+b.dataset.i); };
+  $('clans').onclick = e => { const b = e.target.closest('button'); if (b) { clan(+b.dataset.i); profile(); } };
   $('again').onclick = again;
   for (const [id, f] of [['sword', sword], ['star', throwStar], ['power', usePower], ['trap', () => { wake(); if (state === 'aim') race.trap(); }]]) { $(id).addEventListener('pointerdown', e => { e.preventDefault(); f(); }); $(id).addEventListener('click', e => { if (!e.detail) f(); }); }
-  main.addEventListener('pointerdown', e => { if (!e.target.closest('button,#shop') && e.isPrimary) press({ id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }); });
+  main.addEventListener('pointerdown', e => { if (!e.target.closest('button,input,#shop,#sheet') && e.isPrimary) press({ id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }); });
   addEventListener('pointermove', e => { if (drag && !drag.key && e.pointerId === drag.id) { drag.x = e.clientX - drag.x0; drag.y = e.clientY - drag.y0; } });
   addEventListener('pointerup', e => { if (drag && !drag.key && e.pointerId === drag.id) release(); }); addEventListener('pointercancel', cancel); addEventListener('blur', cancel);
   addEventListener('contextmenu', e => e.preventDefault());
   // Keyboard: arrows pick a stone in the next row, holding Space sets the distance
   let keyAt = 0; const keyStones = () => stones.filter(s => s.i === cur.i + 1).sort((a, b) => b.x - a.x);
-  addEventListener('keydown', e => { if (e.code === 'KeyX') return sword(); if (e.code === 'KeyC') return throwStar(); if (e.code === 'KeyV') return usePower(); if (e.code === 'KeyB') { if (state === 'aim') race.trap(); return; } if (/^Arrow(Left|Right)$/.test(e.code)) { const o = keyStones(); if (o.length) keyAt = (keyAt + (e.code === 'ArrowLeft' ? o.length - 1 : 1)) % o.length; if (o[keyAt]) face = Math.atan2(o[keyAt].x - N.position.x, o[keyAt].z - N.position.z); return; } if (e.code !== 'Space' || e.target.closest('button')) return; e.preventDefault(); if (e.repeat) return; if (state === 'over' && time - overAt > 0.3) again(); else { const o = keyStones(); press({ key: o[keyAt] || o[0] }); keyAt = 0; } });
+  addEventListener('keydown', e => { if (e.target.closest('input')) return; if (e.code === 'KeyX') return sword(); if (e.code === 'KeyC') return throwStar(); if (e.code === 'KeyV') return usePower(); if (e.code === 'KeyB') { if (state === 'aim') race.trap(); return; } if (/^Arrow(Left|Right)$/.test(e.code)) { const o = keyStones(); if (o.length) keyAt = (keyAt + (e.code === 'ArrowLeft' ? o.length - 1 : 1)) % o.length; if (o[keyAt]) face = Math.atan2(o[keyAt].x - N.position.x, o[keyAt].z - N.position.z); return; } if (e.code !== 'Space' || e.target.closest('button')) return; e.preventDefault(); if (e.repeat) return; if (state === 'over' && time - overAt > 0.3) again(); else { const o = keyStones(); press({ key: o[keyAt] || o[0] }); keyAt = 0; } });
   addEventListener('keyup', e => { if (e.code === 'Space') release(); });
   const size = () => { const w = main.clientWidth, h = main.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const ro = new ResizeObserver(size); ro.observe(main); size();
   clan(Math.min(3, Math.max(0, +load('nahal-clan', 0) || 0))); reset();
-  $('txt').textContent = T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!') + (best ? ' ' + T('השיא שלך: {best}', { best }) : '');
+  $('txt').textContent = greet(); view('home'); achieve();
   store(false); kept();
   // Bring in what this viewer saved on other devices; the game is playable meanwhile
   (async () => {
     try {
       const [db, user] = await Promise.all([self.claude?.use?.('db'), self.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
       const d = db.doc('data/users/' + id + '/nahal'), s = await d.get(); if (s.metadata?.fromCache) return;
-      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
-      doc = d; store(dirty); kept();
+      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
+      doc = d; store(dirty); kept(); achieve();
     } catch (e) { console.warn(e); }
   })();
   const clock = new THREE.Clock();
