@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#123f52">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -105,7 +105,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button><button id="versus">תחרות נגד בוט</button><button id="install" hidden>התקנה למסך הבית</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
+<section id="panel"><img id="logo" src="icons/icon-512.png?v=2" alt="" width="132" height="132"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button><button id="versus">תחרות נגד בוט</button><button id="install" hidden>התקנה למסך הבית</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -131,6 +131,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body,#panel button,#shop button{font-weight:700}
 #score,#pop,h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent)}
 #pop{rotate:-5deg}
+#logo{display:block;width:min(132px,19vh);height:auto;margin-bottom:12px;border:3px solid #fff;border-radius:24%;outline:3px solid var(--ink);box-shadow:5px 6px 0 #0006}
+#panel:has(#again:not([hidden])) #logo{display:none}
 h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;height:1.35em;margin-inline-end:10px;vertical-align:.15em;background:var(--accent);color:#fff;border:2.5px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);font:24px/1 'Dela Gothic One',serif;-webkit-text-stroke:0;text-shadow:none;rotate:-8deg}
 #shop{border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
 #shophead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}

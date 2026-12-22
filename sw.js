@@ -1,11 +1,11 @@
 // Keeps the game playable offline. Our own files come from the network first, so updates show up right away;
 // the pinned library never changes, so they come from the cache first.
-const CACHE = 'ninja-v2';
+const CACHE = 'ninja-v3';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'ninja.js', 'dragon.js', 'gear.js', 'worlds.js', 'race.js',
   'fonts/dela-ja.woff2', 'fonts/dela-latin-ext.woff2', 'fonts/dela-latin.woff2', 'fonts/fonts.css', 'fonts/rubik-hebrew-italic.woff2', 'fonts/rubik-hebrew.woff2', 'fonts/rubik-latin-ext-italic.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/rubik-latin-italic.woff2', 'fonts/rubik-latin.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png?v=2', 'icons/icon-512.png?v=2', 'icons/apple-touch-icon.png?v=2',
   'one-promise/index.html', 'one-promise/BebasNeue.ttf', 'one-promise/DMSans.ttf', ...Array.from({ length: 10 }, (_, i) => `one-promise/${String(i + 1).padStart(2, '0')}.webp`),
   CDN + 'build/three.module.js', CDN + 'examples/jsm/utils/BufferGeometryUtils.js', CDN + 'examples/jsm/geometries/RoundedBoxGeometry.js'
 ];
