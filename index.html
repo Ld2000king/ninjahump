@@ -78,10 +78,11 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #power span{max-width:68px}
 #power small{font-size:13px}
 #power small:empty{display:none}
-#arms #dragon{position:absolute;right:4px;bottom:calc(100% + 12px);width:80px;height:80px;gap:0;background:radial-gradient(#0d8f86 0 34px,#0000 35px),conic-gradient(#ffe14a var(--p,0%),#0008 0);color:#fff;font-size:13px}
+#arms #dragon{position:absolute;right:4px;bottom:calc(100% + 12px);width:80px;height:80px;gap:0;background:#0b1c2959;color:#fff;font-size:13px;text-shadow:0 1px 3px #000a}
+#dragon:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffe14a var(--p,0%),#0008 0);-webkit-mask:radial-gradient(#0000 34px,#000 35px);mask:radial-gradient(#0000 34px,#000 35px)}
 #arms #dragon[hidden]{display:none}
-#arms #dragon[aria-disabled=true]{background:radial-gradient(#123f45 0 34px,#0000 35px),conic-gradient(#ffe14a var(--p,0%),#0008 0);color:#ffffffc4}
-#dragon i{font:normal 25px/1 'Dela Gothic One',serif}
+#arms #dragon[aria-disabled=true]{background:#0b1c2959;color:#ffffffa6}
+#dragon svg{width:38px;height:38px;filter:drop-shadow(0 1px 2px #0009)}
 #dragon small{font-size:12px}
 #dragon small:empty{display:none}
 #arms #dragon:not([aria-disabled=true]){animation:beckon 1.2s ease-in-out infinite}
@@ -94,7 +95,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .race #arms #power{background:radial-gradient(#7a3cf0 0 32px,#0000 33px),conic-gradient(#ffe14a var(--p,0%),#0008 0)}
 .race #arms #power[aria-disabled=true]{background:radial-gradient(#35254f 0 32px,#0000 33px),conic-gradient(#ffe14a var(--p,0%),#0008 0)}
 </style>
-<div id="arms" hidden><button id="sword" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M31 2Q17 9 10 20L14 24Q26 16 31 2ZM5 18L16 29L14 31L10 27L5 32L2 29L7 24L3 20Z"/></svg>חרב</button><button id="dragon" aria-disabled="true"><i aria-hidden="true">龍</i><span>דרקון</span><small id="dleft"></small></button><button id="power" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path id="pico" fill-rule="evenodd" d=""/></svg><span id="pname"></span><small id="pleft"></small></button><button id="trap" aria-disabled="true" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 30L7 12L12 30ZM11 30L17 4L23 30ZM22 30L27 12L32 30Z"/></svg><span id="tname">מלכודת</span></button><button id="star" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0L21 13L34 17L21 21L17 34L13 21L0 17L13 13ZM17 14A3 3 0 1 0 17 20A3 3 0 1 0 17 14Z"/></svg><span>כוכב <b id="ammo">3</b></span></button></div>
+<div id="arms" hidden><button id="sword" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M31 2Q17 9 10 20L14 24Q26 16 31 2ZM5 18L16 29L14 31L10 27L5 32L2 29L7 24L3 20Z"/></svg>חרב</button><button id="dragon" aria-disabled="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M3 25Q3 19 9 19L17 17Q20 12 26 11Q25 5 18 2Q29 1 33 10Q38 8 38 2Q44 9 40 16L47 16L42 23L47 28L41 30L44 38L37 36L36 44L30 39L25 46L23 39L12 38Q8 37 8 32L21 32L24 28L18 28L16 32L13 28L6 29Q3 28 3 25ZM19 22L28 17Q28 24 22 24ZM7 23Q9 21 11 22Q10 25 7 23Z"/></svg><span>דרקון</span><small id="dleft"></small></button><button id="power" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path id="pico" fill-rule="evenodd" d=""/></svg><span id="pname"></span><small id="pleft"></small></button><button id="trap" aria-disabled="true" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 30L7 12L12 30ZM11 30L17 4L23 30ZM22 30L27 12L32 30Z"/></svg><span id="tname">מלכודת</span></button><button id="star" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0L21 13L34 17L21 21L17 34L13 21L0 17L13 13ZM17 14A3 3 0 1 0 17 20A3 3 0 1 0 17 14Z"/></svg><span>כוכב <b id="ammo">3</b></span></button></div>
 <style>
 #panel{position:absolute;inset:auto 0 0;z-index:3;padding:56px 16px 24px;text-align:center;background:linear-gradient(#0000,var(--deep) 32%);pointer-events:none}
 #panel[hidden]{display:none}

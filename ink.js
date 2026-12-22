@@ -14,9 +14,9 @@ export const flatTones = (edge, glow) => m => {
   t.customProgramCacheKey = () => 'hero'; return t;
 };
 
-const foeTone = flatTones({ value: new THREE.Color('#ffd9b8') }, { value: 0.3 });
+export const foeTone = flatTones({ value: new THREE.Color('#ffd9b8') }, { value: 0.3 });
 // The same width whatever the size of the part, and none for what is shrunk away
-const ink = new THREE.MeshBasicMaterial({ color: '#140f24', side: THREE.BackSide });
+export const ink = new THREE.MeshBasicMaterial({ color: '#140f24', side: THREE.BackSide });
 ink.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', 'vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.);\nmvPosition.xyz += normalize(normalMatrix * normal) * .016 * min(1., 20. * length(modelViewMatrix[0].xyz));\ngl_Position = projectionMatrix * mvPosition;'); };
 ink.customProgramCacheKey = () => 'ink';
 

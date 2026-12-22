@@ -28,7 +28,7 @@ function kit() {
   return { put, move, group, bake };
 }
 // A horn or a tusk: a tube along a curve that narrows to a point
-const horn = (pts, r, n = 12) => {
+export const horn = (pts, r, n = 12) => {
   const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))), g = new THREE.TubeGeometry(c, n, r, 9), p = g.attributes.position, a = V(), v = V();
   for (let i = 0; i <= n; i++) { c.getPointAt(i / n, a); for (let k = 0; k <= 9; k++) { const q = i * 10 + k; v.fromBufferAttribute(p, q).sub(a).multiplyScalar(1 - 0.94 * i / n).add(a); p.setXYZ(q, v.x, v.y, v.z); } }
   g.computeVertexNormals(); return g;
