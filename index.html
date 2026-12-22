@@ -61,7 +61,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 </style>
-<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false" aria-label="צליל פועל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15 8.5q3 3.500 0 7M17.500 6q5 6 0 12"/><path class="off" d="M15 9l6 6M21 9l-6 6"/></svg></button><button id="tune" aria-pressed="false" aria-label="מוזיקה פועלת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13a3.500 3 0 1 1-2-2.700V6.500L11 7.800V18a3.500 3 0 1 1-2-2.700Z"/><path class="off" d="M3 3l18 18"/></svg></button><button id="lang">EN</button></div></div>
+<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false" aria-label="צליל פועל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15 8.5q3 3.500 0 7M17.500 6q5 6 0 12"/><path class="off" d="M15 9l6 6M21 9l-6 6"/></svg></button><button id="tune" aria-pressed="false" aria-label="מוזיקה פועלת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13a3.500 3 0 1 1-2-2.700V6.500L11 7.800V18a3.500 3 0 1 1-2-2.700Z"/><path class="off" d="M3 3l18 18"/></svg></button><button id="hd" aria-pressed="false" hidden>HD</button><button id="lang">EN</button></div></div>
 <div id="vs" hidden aria-label="התקדמות במרוץ"><i id="vs-bot">בוט</i><i id="vs-me">את/ה</i></div><div id="slow"></div><div id="ouch"></div><div id="boss" hidden><b id="bname"></b><div><span id="bhp"></span></div><p id="hearts"></p></div><div id="intro" hidden><div><i id="ikind">בוס</i><b id="iname"></b><small id="inote"></small></div></div><div id="react" hidden><span></span></div><p id="pop"></p><p id="tip" role="status"></p>
 <style>
 #tip{position:absolute;inset:112px 16px auto;margin:0 auto;width:fit-content;max-width:330px;padding:8px 14px;border-radius:12px;background:#000a;text-align:center;pointer-events:none;z-index:2}
@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="2950"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
 <p id="trick" role="status"></p><div id="go"><button id="back">חזרה</button><button id="solo"><b id="solo-go">צא למסע</b><small id="solo-best"></small></button></div></div></section>
 <section id="sheet" hidden aria-labelledby="sheet-title"><header><b id="sheet-title"></b><button id="sheet-shut">סגור</button></header>
-<div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><h2>הנתונים שלי</h2><div id="stats"></div></div>
+<div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><button id="quality" role="switch" aria-checked="false"><span><b></b><small></small></span><i aria-hidden="true"></i></button><h2>הנתונים שלי</h2><div id="stats"></div></div>
 <div id="s-achieve"><h2>חוזי נינג׳ה</h2><p id="deal-note"></p><ul id="jobs" class="plaques"></ul><h2>הישגים</h2><p id="got"></p><ul id="ach" class="plaques"></ul></div></section>
 <div id="toast" role="status"></div>
 <div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בחנות. לחץ כדי להמשיך</small></div></div>
@@ -373,7 +373,15 @@ button{touch-action:manipulation}
 #hud{top:calc(10px + var(--sat));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 #side{display:flex;flex-direction:row-reverse;gap:8px;align-items:center}
 #hud #mute,#hud #tune,#hud #lang{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:14px}
-#hud #lang[hidden]{display:none}
+#hud #hd{width:44px;padding:0;font:bold 15px Arial;border:2px solid #fff8;background:#151324ba}
+#hud #hd[aria-pressed=true]{color:var(--ink);background:#ffe14a;border-color:var(--ink);box-shadow:2px 2px var(--ink)}
+#sheet #quality{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;margin:16px 0 4px;padding:10px 12px;text-align:start;background:white;color:var(--ink);font:inherit;cursor:pointer}
+#quality small{display:block;font-size:13px}
+#quality i{background:#777482;border:2px solid var(--ink);border-radius:20px;padding:2px;flex:none;width:50px;direction:ltr}
+#quality i:before{display:block;content:"";width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box}
+#quality[aria-checked=true] i{background:#ffe14a}
+#quality[aria-checked=true] i:before{transform:translateX(22px);background:var(--ink)}
+#hud #hd[hidden],#hud #lang[hidden]{display:none}
 #mute svg,#tune svg{width:24px;height:24px;fill:currentColor}
 #mute path.on,#mute path.off,#tune path.off{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #mute .off,#tune .off,#mute[aria-pressed=true] .on{display:none}
@@ -728,6 +736,7 @@ try {
   const arms = () => {
     $('lang').hidden = $('panel').hidden || $('panel').dataset.view !== 'home';
     main.classList.toggle('menu', !$('panel').hidden && $('panel').dataset.view !== 'result'); const inMenu = !$('sheet').hidden || !$('panel').hidden && $('panel').dataset.view !== 'result', bare = inMenu || state === 'shop';
+    $('hd').hidden = bare;
     $('score').style.visibility = $('lvl').style.visibility = bare ? 'hidden' : ''; $('tune').style.visibility = $('mute').style.visibility = state === 'shop' ? 'hidden' : ''; $('ammo').textContent = ammo; const racing = race.on; main.classList.toggle('race', racing); $('trap').hidden = !racing; $('vs').hidden = !racing || !$('panel').hidden;
     if (racing) { $('vs-me').style.left = Math.min(1, cur.i / race.goal) * 100 + '%'; $('vs-bot').style.left = Math.min(1, race.bot.s.i / race.goal) * 100 + '%'; } $('arms').hidden = !$('panel').hidden || state === 'shop' || !$('prize').hidden || !$('intro').hidden || arena?.mode === 'intro';
     $('sword').setAttribute('aria-disabled', !(canStrike() || state === 'duel' || state === 'fly' && F.hit && !!alive(target) && !buffered)); $('star').setAttribute('aria-disabled', !(state === 'aim' && !shot && ammo > 0 && (racing ? race.canStar() : foeAhead())));
@@ -1148,6 +1157,11 @@ try {
     mixer.update(dt); if (state !== 'fall' && state !== 'over' && state !== 'struck') goal(); else if (state === 'fall' && F.base) { look.x = F.base.x * 0.9; look.z = Math.min(look.z, F.base.z + 1.6); } eye.lerp(look, 1 - Math.exp(-dt * 5));
     zoom += ((fighting() ? (arena.mode === 'intro' ? 0.72 : 1.12) : state === 'ride' ? 1.22 : 1) - zoom) * Math.min(1, dt * 3); low += ((arena?.mode === 'intro' ? 1 : 0) - low) * Math.min(1, dt * 4); const far = Math.max(1, 0.68 / cam.aspect) * zoom; cam.position.set(eye.x - 0.8 * far, (8.2 - 6.3 * low) * far, eye.z - (6 + 2.2 * low) * far); cam.lookAt(eye.x, eye.y, eye.z);
     if (state === 'shop') { const w = tab === 'sword' || tab === 'star' ? 0.42 : 0, d = Math.max(7.5, 4 / cam.aspect); cam.position.set(w, 2.1, d); cam.lookAt(w, 1.05 - d * 0.205, 0); }
+    if (enhanced && !arena && state !== 'shop' && state !== 'ride' && !race.on) {
+      const distance = Math.max(1, 0.5 / cam.aspect) * zoom;
+      cam.position.set(eye.x - 0.36, 7.2 * distance, eye.z - 8.69 * distance);
+      cam.lookAt(eye.x, 0, eye.z + 1.53);
+    }
     if (quake > 0 && !calmMotion) { cam.position.x += Math.sin(time * 91) * quake * 0.22; cam.position.y += Math.sin(time * 77) * quake * 0.22; }
     water.position.z = bankG.position.z = N.position.z + 12; sun.target.position.set(N.position.x, 0, N.position.z + 1.5); sun.position.set(N.position.x - 4, 9, N.position.z + (state === 'shop' ? 6 : -2.5));
   };
@@ -1286,10 +1300,50 @@ try {
     if (state === 'over') return audio.scene({ song: time - overAt > 3 ? 'menu' : null, river: w });
     audio.scene({ song: race.on ? STAGES[race.stage].boss ? 'boss:' + w : 'race' : arena?.on ? 'boss:' + w : arena ? null : w, river: w, slow: slow > 0 });
   };
+  // Graphics is a per-device preference, independent of progress and cloud saves.
+  const hd = $('hd'), quality = $('quality'), pref = 'nahal-enhanced';
+  const caption = lang === 'en' ? 'Enhanced graphics' : 'גרפיקה משודרגת';
+  quality.querySelector('b').textContent = caption + ' · HD';
+  quality.querySelector('small').textContent = lang === 'en' ? 'Lighting, water and reflections' : 'תאורה, מים והשתקפויות';
+  hd.title = caption; hd.setAttribute('aria-label', caption);
+  let enhanced = false, pass = null, createGraphics, loading = false;
+  const selectGraphics = async on => {
+    if (loading) return;
+    if (on && !createGraphics) {
+      loading = true;
+      try { ({ createGraphics } = await import('./enhancedGraphics.js')); }
+      catch (err) { console.warn(err); on = false; pop(lang === 'en' ? 'HD unavailable' : 'מצב HD לא זמין'); }
+      finally { loading = false; }
+    }
+    if (!on) { pass?.dispose(); pass = null; }
+    enhanced = on;
+    hd.setAttribute('aria-pressed', on);
+    quality.setAttribute('aria-checked', on);
+    save(pref, on ? '1' : '0');
+  };
+  hd.onclick = quality.onclick = () => selectGraphics(!enhanced);
+  if (recall(pref) === '1') selectGraphics(true);
+  const drawFrame = () => {
+    if (enhanced && state !== 'shop' && $('sheet').hidden) {
+      try {
+        const clan = CLANS[clanAt].id;
+        if (!pass || pass.world !== world || pass.clan !== clan) {
+          pass?.dispose(); pass = null;
+          pass = createGraphics({ THREE, scene, cam, renderer, water, bankG, deco, sun, hemi, N, stones, tones }, world, clan);
+        }
+        pass.render(time, arena);
+        return;
+      } catch (err) {
+        console.warn(err); selectGraphics(false);
+        pop(lang === 'en' ? 'HD unavailable' : 'מצב HD לא זמין');
+      }
+    }
+    renderer.render(scene, cam);
+  };
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
-  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') renderer.render(scene, cam); });
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
 self.game = { audio, raceAt: (s, t) => { stage = s; tier = t; start(true); },
-    tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
+    tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: drawFrame, dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>
