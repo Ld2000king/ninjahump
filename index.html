@@ -110,18 +110,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
+<section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status">טוען…</p><ul id="deals" class="plaques" aria-label="חוזי נינג׳ה"></ul><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
 <div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
 <button id="play" class="cell"><i><img id="lead" alt=""></i><span class="burst"><svg viewBox="0 0 152 132" aria-hidden="true"><path d="M76 4L90 22L112 8L114 30L142 26L130 48L150 62L130 78L142 102L114 100L110 124L90 110L76 129L62 110L40 124L38 100L10 104L22 80L2 64L24 50L10 26L38 30L42 8L62 22Z"/></svg><b>שחק</b></span></button>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מרוץ נגד בוט</b><small id="race-best"></small></span></button>
-<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b>הישגים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
+<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b>חוזים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
 <button id="storyReplay" class="cell" hidden><i><img src="one-promise/05.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button>
 <button id="install" hidden>התקנה למסך הבית</button></div>
 <div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="2560"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
 <p id="trick" role="status"></p><div id="go"><button id="back">חזרה</button><button id="solo"><b id="solo-go">צא למסע</b><small id="solo-best"></small></button></div></div></section>
 <section id="sheet" hidden aria-labelledby="sheet-title"><header><b id="sheet-title"></b><button id="sheet-shut">סגור</button></header>
 <div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><h2>הנתונים שלי</h2><div id="stats"></div></div>
-<div id="s-achieve"><p id="got"></p><ul id="ach"></ul></div></section>
+<div id="s-achieve"><h2>חוזי נינג׳ה</h2><p id="deal-note"></p><ul id="jobs" class="plaques"></ul><h2>הישגים</h2><p id="got"></p><ul id="ach" class="plaques"></ul></div></section>
 <div id="toast" role="status"></div>
 <div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בחנות. לחץ כדי להמשיך</small></div></div>
 <style>
@@ -289,17 +289,28 @@ body,#panel button,#shop button{font-weight:700}
 #stats b{font:400 22px/1.2 'Dela Gothic One',sans-serif}
 #stats small{font-size:12px;line-height:1.2}
 #got{margin:0 0 10px;text-align:center}
-#ach{margin:0;padding:0 2px;list-style:none;display:grid;gap:10px}
-#ach li{display:flex;gap:10px;align-items:center;padding:9px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
-#ach li>i{width:44px;height:44px;flex:none;display:grid;place-content:center;border:2.5px solid var(--ink);border-radius:8px;background:#ddd3bd;color:#6b6152;font:400 22px/1 'Dela Gothic One',serif;font-style:normal}
-#ach li.got>i{background:var(--accent);color:#fff}
-#ach div{flex:1;display:grid;gap:2px}
-#ach b{font-style:italic;font-weight:900}
-#ach small{font-size:13px;line-height:1.25}
-#ach .bar{height:8px;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}
-#ach .bar s{display:block;height:100%;background:var(--accent)}
-#ach em{flex:none;min-width:52px;text-align:center;font-style:normal;font-size:13px;line-height:1.5}
-#ach li.got em{font-size:26px;color:#1f9d55}
+.plaques{margin:0;padding:0 2px;list-style:none;display:grid;gap:10px}
+.plaques li{display:flex;gap:10px;align-items:center;padding:9px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.plaques li>i{width:44px;height:44px;flex:none;display:grid;place-content:center;border:2.5px solid var(--ink);border-radius:8px;background:#ddd3bd;color:#6b6152;font:400 22px/1 'Dela Gothic One',serif;font-style:normal}
+.plaques li.got>i{background:var(--accent);color:#fff}
+.plaques div{flex:1;display:grid;gap:2px}
+.plaques b{font-style:italic;font-weight:900}
+.plaques small{font-size:13px;line-height:1.25}
+.plaques .bar{height:8px;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}
+.plaques .bar s{display:block;height:100%;background:var(--accent)}
+#jobs button{flex:none;width:44px;min-height:44px;padding:0;border:2.5px solid var(--ink);border-radius:10px;background:#ffe14a;color:var(--ink);font-size:22px}
+#jobs button[aria-disabled=true]{background:#e6dcc4;color:#8d8371}
+#s-achieve h2{margin:4px 2px 6px;font:italic 900 19px/1.2 'Dela Gothic One',Rubik,sans-serif}
+#s-achieve h2~h2{margin-top:20px}
+#deal-note{margin:0 2px 8px;font-size:14px;line-height:1.35}
+#deals{display:none}
+#panel[data-view=result] #deals:not(:empty){display:grid;gap:6px;margin:0 0 10px;padding:0;color:var(--ink);text-align:start}
+#deals li{padding:5px 9px;box-shadow:none}
+#deals b{font-size:14px}
+#note small{display:block;margin-top:3px;font-size:13px;font-weight:700;color:#8a4b12}
+#note small.on{color:#127a4b}
+.plaques em{flex:none;min-width:52px;text-align:center;font-style:normal;font-size:13px;line-height:1.5}
+.plaques li.got em{font-size:26px;color:#1f9d55}
 #toast{position:absolute;left:50%;top:calc(70px + var(--sat));translate:-50% 0;z-index:6;width:max-content;max-width:88%;padding:9px 16px;border:3px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);background:var(--ink);box-shadow:5px 5px 0 var(--accent);text-align:center;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:none}
 h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;height:1.35em;margin-inline-end:10px;vertical-align:.15em;background:var(--accent);color:#fff;border:2.5px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);font:24px/1 'Dela Gothic One',serif;-webkit-text-stroke:0;text-shadow:none;rotate:-8deg}
@@ -410,7 +421,8 @@ try {
   const THREE = await import('three');
   const { buildNinja, CLANS } = await import('./ninja.js');
   const { buildFoe, buildBeast, NINJA_KINDS, SHOTS } = await import('./foes.js');
-  const { SUITS, SWORDS, STARS, wardrobe, blade } = await import('./gear.js');
+  const { SUITS, SWORDS, STARS, SETS, SET_NOTES, wardrobe, blade } = await import('./gear.js');
+  const { cleanBook, work, deal, title, payOf, bookList } = await import('./contracts.js');
   const { WORLDS, scenery, buildBoss } = await import('./worlds.js');
   const { CHEST, draw: drawPrize, purse, buildChest, buildSpring } = await import('./chest.js');
   const { createRace } = await import('./race.js');
@@ -477,9 +489,25 @@ try {
     let s = pool.pop();
     if (!s) { s = { g: new THREE.Group(), m: new THREE.Mesh(shapes[0], tones[0]), f: new THREE.Mesh(foamGeo, foamMat) }; s.m.castShadow = s.m.receiveShadow = true; s.f.position.y = 0.015; s.g.add(s.m, s.f); s.c = new THREE.Mesh(coinGeo, coinM); s.c.castShadow = true; scene.add(s.g, s.c); }
     s.g.visible = true; s.m.geometry = shapes[(i + stones.length) % 4]; s.sinks = i > 5 && Math.random() < lv(G.clay); s.m.material = s.sinks ? clay : tones[(i * 3 + stones.length) % 4];
-    Object.assign(s, { x, z, z0: z, r, i, sink: 0, drift: i > 5 && Math.random() < lv(G.drift) ? rnd(0.25, 0.42) : 0, sure: false, ph: rnd(0, 6), born: 0, dip: 0, e: null, coin: 0, arena: false, chest: null, wide: false }); s.c.visible = false;
+    Object.assign(s, { x, z, z0: z, r, i, sink: 0, drift: i > 5 && Math.random() < lv(G.drift) ? rnd(0.25, 0.42) : 0, sure: false, ph: rnd(0, 6), born: 0, dip: 0, e: null, coin: 0, arena: false, chest: null, wide: false, ice: false, vent: null }); s.c.visible = false;
     if (i > 0 && Math.random() < G.coinOdds) { const big = i > 3 && Math.random() < G.bigOdds; s.coin = big ? G.bigCoin : 1; s.c.material = big ? bigM : coinM; s.c.scale.setScalar(big ? 1.35 : 1); s.c.visible = true; }
     s.g.scale.set(r, 1, r); s.g.position.set(x, 0, z); stones.push(s); return s;
+  };
+  // Each world can have a rule of its own. Ice City: slippery stones carry the ninja on in the direction of the jump.
+  // Lava City: geysers burst through some stones at a steady beat. Neither appears in races or boss fights
+  const RULES = { iceOdds: [0.4, 0.7], skid: 0.56, ventOdds: [0.5, 0.85], beat: [4.4, 3.5], warn: 1.3, burst: 0.6 };
+  const glaze = new THREE.MeshStandardMaterial({ color: '#e9fbff', roughness: 0.04, metalness: 0.15, emissive: '#6fd0ff', emissiveIntensity: 0.28 });
+  const vents = Array.from({ length: 9 }, () => {
+    const g = new THREE.Group(), flat = (o, c, a, y) => { const m = new THREE.Mesh(o.rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: a, depthWrite: false })); m.position.y = y; g.add(m); return m; };
+    flat(new THREE.CircleGeometry(0.3, 14), '#1c0f10', 0.9, 0.012); const glow = flat(new THREE.CircleGeometry(0.2, 14), '#ff6a14', 1, 0.02), fill = flat(new THREE.CircleGeometry(1, 36), '#ff2a1a', 0.45, 0.03), rim = flat(new THREE.RingGeometry(0.88, 1, 40), '#ff2a1a', 1, 0.035);
+    const col = new THREE.Group(); for (const [r, c, a] of [[0.4, '#ff5a14', 0.65], [0.24, '#ffd23d', 1]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.25, r * 0.8, 1, 14).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: a, depthWrite: a === 1 })); col.add(m); } g.add(col); g.visible = false; scene.add(g);
+    return { g, glow, fill, rim, col, stone: null, ph: 0, up: false, spent: false };
+  });
+  const plain = s => { s.ice = false; if (s.vent) { s.vent.stone = null; s.vent.g.visible = false; s.vent = null; } };
+  const ruled = () => {
+    if (race.on || row < 3) return; const id = WORLDS[world].id, calm = last.filter(s => !s.e && !s.chest);
+    if (id === 'ice') for (const s of calm) if (Math.random() < lv(RULES.iceOdds)) { s.ice = true; s.sinks = false; s.m.material = glaze; }
+    if (id === 'lava' && last.length > 1 && calm.length > 1 && Math.random() < lv(RULES.ventOdds)) { const v = vents.find(v => !v.stone), s = calm[Math.floor(Math.random() * calm.length)]; if (v) { s.vent = v; v.stone = s; v.ph = rnd(0, 4); v.spent = false; s.sinks = false; s.drift = 0; s.m.material = tones[2]; } }
   };
   // The river fills row by row. Every stone always has at least one stone within reach in the row after it.
   let dragonAt = G.firstDragon, drakeAt = G.firstDrake, chestAt = CHEST.first, row = 0, rowZ = 0, last = [];
@@ -496,6 +524,7 @@ try {
     // A chest never shares a stone with an enemy, and there is always another stone to choose
     if (box && last.length > 1) { const s = last[last.length - 1]; s.drift = 0; s.sinks = false; s.m.material = tones[(row + 1) % 4]; s.coin = 0; s.c.visible = false; s.chest = box; Object.assign(box, { stone: s, off: 0, open: 0, gone: 0, ax: 0, az: 1 }); box.root.visible = true; chestAt = row + Math.round(rnd(...CHEST.gap)); }
     if (foe) { const s = last[0]; s.drift = 0; s.sinks = false; s.m.material = tones[row % 4]; s.e = foe; foe.stone = s; s.coin = 0; s.c.visible = false; foe.rage = foe.off = foe.t = 0; foe.hp = big ? G.drakeHits : 1; if (big) drakeAt = row + Math.round(lv(G.drakeGap) + rnd(-1, 1)); foe.ax = 0; foe.az = 1; foe.root.visible = true; foe.root.rotation.set(0, Math.PI, 0); dragonAt = row + Math.max(1, Math.round(lv(G.dragonGap) + rnd(-0.6, 0.9))); }
+    ruled();
   };
 
   // River banks, trees, lanterns: a fixed set that leapfrogs ahead
@@ -583,7 +612,7 @@ try {
   let best = +load('nahal-best', 0) || 0, state = 'aim', streak = 0, cur, target, power = 0, F = null, rec = 1, overAt = 0, yaw = 0, time = 0, ammo = G.stars, kills = 0, buffered = false, S = null, shot = null, burnt = false;
   // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned, apart from gifts out of chests.
   const SHOP = { suit: SUITS, sword: SWORDS, star: STARS }, item = (t, id) => SHOP[t].find(x => x.id === id), has = (t, id) => { const x = item(t, id); return !!x && (!x.price && !x.chest || bank.owned.includes(t + ':' + id)); };
-  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star'), name: String(d?.name || '').slice(0, 16), gifts: Array.isArray(d?.gifts) ? [...new Set(d.gifts.filter(k => typeof k === 'string'))] : [], ladder: cleanLadder(d?.ladder), stats: cleanStats(d?.stats), done: cleanDone(d?.done) });
+  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star'), name: String(d?.name || '').slice(0, 16), gifts: Array.isArray(d?.gifts) ? [...new Set(d.gifts.filter(k => typeof k === 'string'))] : [], ladder: cleanLadder(d?.ladder), book: cleanBook(d?.book, +d?.stats?.worlds || 0), stats: cleanStats(d?.stats), done: cleanDone(d?.done) });
   let bank; { let d = null; try { d = JSON.parse(load('nahal-bank', 'null')); } catch { } bank = clean(d); best = bank.best = Math.max(best, bank.best); }
   const coins = () => Math.max(0, bank.earned - bank.owned.reduce((a, k) => a + (bank.gifts.includes(k) ? 0 : item(...k.split(':'))?.price || 0), 0));
   const using = t => item(t, has(t, bank[t]) ? bank[t] : SHOP[t][0].id);
@@ -591,7 +620,7 @@ try {
   const push = async () => { dirty = true; if (!doc || busy) return; busy = true; while (dirty) { dirty = false; try { await doc.set({ ...bank, owned: [...bank.owned] }); } catch (e) { doc = null; kept(); break; } } busy = false; };
   const store = cloud => { save('nahal-bank', JSON.stringify(bank)); $('coins').textContent = coins(); if (cloud) push(); };
   const kept = () => { $('kept').textContent = T(doc ? 'המטבעות והקניות נשמרים בחשבון שלך' : 'המטבעות והקניות נשמרים בדפדפן הזה'); };
-  const collect = (n, x, y, z) => { bank.earned += n; store(false); for (let i = 0; i < Math.min(n, 5); i++) { const f = flyers.reduce((a, b) => a.t > b.t ? a : b); f.t = -i * 0.09; f.from.set(x + rnd(-0.3, 0.3), y, z + rnd(-0.3, 0.3)); f.m.material = coinM; tone(990, 1000, 0.06, 0.06, 'square', i * 0.09); tone(1480, 1500, 0.14, 0.05, 'square', i * 0.09 + 0.05); } };
+  const collect = (n, x, y, z) => { bank.earned += n; haul += n; if (!race.on) job('coins', haul); store(false); for (let i = 0; i < Math.min(n, 5); i++) { const f = flyers.reduce((a, b) => a.t > b.t ? a : b); f.t = -i * 0.09; f.from.set(x + rnd(-0.3, 0.3), y, z + rnd(-0.3, 0.3)); f.m.material = coinM; tone(990, 1000, 0.06, 0.06, 'square', i * 0.09); tone(1480, 1500, 0.14, 0.05, 'square', i * 0.09 + 0.05); } };
   const ICON = {
     dash: 'M2 14H17V6L32 17L17 28V20H2ZM0 8H11V11H0ZM0 23H11V26H0Z', storm: 'M17 0L20 12L32 5L23 16L34 21L21 21L22 34L15 23L4 31L11 19L0 15L13 13Z', bubble: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM17 5A12 12 0 1 1 17 29A12 12 0 1 1 17 5ZM11 10A9 9 0 0 1 18 8V11A6 6 0 0 0 13 13Z',
     slow: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM17 5A12 12 0 1 1 17 29A12 12 0 1 1 17 5ZM15 8H19V16L25 20L23 23L15 18Z', soar: 'M17 11L20 16Q24 4 34 5Q31 10 33 16Q28 15 27 20Q22 18 17 29Q12 18 7 20Q6 15 1 16Q3 10 0 5Q10 4 14 16Z', midas: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM12 12H22V22H12Z',
@@ -599,7 +628,8 @@ try {
     roots: 'M15 0H19V10Q28 8 30 2Q34 14 19 16V20Q30 20 33 32Q26 24 19 25V34H15V25Q8 24 1 32Q4 20 15 20V16Q0 14 4 2Q6 8 15 10Z', magnet: 'M3 3H12V17Q12 23 17 23Q22 23 22 17V3H31V17Q31 32 17 32Q3 32 3 17ZM3 6V10H12V6ZM22 6V10H31V6Z', rush: 'M0 6H7L16 17L7 28H0L9 17ZM11 6H18L27 17L18 28H11L20 17ZM23 6H27L34 17L27 28H23L31 17Z',
     pounce: 'M17 16Q26 16 27 25Q27 32 17 29Q7 32 7 25Q8 16 17 16ZM5 9A3.5 4.5 0 1 1 4.9 18ZM12 2A3.5 5 0 1 1 11.9 12ZM22 2A3.5 5 0 1 1 21.9 12ZM29 9A3.5 4.5 0 1 1 28.9 18Z', glide: 'M17 12L34 4L27 19L20 20L24 31L17 25L10 31L14 20L7 19L0 4Z', burn: 'M17 34Q3 32 4 20Q5 14 10 11Q10 16 13 17Q12 8 20 0Q20 8 26 13Q32 19 29 26Q26 34 17 34ZM17 17L23 24L17 31L11 24Z', rebirth: 'M17 34Q4 30 5 18Q6 12 11 8Q10 14 14 15Q12 6 19 0Q18 8 24 12Q30 17 28 24Q26 31 17 34ZM17 30Q22 27 20 21Q17 24 15 19Q11 26 17 30Z', luck: 'M0 17Q8 6 17 6Q26 6 34 17Q26 25 17 25Q8 25 0 17ZM17 10A7 7 0 1 1 16.9 10ZM10 26L6 34H10L14 27ZM20 27L25 33H29L24 26Z' };
   let throws = 0, starDef = STARS[0], suitDef = SUITS[0], juice = 0, slow = 0, wt = 0, face = 0, top = 0, drag = null, aim = null;
-  const wear = (o = {}) => { const g = t => o[t] || using(t).id; suitDef = item('suit', g('suit')); $('pico').setAttribute('d', ICON[suitDef.power.id]); $('pname').textContent = suitDef.power.name; gear.suit(g('suit'), CLANS[clanAt]); gear.sword(g('sword')); starDef = item('star', g('star')); star.clear(); star.add(gear.thrower(starDef.id, starIn)); trail.material.color.set(item('sword', g('sword')).trail); };
+  const cd = () => suitDef.power.cd - (setOn === 'charge' ? 2 : 0);
+  const wear = (o = {}) => { const g = t => o[t] || using(t).id; suitDef = item('suit', g('suit')); { const s = SETS[suitDef.id]; setOn = s && g(s[0]) === s[1] ? s[2] : ''; } $('pico').setAttribute('d', ICON[suitDef.power.id]); $('pname').textContent = suitDef.power.name; gear.suit(g('suit'), CLANS[clanAt]); gear.sword(g('sword')); starDef = item('star', g('star')); star.clear(); star.add(gear.thrower(starDef.id, starIn)); trail.material.color.set(item('sword', g('sword')).trail); };
   const look = new THREE.Vector3(), eye = new THREE.Vector3();
   const pop = t => { const p = $('pop'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); };
   const goal = () => fighting() ? (arena.mode === 'intro' ? look.set(0, 1.15, arena.Z) : look.set(N.position.x * 0.12, 0.5, arena.Z - 2.3)) : look.set(N.position.x * 0.62, 0.5, N.position.z + 2.05);
@@ -615,7 +645,7 @@ try {
   const alive = s => s && s.e && !s.e.dead ? s.e : null;
   const away = s => Math.hypot(s.x - N.position.x, s.z - N.position.z), foesIn = r => stones.filter(s => alive(s) && s.i >= cur.i && away(s) < r).sort((a, b) => away(a) - away(b)).map(s => s.e), foeAhead = () => fighting() ? (arena.mode === 'open' ? arena : null) : foesIn(7)[0];
   const free = e => { e.bite = 0; e.calm?.(); if (e.stone) e.stone.e = null; e.stone = null; e.dead = false; e.root.visible = false; };
-  const drop = s => { if (s.e) free(s.e); unbox(s); s.c.visible = s.g.visible = false; pool.push(s); };
+  const drop = s => { if (s.e) free(s.e); unbox(s); plain(s); s.c.visible = s.g.visible = false; pool.push(s); };
   const level = () => 1 + Math.floor(score / G.levelEvery);
   // Race against the bot: the rules live in race.js, this is what it may do to the player
   const race = createRace({ scene, stones, TOP, fx: { puff, splash, ripple, tone, pop: t => pop(t) }, me: {
@@ -632,12 +662,16 @@ try {
   // Lifetime numbers and achievements
   const values = () => ({ ...bank.stats, best: Math.max(best, race.on ? 0 : score), items: bank.owned.filter(k => !bank.gifts.includes(k) && !item(...k.split(':'))?.chest).length });
   const toasts = []; let toasting = false;
-  const toast = () => { if (toasting || !toasts.length) return; toasting = true; const el = $('toast'), a = toasts.shift(); el.textContent = T('הישג: {name} (+{n} מטבעות)', { name: T(a.name), n: a.reward }); el.classList.add('on'); [784, 988, 1319].forEach((f, i) => tone(f, f, 0.2, 0.07, 'triangle', i * 0.07)); setTimeout(() => { el.classList.remove('on'); setTimeout(() => { toasting = false; toast(); }, 300); }, 2200); };
+  const toast = () => { if (toasting || !toasts.length) return; toasting = true; const el = $('toast'), a = toasts.shift(); el.textContent = a.text || T('הישג: {name} (+{n} מטבעות)', { name: T(a.name), n: a.reward }); el.classList.add('on'); [784, 988, 1319].forEach((f, i) => tone(f, f, 0.2, 0.07, 'triangle', i * 0.07)); setTimeout(() => { el.classList.remove('on'); setTimeout(() => { toasting = false; toast(); }, 300); }, 2200); };
   const achieve = () => { const v = values(); for (const a of ACHIEVEMENTS) if (!bank.done.includes(a.id) && v[a.key] >= a.goal) { bank.done.push(a.id); bank.earned += a.reward; toasts.push(a); } store(false); toast(); };
+  // A step towards the ninja contracts
+  const job = (id, v) => { const won = work(bank.book, id, v, bank.stats.worlds); if (!won.length) return; for (const c of won) { bank.earned += payOf(c); toasts.push({ text: T('חוזה הושלם: {name} (+{n} מטבעות)', { name: title(c), n: payOf(c) }) }); } store(true); toast(); };
   const count = (k, n = 1) => { bank.stats[k] += n; achieve(); };
   const track = () => { $('score').textContent = top + '/' + race.goal; };
-  const add = n => { const l = level(); score += n; $('score').textContent = score; if (level() > l) { $('lvl').textContent = T('שלב {n}', { n: level() }); [392, 523, 659].forEach((f, i) => tone(f, f, 0.16, 0.06, 'triangle', 0.25 + i * 0.09)); } };
+  const add = n => { const l = level(); score += n; job('score', score); $('score').textContent = score; if (level() > l) { $('lvl').textContent = T('שלב {n}', { n: level() }); [392, 523, 659].forEach((f, i) => tone(f, f, 0.16, 0.06, 'triangle', 0.25 + i * 0.09)); } };
   const kill = (e, dx, dz, pts, word, bonus = 0) => {
+    if (e.drake) job('beast', 1); if (shot?.f === 1) job('star', 1); else if (state === 'slash' && S?.e) job('sword', 1);
+    if (setOn === 'coins') bonus += 2; if (setOn === 'stars') ammo = Math.min(G.starsMax, ammo + 1);
     if (e.drake) { pts += G.drakePts; bonus += G.drakeCoins; e.t = 0; e.ball.r.visible = e.ball.g.visible; }
     const p = e.root.position; collect(G.killCoins + bonus, p.x, 1.2, p.z); e.stone.e = null; e.stone = null; e.dead = true; e.rage = 0; e.v.set(dx * 3.4, 5.2, dz * 3.4); kills++; add(pts); count('dragons'); pop(word + ' \u200e+' + pts);
     puff(p.x, 1.4, p.z, 14, ['#ffffff', '#ffe14a', '#c9f0ff'], 3); tone(700, 120, 0.25, 0.16, 'square'); tone(140, 50, 0.3, 0.25, 'triangle');
@@ -660,25 +694,25 @@ try {
     if (racing) { $('vs-me').style.left = Math.min(1, cur.i / race.goal) * 100 + '%'; $('vs-bot').style.left = Math.min(1, race.bot.s.i / race.goal) * 100 + '%'; } $('arms').hidden = !$('panel').hidden || state === 'shop' || !$('prize').hidden || !$('intro').hidden || arena?.mode === 'intro';
     $('sword').setAttribute('aria-disabled', !(canStrike() || state === 'duel' || state === 'fly' && F.hit && !!alive(target) && !buffered)); $('star').setAttribute('aria-disabled', !(state === 'aim' && !shot && ammo > 0 && (racing ? race.canStar() : foeAhead())));
     if (racing) { $('sword').setAttribute('aria-disabled', !(state === 'aim' && race.canSlash())); $('trap').setAttribute('aria-disabled', !(state === 'aim' && race.canTrap())); $('tname').textContent = race.trapLeft || T('מלכודת'); }
-    const pw = suitDef.power, left = Math.max(0, pw.cd - juice); $('power').style.setProperty('--p', Math.min(100, juice / pw.cd * 100) + '%'); $('power').setAttribute('aria-disabled', !canPower()); if (pw.auto) $('power').style.setProperty('--p', reborn ? '0%' : '100%'); $('pleft').textContent = pw.auto ? T(reborn ? 'נוצל' : 'מוכן') : pw.id === 'slow' && slow > 0 || shield || ward || luck || frost > 0 || burn > 0 || glide > 0 || pw.id === 'freeze' && slow > 0 ? T('פעיל') : left ? T('עוד {n}', { n: left }) : '';
+    const pw = suitDef.power, left = Math.max(0, cd() - juice); $('power').style.setProperty('--p', Math.min(100, juice / cd() * 100) + '%'); $('power').setAttribute('aria-disabled', !canPower()); if (pw.auto) $('power').style.setProperty('--p', reborn ? '0%' : '100%'); $('pleft').textContent = pw.auto ? T(reborn ? 'נוצל' : 'מוכן') : pw.id === 'slow' && slow > 0 || shield || ward || luck || frost > 0 || burn > 0 || glide > 0 || pw.id === 'freeze' && slow > 0 ? T('פעיל') : left ? T('עוד {n}', { n: left }) : '';
     const duel = state === 'duel';  $('react').hidden = !duel; if (duel) { const k = Math.max(0, 1 - S.t / S.T); $('react').firstChild.style.transform = `scaleX(${k})`; $('react').firstChild.style.background = k < 0.4 ? '#ff4a2e' : '#ffe14a'; }
     $('boss').hidden = !fighting() || arena.mode === 'intro'; main.classList.toggle('fight', fighting()); if (fighting()) { const h = '♥'.repeat(hearts) + '|' + '♥'.repeat(Math.max(0, G.hearts - hearts)); if ($('hearts').dataset.h !== h) { $('hearts').dataset.h = h; $('hearts').innerHTML = h.replace(/\|(.*)/, '<s>$1</s>'); } } if (fighting()) $('bhp').style.transform = `scaleX(${Math.max(0, arena.hp / arena.max)})`;
     const hot = foes.some(e => e.drake && e.root.visible && !e.dead && (e.rage > 0 && e.stone !== cur || e.ball.f < 1)); if (hot && !wasHot) seen++; wasHot = hot;
-    const near = state === 'fly' ? alive(target) : foesIn(4.4).length > 0, t = fighting() && won < 2 && $('panel').hidden ? (arena.mode === 'open' ? 'הבוס מותש! לחץ עליו כדי להכות' : arena.mode === 'attack' ? 'לחץ על אבן בלי סימון כדי לקפוץ אליה' : '') : hot && seen < 4 && !duel && state !== 'fly' && $('panel').hidden ? 'אש בדרך! קפוץ לאבן אחרת' : bank.stats.chests < 2 && state === 'aim' && !racing && $('panel').hidden && stones.some(s => s.chest && s.i > cur.i && away(s) < 6) ? 'תיבה! קפוץ עליה כדי לפתוח' : kills > 2 || state === 'shop' || !$('panel').hidden ? '' : state === 'duel' ? 'עכשיו! הכה בחרב' : near && state === 'fly' ? 'לחץ כדי להכות בחרב' : near && state === 'aim' && !shot ? 'זרוק כוכב, הכה או עקוף' : '';
+    const near = state === 'fly' ? alive(target) : foesIn(4.4).length > 0, t = fighting() && won < 2 && $('panel').hidden ? (arena.mode === 'open' ? 'הבוס מותש! לחץ עליו כדי להכות' : arena.mode === 'attack' ? 'לחץ על אבן בלי סימון כדי לקפוץ אליה' : '') : hot && seen < 4 && !duel && state !== 'fly' && $('panel').hidden ? 'אש בדרך! קפוץ לאבן אחרת' : skid?.off && !racing ? 'מחליק! קפוץ מהר' : !racing && state !== 'duel' && $('panel').hidden && iceSeen < 4 && stones.some(s => s.ice && s.i >= cur.i && away(s) < 4.5) ? 'קרח חלק! נחת קצת לפני האמצע' : !racing && state !== 'duel' && $('panel').hidden && ventSeen < 4 && stones.some(s => s.vent && s.i >= cur.i && away(s) < 4.5) ? 'גייזר! חכה שיירגע ואז קפוץ' : bank.stats.chests < 2 && state === 'aim' && !racing && $('panel').hidden && stones.some(s => s.chest && s.i > cur.i && away(s) < 6) ? 'תיבה! קפוץ עליה כדי לפתוח' : kills > 2 || state === 'shop' || !$('panel').hidden ? '' : state === 'duel' ? 'עכשיו! הכה בחרב' : near && state === 'fly' ? 'לחץ כדי להכות בחרב' : near && state === 'aim' && !shot ? 'זרוק כוכב, הכה או עקוף' : '';
     const said = !racing ? t : !$('panel').hidden || !$('intro').hidden || cur.i > 0 || race.bot.s.i > 0 ? '' : 'ראשונים לשער מנצחים! כוכב עוצר, חרב מפילה מקרוב, מלכודת תוקעת';
     const words = said ? T(said) : !racing && cur.i === 0 && $('panel').hidden && (state === 'aim' || state === 'charge') ? T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!') : ''; if ($('tip').textContent !== words) $('tip').textContent = words;
   };
   // Outfit powers, recharged by landing on stones
-  let shield = false, ward = false, luck = false, reborn = false, frost = 0, burn = 0, steady = 0, glide = 0, chain = 0;
+  let shield = false, ward = false, luck = false, reborn = false, frost = 0, burn = 0, steady = 0, glide = 0, chain = 0, skid = null, beat = 0, iceSeen = 0, ventSeen = 0, setOn = '', haul = 0;
   const autoLeap = (s, T, h, kind) => {
     const dx = s.x - N.position.x, dz = s.z - N.position.z, l = Math.hypot(dx, dz) || 1, e = alive(s); let x = s.x, z = s.z; if (e) { x -= dx / l * 0.45; z -= dz / l * 0.45; e.ax = dx / l; e.az = dz / l; } else if (s.chest) { x -= dx / l * 0.4; z -= dz / l * 0.4; s.chest.ax = dx / l; s.chest.az = dz / l; }
     if (state !== 'fly') { blend(jump, 0.06); jump.paused = true; } target = s; s.held = true; buffered = !!e; rec = 1; face = Math.atan2(dx, dz);
     F = { x0: N.position.x, y0: N.position.y, z0: N.position.z, x, z, d: l, off: 0, hit: true, auto: true, kind, p: 0, T, h }; state = 'fly';
   };
   const ahead = (n, r) => stones.filter(s => s.i > cur.i && s.i <= cur.i + n && away(s) < r).sort((a, b) => !!alive(a) - !!alive(b) || b.i - a.i || away(a) - away(b))[0];
-  const canPower = () => { const id = suitDef.power.id; return !suitDef.power.auto && juice >= suitDef.power.cd && (state === 'aim' || state === 'duel' && /storm|slow|bubble|ward|freeze/.test(id)) && !shot && !shield && !ward && !luck && !burn && !glide && (!/storm|laser|pounce/.test(id) || race.on || fighting() || foesIn(id === 'laser' ? 12 : id === 'pounce' ? 8 : 9).length > 0) && !race.frozen; };
+  const canPower = () => { const id = suitDef.power.id; return !suitDef.power.auto && juice >= cd() && (state === 'aim' || state === 'duel' && /storm|slow|bubble|ward|freeze/.test(id)) && !shot && !shield && !ward && !luck && !burn && !glide && (!/storm|laser|pounce/.test(id) || race.on || fighting() || foesIn(id === 'laser' ? 12 : id === 'pounce' ? 8 : 9).length > 0) && !race.frozen; };
   const usePower = () => {
-    if (!canPower()) return; wake(); juice = 0; const id = suitDef.power.id, p = N.position; pop(suitDef.power.name + '!'); [330, 494, 740].forEach((f, i) => tone(f, f * 1.5, 0.22, 0.09, 'triangle', i * 0.06));
+    if (!canPower()) return; wake(); juice = 0; job('power', 1); const id = suitDef.power.id, p = N.position; pop(suitDef.power.name + '!'); [330, 494, 740].forEach((f, i) => tone(f, f * 1.5, 0.22, 0.09, 'triangle', i * 0.06));
     if (fighting() && /dash|soar|storm|laser|burn|rush|pounce|magnet/.test(id)) return strike(3, null);
     if (id === 'dash') { puff(p.x, 1, p.z, 16, ['#2b1c4d', '#7a3cf0', '#fff'], 2); autoLeap(ahead(1, 6), 0.2, 0.15, id); }
     if (id === 'soar') autoLeap(ahead(3, 14), 1.4, 2.1, id);
@@ -718,7 +752,7 @@ try {
   const reset = () => {
     foes.forEach(free); hushBalls(); dragonAt = G.firstDragon; drakeAt = G.firstDrake; ammo = G.stars + (starDef.extra || 0); throws = 0; kills = 0; trail.visible = false; for (const f of flyers) { f.t = 1; f.m.visible = false; } buffered = burnt = false; S = shot = null; star.visible = claw.visible = false; hold = quake = 0;
     while (stones.length) { drop(stones.pop()); }
-    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); immune = 0; wish = null; enter(race.on ? STAGES[race.stage].world : from, true); shield = ward = luck = reborn = false; frost = burn = steady = glide = chain = 0; chestAt = CHEST.first; spring.t = 9; $('prize').hidden = true; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
+    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); immune = 0; wish = null; enter(race.on ? STAGES[race.stage].world : from, true); shield = ward = luck = reborn = false; frost = burn = steady = glide = chain = haul = 0; skid = null; chestAt = CHEST.first; spring.t = 9; $('prize').hidden = true; drag = aim = target = null; juice = Math.floor(cd() / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
     for (const s of stones) s.born = 1;
     for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w < 0 || o.userData.w === world; }
     N.position.set(0, TOP, 0); N.visible = true; mixer.stopAllAction(); idle.reset().play(); state = 'aim'; rec = 1; goal(); eye.copy(look);
@@ -746,7 +780,12 @@ try {
     cur = target; target.held = false; cur.dip = 1; target = null; const adv = Math.max(0, cur.i - top), perfect = !F.auto && adv > 0 && F.off < G.perfect; top = Math.max(top, cur.i); if (race.on) score = top; if (perfect) streak++; else if (!F.auto) streak = 0; const pts = adv + (perfect ? Math.min(streak, 3) : 0); juice++; if (F.kind === 'dash') puff(cur.x, 1, cur.z, 14, ['#2b1c4d', '#7a3cf0', '#fff'], 2);
     if (race.on) track(); else add(pts); bank.stats.stones++; if (perfect) bank.stats.perfects++; achieve(); ripple(cur.x, cur.z, cur.r); if (cur.coin && (cur.sure || F.off < G.coinReach)) { collect(cur.coin, cur.x, TOP + 0.4, cur.z); cur.coin = 0; cur.c.visible = false; }
     if (perfect) { buzz(15); pop(race.on ? T('מושלם!') : T('מושלם!') + ' \u200e+' + pts); [0, 1, 2].forEach(i => tone(520 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 530 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 0.22, 0.08, 'sine', i * 0.05)); splash(cur.x, cur.z, 12, 2.6); } else tone(190, 90, 0.12, 0.16, 'triangle');
-    state = 'aim'; rec = 0; face = 0; journey();
+    state = 'aim'; rec = 0; face = 0; journey(); skid = null;
+    if (cur.ice && !race.on) { const dx = F.x - F.x0, dz = F.z - F.z0, l = Math.hypot(dx, dz) || 1; iceSeen++; job('ice', 1); if (setOn !== 'grip') { skid = { x: dx / l, z: dz / l, left: Math.min(RULES.skid, cur.r * 0.72) }; tone(1300, 700, 0.35, 0.05, 'sine'); } }
+    if (cur.vent) { ventSeen++; job('vent', 1); }
+    if (!race.on) { job('reach', top); if (perfect) job('row', streak); }
+    // The blast set: a perfect landing takes the nearest enemy with it
+    if (perfect && setOn === 'blast' && !race.on && !fighting()) { const e = foesIn(5.5).find(e => e.stone !== cur); if (e) { const q = e.root.position, l = Math.hypot(q.x - cur.x, q.z - cur.z) || 1; puff(q.x, 1, q.z, 20, FIRE, 3.6); quake = 0.25; tone(150, 45, 0.35, 0.22, 'sawtooth'); kill(e, (q.x - cur.x) / l, (q.z - cur.z) / l, G.starPts, T('פיצוץ!')); } }
     if (F.kind === 'pounce' && alive(cur)) { const e = cur.e; puff(cur.x, 1, cur.z, 16, ['#fff', '#a8c4ff'], 3.2); quake = 0.2; tone(160, 50, 0.3, 0.2, 'square'); buffered = false; kill(e, e.ax, e.az, G.swordPts, T('טרף!')); }
     if (burn > 0 && !fighting()) { burn--; const e = alive(cur); if (e) { puff(cur.x, 1, cur.z, 22, FIRE, 3.6); quake = 0.2; tone(160, 50, 0.35, 0.22, 'sawtooth'); kill(e, e.ax, e.az, G.swordPts, T('נשרף!')); buffered = false; } }
     if (alive(cur)) { state = 'duel'; face = Math.atan2(cur.e.ax, cur.e.az); S = { t: 0, T: quick(G.duel) + (using('sword').time || 0) }; if (buffered) slash(); }
@@ -763,7 +802,7 @@ try {
     if (what === 'forward' && !(to = ahead(CHEST.forwardRows, 18))) what = 'coins';
     // A weapon the player does not have yet, bought or not
     const racks = what === 'weapon' ? ['sword', 'star'].flatMap(t => SHOP[t].filter(x => !has(t, x.id)).map(x => [t, x])) : [], find = racks[Math.floor(Math.random() * racks.length)]; if (what === 'weapon' && !find) what = 'coins';
-    puff(x, 0.9, z, 22, ['#ffe14a', '#fff', '#ffc62e'], 3.4); buzz(30); const [sx, sy] = spot(x, 1, z); if (what !== 'weapon' && (what !== 'suit' || has('suit', suit.id))) manga.sfx(sx, sy - 70, 'ドン!'); S.what = what; S.to = to; S.end = 0.75; bank.stats.chests++;
+    puff(x, 0.9, z, 22, ['#ffe14a', '#fff', '#ffc62e'], 3.4); buzz(30); const [sx, sy] = spot(x, 1, z); if (what !== 'weapon' && (what !== 'suit' || has('suit', suit.id))) manga.sfx(sx, sy - 70, 'ドン!'); S.what = what; S.to = to; S.end = 0.75; bank.stats.chests++; job('chest', 1);
     if (what === 'suit') {
       if (has('suit', suit.id)) { collect(CHEST.spare, x, 1, z); pop(T('כבר יש לך את החליפה') + ' \u200e+' + CHEST.spare); }
       else { bank.owned.push('suit:' + suit.id); unveil('חליפה חדשה!', `tok-${suit.id}`, suit.name, suit.power.name + ': ' + suit.power.note); }
@@ -779,15 +818,15 @@ try {
     if (what === 'forward') { puff(N.position.x, 0.8, N.position.z, 20, ['#fff', '#7ff0ff', '#ffe14a'], 3); autoLeap(to, 1.25, 2.4, what); buzz(60); tone(300, 1500, 0.6, 0.16, 'triangle'); }
   };
   const fall = () => { if ((shield || rises()) && rescue()) return; slow = 0; state = 'fall'; if (race.on) race.fell(); F = { v: 0, t: 0, y: N.position.y }; shot = null; star.visible = false; marker.visible = false; if (!burnt) { ripple(N.position.x, N.position.z, 0.6); splash(N.position.x, N.position.z, 26, 4.6); } tone(420, 60, 0.45, 0.2); tone(900, 200, 0.25, 0.05, 'sawtooth'); };
-  const over = () => {
+  const over = () => { $('deals').innerHTML = bookList(bank.book);
     state = 'over'; overAt = time; const rec = score > best; if (rec) { best = bank.best = score; save('nahal-best', best); } count('games'); store(true);
-    $('ttl').textContent = rec ? T('שיא חדש: {n}', { n: score }) : burnt === 'boss' ? T('{boss} ניצח הפעם', { boss: lostTo }) : burnt === 'fire' ? T('{shot} פגע בך', { shot: slainBy.shot }) : burnt ? T('נפלת מול {foe}', { foe: slainBy.foe }) : T('פלופ! נפלת') + ' ' + WORLDS[world].fall; $('txt').textContent = T(rec ? 'הנינג׳ה רטוב, אבל גאה.' : kills === 1 ? '{score} נקודות, אויב אחד הובס. השיא שלך: {best}' : '{score} נקודות, {kills} אויבים הובסו. השיא שלך: {best}', { score, kills, best }); view('result'); $('panel').hidden = false;
+    $('ttl').textContent = rec ? T('שיא חדש: {n}', { n: score }) : burnt === 'boss' ? T('{boss} ניצח הפעם', { boss: lostTo }) : burnt === 'fire' ? T('{shot} פגע בך', { shot: slainBy.shot }) : burnt === 'geyser' ? T('גייזר העיף אותך') : burnt ? T('נפלת מול {foe}', { foe: slainBy.foe }) : T('פלופ! נפלת') + ' ' + WORLDS[world].fall; $('txt').textContent = T(rec ? 'הנינג׳ה רטוב, אבל גאה.' : kills === 1 ? '{score} נקודות, אויב אחד הובס. השיא שלך: {best}' : '{score} נקודות, {kills} אויבים הובסו. השיא שלך: {best}', { score, kills, best }); view('result'); $('panel').hidden = false;
   };
   const again = () => { $('pop').classList.remove('on'); reset(); $('panel').hidden = true; };
   let onward = false;
   const finishRace = win => {
     buzz(win ? [40, 60, 40, 60, 120] : 120); cancel(); state = 'over'; overAt = time; marker.visible = false; const tier = TIERS[race.tier], at = race.stage, last = at === STAGES.length - 1, fresh = win && bank.ladder[tier.id] <= at, n = pay(at, race.tier, win, fresh); if (fresh) bank.ladder[tier.id] = at + 1; onward = win && !last;
-    collect(n, N.position.x, N.position.y + 1, N.position.z); bank.stats.races++; if (win) bank.stats.wins++; achieve(); store(true);
+    collect(n, N.position.x, N.position.y + 1, N.position.z); bank.stats.races++; $('deals').innerHTML = ''; if (win) { bank.stats.wins++; job('race', 1); } achieve(); store(true);
     $('ttl').textContent = win ? T(last ? 'ניצחת את כל המסלול!' : 'ניצחת בשלב {n}!', { n: at + 1 }) : T('{name} הגיע ראשון', { name: race.name }); $('txt').textContent = T(win ? 'הגעת ראשונים לשער. קיבלת {n} מטבעות.' : 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.', { n, top, goal: race.goal }); $('again').textContent = T(onward ? 'לשלב הבא' : 'מרוץ חוזר'); view('result'); $('panel').hidden = false;
     (win ? [523, 659, 784, 1047] : [392, 330, 262]).forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.12));
   };
@@ -806,6 +845,7 @@ try {
     if (now) return;
     const z = N.position.z + 9; let i = 0; for (const o of deco) if (o.userData.w >= 0) { if (o.userData.w === w) { o.visible = true; o.position.z = z + i++ * SPAN / 16; } else if (o.position.z > z - 1) o.visible = false; }
     for (const e of [...foes]) if (e.stone && !e.dead && e.w !== w && e.stone !== cur && shot?.e !== e) { const n = cast(w).find(k => k.drake === e.drake && !k.stone && !k.dead), s = e.stone, p = e.root.position; if (!n) continue; puff(p.x, 1.2, p.z, 8, ['#fff', ...SHOTS[WORLDS[w].id]], 2.6); free(e); if (e.drake) e.ball.r.visible = false; s.e = n; Object.assign(n, { stone: s, rage: 0, off: 0, t: 0, ax: e.ax, az: e.az, hp: e.hp }); n.root.visible = true; n.root.position.copy(p); n.root.rotation.set(0, Math.PI, 0); }
+    for (const s of stones) if (s !== cur && (s.ice || s.vent)) { plain(s); s.m.material = tones[s.i % 4]; }
     pop(WORLDS[w].name); [294, 392, 494, 587].forEach((f, k) => tone(f, f, 0.4, 0.07, 'triangle', k * 0.1));
   };
 
@@ -841,9 +881,9 @@ try {
   // What comes next after each landing: a new world, a boss, or simply more river
   const journey = () => { if (race.on) return grow(); if (!arena) { if (beaten && score >= worldAt) enter((world + 1) % WORLDS.length); if (!beaten && score >= bossAt) bossAhead(); } while (!arena && row < cur.i + G.ahead) nextRow(); };
   const hurtBoss = n => {
-    if (!fighting()) return; const p = arena.root.position; arena.hp -= n; arena.hurt = 0.25; hold = 0.06; quake = 0.2; buzz(20); puff(p.x, 1.6, p.z, 14, ['#fff', ...arena.w.bolt], 3); tone(700, 90, 0.25, 0.2, 'square');
+    if (!fighting()) return; if (setOn === 'boss') n++; const p = arena.root.position; arena.hp -= n; arena.hurt = 0.25; hold = 0.06; quake = 0.2; buzz(20); puff(p.x, 1.6, p.z, 14, ['#fff', ...arena.w.bolt], 3); tone(700, 90, 0.25, 0.2, 'square');
     if (arena.hp > 0) return pop('\u200e-' + n);
-    const k = arena, last5 = arena.ring; hush(); wish = null; immune = 0; N.visible = true; gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; bank.stats.beaten = Math.max(bank.stats.beaten, world + 1); count('bosses'); bossRock.visible = false; quake = 0.5;
+    const k = arena, last5 = arena.ring; hush(); wish = null; immune = 0; N.visible = true; gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; bank.stats.beaten = Math.max(bank.stats.beaten, world + 1); count('bosses'); job('boss', 1); bossRock.visible = false; quake = 0.5;
     const c = addStone(0, k.Z, 1.3, ++row); c.born = 1; c.coin = 0; c.c.visible = false; c.drift = 0; c.sinks = false; last = [c]; rowZ = k.Z + 0.5; for (const s of last5) s.arena = false;
     puff(p.x, 1.6, p.z, 30, ['#fff', '#ffe14a', ...k.w.bolt], 5); add(G.bossPts); collect(G.bossCoins, p.x, 1.8, p.z); ammo = Math.max(ammo, G.starsMax); store(true); while (row < cur.i + G.ahead) nextRow();
     pop(T('הבוס הובס!') + ' \u200e+' + G.bossPts); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.1));
@@ -970,6 +1010,15 @@ try {
       e.m.update(e.dead ? wdt : fdt); if (frost > 0 && !e.dead) e.chill ??= time; else e.chill = null; e.pose(e.chill ?? time, e.rage, e.bite || 0);
     }
     { let k = 0; if (frost > 0) for (const e of foes) if (e.root.visible && !e.dead && k < icebergs.length) { const m = icebergs[k++], g = Math.min(1, frost * 5, (CHILL - frost) * 6), p = e.root.position; m.visible = true; m.position.set(p.x, p.y + 0.85, p.z); m.scale.set(0.82 * g, 1.2 * g, 0.82 * g).multiplyScalar(e.drake ? 1.15 : 1); m.rotation.y = e.root.rotation.y; } while (k < icebergs.length) icebergs[k++].visible = false; }
+    // Geysers: calm, then a disc fills the stone, then the burst. Frost and slow time hold them back too
+    beat += fdt;
+    for (const v of vents) if (v.stone) {
+      const s = v.stone, B = lv(RULES.beat), u = (beat + v.ph) % B, w = Math.max(0, Math.min(1, (u - (B - RULES.warn - RULES.burst)) / RULES.warn)), k = Math.max(0, (u - (B - RULES.burst)) / RULES.burst); v.up = k > 0 && k < 0.85; if (!k) v.spent = false;
+      v.g.visible = s.born >= 1; v.g.position.set(s.x, TOP + s.m.position.y, s.z); v.glow.scale.setScalar(0.7 + w * 0.6 + Math.sin(time * 6 + v.ph) * 0.12); v.rim.visible = v.fill.visible = w > 0 && !k; v.rim.scale.setScalar(s.r * 0.95); v.fill.scale.setScalar(Math.max(0.001, s.r * 0.95 * w)); v.col.visible = k > 0; v.col.scale.set(1 + Math.sin(time * 50) * 0.08, 0.01 + Math.sin(Math.PI * Math.min(1, k * 1.05)) * 2.7, 1);
+      if (w > 0 && !k && Math.random() < dt * 9) puff(s.x + rnd(-0.2, 0.2), TOP + 0.2, s.z + rnd(-0.2, 0.2), 1, ['#ffb02e', '#5a4448'], 0.9); if (k > 0 && Math.random() < dt * 30) puff(s.x, 2.2, s.z, 1, FIRE, 2);
+      if (k > 0 && !v.roar) { v.roar = true; if (away(s) < 9) tone(90, 260, 0.4, 0.12, 'sawtooth'); } else if (!k) v.roar = false;
+      if (v.up && !v.spent && s === cur && (state === 'aim' || state === 'charge')) { v.spent = true; if (!parry()) { if (state === 'charge') cancel(); knock(N.position.x > 0 ? -1 : 1, -0.5, 'geyser'); } }
+    }
     // Chests stand aside for the ninja, open, then shrink away
     for (const c of chests) {
       const s = c.stone; if (!s && c.gone >= 1) { c.root.visible = false; continue; }
@@ -998,6 +1047,11 @@ try {
     for (const p of puffs) if (p.m.visible) { p.t += dt * 2; p.v.multiplyScalar(Math.exp(-dt * 3)); p.m.position.addScaledVector(p.v, dt); p.m.scale.setScalar(p.k * (0.6 + p.t)); p.m.material.opacity = Math.max(0, 1 - p.t); if (p.t >= 1) p.m.visible = false; }
     if (state === 'aim' || state === 'charge') {
       N.position.y = TOP + cur.m.position.y;
+      if (skid && frost <= 0) {
+        const d = Math.min(skid.left, dt * (skid.left * 2.8 + 0.08)); skid.left -= d; N.position.x += skid.x * d; N.position.z += skid.z * d; if (Math.random() < dt * 20) puff(N.position.x, TOP + 0.1, N.position.z, 1, ['#fff', '#a8e2ff'], 0.8);
+        skid.off = Math.hypot(N.position.x + skid.x * skid.left - cur.x, N.position.z + skid.z * skid.left - cur.z) > cur.r;
+        if (Math.hypot(N.position.x - cur.x, N.position.z - cur.z) > cur.r) { skid = null; if (state === 'charge') cancel(); return fall(); } if (skid.left < 0.01) skid = null;
+      }
       if (state === 'charge') {
         power += dt; aim = aimAt(); jump.time = Math.min(1, power / 0.2) * 0.207;
         if (aim) { face = Math.atan2(aim.dx, aim.dz); const t = stoneAt(aim), on = Math.hypot(t.x - aim.x, t.z - aim.z) <= t.r + lv(G.grace); marker.position.set(aim.x, TOP + 0.03, aim.z); mk2.color.set(on ? '#ffe14a' : '#ffffff'); mk.color.copy(mk2.color); }
@@ -1041,7 +1095,7 @@ try {
     const list = SHOP[tab], cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
     for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
     $('goods').innerHTML = list.map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"${i.chest && !has(tab, i.id) ? ' class="sealed"' : ''}><img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span><small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : i.chest ? '🔒 ' + T('מתיבה') : `${i.price} <i class="coin"></i>`}</small></button>`).join(''); const sealed = x.chest && !mine;
-    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', x.power) : x.note; $('buy').setAttribute('aria-disabled', on || sealed || !mine && cash < x.price);
+    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', x.power) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } $('buy').setAttribute('aria-disabled', on || sealed || !mine && cash < x.price);
     $('buy').textContent = on ? T('בשימוש') : mine ? KEYS[tab] : sealed ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : cash < x.price ? T('חסרים לך {n} מטבעות', { n: x.price - cash }) : T('קנה ב־{n} מטבעות', { n: x.price });
   };
   const tryOn = id => { pick = id; wear({ [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab !== 'suit') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); $('g-' + id).scrollIntoView({ block: 'nearest' }); };
@@ -1052,7 +1106,7 @@ try {
   const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
-  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); $('ach-best').textContent = `${bank.done.length}/${ACHIEVEMENTS.length}`; $('txt').textContent = ''; };
+  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); $('ach-best').textContent = T('הישגים') + ` ${bank.done.length}/${ACHIEVEMENTS.length}`; $('txt').textContent = ''; };
   // Boss and starting stone of each world, in percent of the map picture
   const STOPS = [[40, 75, 57.5, 79.8], [60.4, 59.8, 42.2, 64.6], [40.8, 44.5, 56.9, 49.3], [60, 29.2, 42.5, 34], [40.8, 13.9, 56.9, 18.7]], opened = () => Math.max(1, bank.stats.worlds), conquered = () => Math.max(bank.stats.beaten, bank.stats.worlds - 1);
   // The same map in race mode: three stages in each world, the boss on his own stone
@@ -1072,16 +1126,19 @@ try {
   };
   const modes = () => { racing = false; $('atlas').classList.remove('ladder'); $('solo-go').textContent = T('צא למסע'); from = Math.min(from, opened() - 1); $('ttl').textContent = T('המסע בנחל'); $('txt').textContent = ''; $('solo-best').textContent = T('השיא שלך: {best}', { best }); mapped(); view('modes'); const t = $('trip'); t.scrollTop = $('land').clientHeight * STOPS[from][3] / 100 - t.clientHeight * 0.66; };
   $('stops').onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; if (racing) { stage = +b.dataset.s; staged(); return $('s-' + stage).focus({ preventScroll: true }); } from = +b.dataset.w; mapped(); $('w-' + WORLDS[from].id).focus({ preventScroll: true }); };
-  const start = versus => { wake(); race.on = versus; if (versus) race.setup(stage, tier, using('suit').id); again(); };
+  const start = versus => { wake(); race.on = versus; if (versus) race.setup(stage, tier, using('suit').id); again(); if (!versus && setOn) pop(T('סט פעיל!')); };
   const profile = () => {
     if (!thumbs) { snap(); wear(); } $('face').src = thumbs['suit:' + using('suit').id];
     const s = bank.stats; $('rank').textContent = rank(bank.done.length); $('pname-in').value = bank.name; $('pname-in').placeholder = T('נינג׳ה');
     $('stats').innerHTML = statList([['שיא', best], ['משחקים', s.games], ['אבנים', s.stones], ['מושלמות', s.perfects], ['אויבים', s.dragons], ['בוסים', s.bosses], ['מרוצים', s.races], ['ניצחונות', s.wins], ['מטבעות שנאספו', bank.earned]]);
   };
+  // One contract may be swapped after every run
+  const played = () => bank.stats.games + bank.stats.races, jobs = () => { const ok = bank.book.swap !== played(); $('jobs').innerHTML = bookList(bank.book, ok); $('deal-note').textContent = T(ok ? 'חוזה שהושלם מתחלף בחדש. אפשר גם להחליף אחד עכשיו.' : 'חוזה שהושלם מתחלף בחדש. החלפה נוספת אחרי המשחק הבא.'); };
+  $('jobs').onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const i = +b.dataset.swap; bank.book.list[i] = deal(bank.book, bank.stats.worlds, bank.book.list[i].id); bank.book.swap = played(); store(true); jobs(); tone(500, 900, 0.14, 0.08, 'triangle'); };
   const sheet = which => {
     $('sheet').hidden = false; $('panel').hidden = true; $('sheet').scrollTop = 0;
-    $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'הישגים');
-    if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); }
+    $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'חוזים והישגים');
+    if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); jobs(); }
   };
   $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
   $('solo').onclick = () => start(racing); $('versus').onclick = ladder; $('stages').onclick = () => { home(); ladder(); }; $('menu').onclick = home;
@@ -1128,7 +1185,7 @@ try {
     try {
       const [db, user] = await Promise.all([self.claude?.use?.('db'), self.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
       const d = db.doc('data/users/' + id + '/nahal'), s = await d.get(); if (s.metadata?.fromCache) return;
-      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; bank.gifts = [...new Set([...bank.gifts, ...c.gifts])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); for (const t of TIERS) bank.ladder[t.id] = Math.max(bank.ladder[t.id], c.ladder[t.id]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
+      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; bank.gifts = [...new Set([...bank.gifts, ...c.gifts])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); if (c.book.done > bank.book.done) bank.book = c.book; for (const t of TIERS) bank.ladder[t.id] = Math.max(bank.ladder[t.id], c.ladder[t.id]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
       doc = d; store(dirty); kept(); achieve(); if (!$('panel').hidden && $('panel').dataset.view === 'home') front();
     } catch (e) { console.warn(e); }
   })();
@@ -1136,6 +1193,6 @@ try {
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
   renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') renderer.render(scene, cam); });
 self.game = { raceAt: (s, t) => { stage = s; tier = t; start(true); },
-    tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
+    tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>

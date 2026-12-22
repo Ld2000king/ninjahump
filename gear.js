@@ -53,6 +53,14 @@ export const STARS = [
   { id: 'magma', name: 'Magma Star', price: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 }
 ];
 
+// Sets: an outfit and the weapon made for it, and what the two give together
+export const SETS = {
+  samurai: ['sword', 'axe', 'boss'], panda: ['star', 'boomerang', 'stars'], shadow: ['star', 'shadow', 'stars'], dragon: ['sword', 'maul', 'boss'], gold: ['star', 'feather', 'coins'], ember: ['star', 'magma', 'blast'],
+  scout: ['sword', 'staff', 'charge'], scarab: ['sword', 'sun', 'coins'], rush: ['star', 'plasma', 'charge'], paw: ['sword', 'ice', 'grip'], crane: ['sword', 'crane', 'charge'],
+  guard: ['star', 'venom', 'boss'], cyber: ['sword', 'bolt', 'charge'], frost: ['sword', 'ice', 'grip'], phoenix: ['star', 'fireball', 'blast'], pharaoh: ['sword', 'scythe', 'coins']
+};
+export const SET_NOTES = { boss: 'עוד נזק לבוס בכל פגיעה', stars: 'כל אויב שנופל מחזיר כוכב', coins: 'עוד 2 מטבעות על כל אויב', blast: 'נחיתה מושלמת מפוצצת את האויב הקרוב', charge: 'היכולת נטענת מהר יותר ב־2 קפיצות', grip: 'לא מחליקים על קרח' };
+
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
 const glow = (color, k = 0.9) => mat(color, { emissive: color, emissiveIntensity: k });
 const mesh = (g, m, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1]) => { const o = new THREE.Mesh(g, m); o.position.set(...p); o.rotation.set(...r); o.scale.set(...s); o.castShadow = true; return o; };
