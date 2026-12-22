@@ -1,6 +1,7 @@
 // Race against a bot: first to the gate wins, and each side can get in the other's way.
 import * as THREE from 'three';
 import { buildNinja } from './ninja.js';
+import { T } from './i18n.js';
 
 // Tuning: change these to change how hard the bot is
 export const R = {
@@ -89,14 +90,14 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   };
   const hitMe = (d, word) => {
     if (safe > 0 || done) return;
-    safe = d + R.immune; if (me.block()) return pop('הבועה חסמה!');
+    safe = d + R.immune; if (me.block()) return pop(T('הבועה חסמה!'));
     stun = d; pop(word); puff(me.pos.x, 1.3, me.pos.z, 14, ['#fff', '#c14bff'], 2.6); tone(180, 60, 0.3, 0.25, 'square'); me.stunned();
   };
 
   // What the player does to the bot
   W.throwStar = (o, extra) => { shots.push({ by: 'me', o, p: 0, from: new THREE.Vector3(me.pos.x, me.pos.y + 0.95, me.pos.z), d: Math.max(1, near()), stun: R.stun + extra, wait: 0.24 }); o.visible = false; scene.add(o); };
-  W.slash = () => { if (!W.canSlash()) return false; bladeCd = R.bladeCd; pop('למים!'); puff(N.position.x, 1.2, N.position.z, 14, ['#fff', '#ffe14a'], 3); dropBot(N.position.x - me.pos.x, N.position.z - me.pos.z || 1); return true; };
-  W.trap = () => { if (!W.canTrap() || !plant(me.cur, 'me')) return; trapCd = R.trapCd; pop('מלכודת!'); };
+  W.slash = () => { if (!W.canSlash()) return false; bladeCd = R.bladeCd; pop(T('למים!')); puff(N.position.x, 1.2, N.position.z, 14, ['#fff', '#ffe14a'], 3); dropBot(N.position.x - me.pos.x, N.position.z - me.pos.z || 1); return true; };
+  W.trap = () => { if (!W.canTrap() || !plant(me.cur, 'me')) return; trapCd = R.trapCd; pop(T('מלכודת!')); };
   W.zap = () => { if (hittable()) stunBot(R.stuck); };
   W.fell = () => { safe = R.fallTime + 1; stun = 0; };
 
@@ -113,14 +114,14 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   const arrive = () => {
     bot.s = bot.to; bot.to = null; me.grow(); idle.reset(); blend(idle, 0.12); rest(); ripple(bot.s.x, bot.s.z, bot.s.r);
     const trap = traps.find(x => x.s === bot.s && x.by === 'me');
-    if (trap) { unplant(trap); bot.stun = R.stuck; pop('היריב נתקע במלכודת!'); puff(N.position.x, 0.8, N.position.z, 12, ['#2fbf6b', '#fff'], 2.4); tone(500, 120, 0.3, 0.16, 'square'); }
+    if (trap) { unplant(trap); bot.stun = R.stuck; pop(T('היריב נתקע במלכודת!')); puff(N.position.x, 0.8, N.position.z, 12, ['#2fbf6b', '#fff'], 2.4); tone(500, 120, 0.3, 0.16, 'square'); }
     if (bot.s.i >= R.goal) finish(false);
   };
 
   const finish = win => { if (done) return; done = true; warn.visible = false; me.end(win); };
   W.arrived = () => { // the player just landed
     const trap = traps.find(x => x.s === me.cur && x.by === 'bot');
-    if (trap) { unplant(trap); hitMe(R.stuck, 'נתקעת במלכודת!'); }
+    if (trap) { unplant(trap); hitMe(R.stuck, T('נתקעת במלכודת!')); }
     if (me.cur.i >= R.goal) finish(true);
   };
 
@@ -146,7 +147,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
     // Blade: a short wind-up, so there is time to jump away
     if (bot.swing > 0) {
       bot.yaw = Math.atan2(me.pos.x - p.x, me.pos.z - p.z); bot.swing -= dt;
-      if (bot.swing <= 0) { warn.visible = false; if (ground && near() < R.reach) { if (me.block()) { safe = R.immune; pop('הבועה חסמה!'); } else { safe = R.immune + 1; me.knock(me.pos.x - p.x, me.pos.z - p.z || 1); } } rest(); }
+      if (bot.swing <= 0) { warn.visible = false; if (ground && near() < R.reach) { if (me.block()) { safe = R.immune; pop(T('הבועה חסמה!')); } else { safe = R.immune + 1; me.knock(me.pos.x - p.x, me.pos.z - p.z || 1); } } rest(); }
       return;
     }
     bot.blade -= dt; bot.star -= dt;
@@ -163,7 +164,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   // dt is real time; wdt slows down with the slow-time power
   W.update = (dt, wdt) => {
     if (!W.on) return; time += dt;
-    if (count > 0) { const was = Math.ceil(count); count -= dt; if (Math.ceil(count) !== was) { pop(count > 0 ? String(Math.ceil(count)) : 'קדימה!'); tone(count > 0 ? 440 : 880, count > 0 ? 440 : 880, 0.2, 0.12, 'triangle'); } }
+    if (count > 0) { const was = Math.ceil(count); count -= dt; if (Math.ceil(count) !== was) { pop(count > 0 ? String(Math.ceil(count)) : T('קדימה!')); tone(count > 0 ? 440 : 880, count > 0 ? 440 : 880, 0.2, 0.12, 'triangle'); } }
     else if (!done) {
       t += dt; stun = Math.max(0, stun - dt); safe = Math.max(0, safe - dt); bladeCd = Math.max(0, bladeCd - dt); trapCd = Math.max(0, trapCd - dt);
       reloadT += dt; if (reloadT > R.reload) { reloadT = 0; me.reload(); }
@@ -174,10 +175,10 @@ export function createRace({ scene, stones, TOP, fx, me }) {
       q.o.visible = true;
       if (q.by === 'me') {
         q.p = Math.min(1, q.p + dt * 13 / q.d); q.o.position.set(q.from.x + (N.position.x - q.from.x) * q.p, q.from.y + (N.position.y + 1.1 - q.from.y) * q.p, q.from.z + (N.position.z - q.from.z) * q.p); q.o.rotation.y += dt * 32;
-        if (q.p === 1) { clearShot(q); if (hittable()) { pop('פגיעה!'); stunBot(q.stun); } }
+        if (q.p === 1) { clearShot(q); if (hittable()) { pop(T('פגיעה!')); stunBot(q.stun); } }
       } else {
         q.p = Math.min(1, q.p + wdt / R.starTime); q.o.position.lerpVectors(q.from, q.to, q.p); q.o.rotation.z += dt * 24; warn.visible = q.p < 1; warn.position.set(q.to.x, TOP + 0.05, q.to.z); warn.scale.setScalar(1.6 - 0.6 * q.p);
-        if (q.p === 1) { warn.visible = false; clearShot(q); if ((me.state === 'aim' || me.state === 'charge') && Math.hypot(me.pos.x - q.to.x, me.pos.z - q.to.z) < 0.75) hitMe(R.stun, 'נפגעת!'); }
+        if (q.p === 1) { warn.visible = false; clearShot(q); if ((me.state === 'aim' || me.state === 'charge') && Math.hypot(me.pos.x - q.to.x, me.pos.z - q.to.z) < 0.75) hitMe(R.stun, T('נפגעת!')); }
       }
     }
     if (bot.swing > 0) { warn.visible = true; warn.position.set(me.pos.x, TOP + 0.05, me.pos.z); warn.scale.setScalar(1 + bot.swing); }
