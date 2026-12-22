@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildNinja, CLANS } from './ninja.js';
+import { flatTones } from './ink.js';
 
 const R = 0.46, H = Math.PI / 2, { sin, cos, abs, sqrt, exp, atan2 } = Math, V = (x, y, z) => new THREE.Vector3(x, y, z);
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -50,15 +51,7 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 export function buildHero(clan = CLANS[0]) {
   const N = buildNinja(clan), J = N.joints, M = N.materials, edge = { value: new THREE.Color() }, glow = { value: 0 };
   // ---- Materials: three flat tones, and a little light along the edges
-  const tones = new THREE.DataTexture(new Uint8Array([105, 180, 255].flatMap(v => [v, v, v, 255])), 3, 1); tones.minFilter = tones.magFilter = THREE.NearestFilter; tones.needsUpdate = true;
-  const toon = m => {
-    const t = new THREE.MeshToonMaterial({ name: m.name, color: m.color, gradientMap: tones, side: m.side, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, vertexColors: m.vertexColors, map: m.map }); t.flatShading = m.flatShading;
-    t.onBeforeCompile = s => {
-      s.uniforms.edgeC = edge; s.uniforms.edgeK = glow;
-      s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 edgeC;\nuniform float edgeK;\nvoid main() {').replace('#include <opaque_fragment>', 'float rim = pow(1. - clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.), 3.) * smoothstep(-.35, .6, normal.y * .7 + normal.x * .5);\noutgoingLight += edgeC * rim * edgeK;\n#include <opaque_fragment>');
-    };
-    t.customProgramCacheKey = () => 'hero'; return t;
-  };
+  const toon = flatTones(edge, glow);
   for (const k in M) M[k] = toon(M[k]);
   const [faceT, faceX] = canvas(1024, 512), [litT, litX] = canvas(512, 256), [plateT, px] = canvas(256, 100); litX.scale(0.5, 0.5);
   // deep: flaps of the coat. mask: the cloth over the nose, a shade under the hood

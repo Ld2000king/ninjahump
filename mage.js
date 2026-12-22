@@ -1,6 +1,7 @@
 // The two characters of the comic story, for the last city: the dark sorcerer who rules it, and the princess he holds there.
 import * as THREE from 'three';
 import { buildNinja } from './ninja.js';
+import { draw } from './ink.js';
 const D2 = Math.PI / 180, std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, ...o }), glow = c => std(c, { emissive: c, emissiveIntensity: 0.8 });
 const ball = new THREE.SphereGeometry(1, 28, 20), cone = new THREE.ConeGeometry(1, 1, 24), tube = new THREE.CylinderGeometry(1, 1, 1, 16);
 const lathe = (pts, n = 40) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), n);
@@ -33,7 +34,8 @@ export function buildPrincess() {
   put('Hips', ball, deep, [0, 0.1, -0.31], [0.24, 0.17, 0.08]); put('Chest', arc(0.15, 0.035, 3.6), white, [0, 0.42, 0.06], 1, [1.9, 0, -0.23]);
   for (const S of ['L', 'R']) { put('Fore' + S, lathe([[0.07, 0.04], [0.11, -0.08], [0.19, -0.26], [0.17, -0.26], [0.06, 0]]), pink); D.root.getObjectByName('Hand' + S + '_dark').material = skin; }
   D.mood = m => { smile.visible = m === 'happy'; scream.visible = m === 'scream'; brows.forEach((b, i) => { b.position.y = m === 'happy' ? 0.5 : 0.53; b.rotation.z = m === 'happy' ? 0.77 : 0.77 + (i ? 0.35 : -0.35) * -1; }); }; D.mood('happy');
-  D.wave = t => { back.rotation.x = 0.06 + Math.sin(t * 2.2) * 0.07; skirt.rotation.z = Math.sin(t * 1.8) * 0.02; }; return D;
+  D.wave = t => { back.rotation.x = 0.06 + Math.sin(t * 2.2) * 0.07; skirt.rotation.z = Math.sin(t * 1.8) * 0.02; };
+  draw(D.root, [() => { D.mood('scream'); D.wave(0.6); }, () => D.mood('happy')]); return D;
 }
 
 export function buildWizard() {

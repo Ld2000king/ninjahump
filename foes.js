@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildNinja } from './ninja.js';
+import { draw } from './ink.js';
 import { buildDragon, buildDrake, BREEDS } from './dragon.js';
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o }), lit = (color, k = 0.9) => std(color, { emissive: color, emissiveIntensity: k }), chunk = (color, o = {}) => std(color, { flatShading: true, ...o }), metal = (color, o = {}) => std(color, { metalness: 0.45, roughness: 0.36, ...o });
@@ -239,9 +240,11 @@ const BEASTS = {
 export const SHOTS = { valley: ['#ffe14a', '#ff5a1f', '#f2542b'], neon: ['#ffffff', '#23e0ff', '#ff3d92'], ice: ['#ffffff', '#a8e2ff', '#5fb4e6'], lava: ['#ffe14a', '#ff4a12', '#4a2a2a'], desert: ['#f2ffc0', '#6fe04a', '#2f9a3a'], shadow: ['#ffffff', '#c54dff', '#5a1fa8'] };
 
 export const NINJA_KINDS = 3;
+// The moods of an enemy, from calm to striking
+const moods = o => [[0.3, 0, 0], [1.1, 0.6, 0], [1.9, 1, 1], [0, 0, 0]].map(a => () => o.pose(...a));
 export function buildFoe(id, k) {
-  if (!NINJAS[id]) return buildDragon(BREEDS[k]);
+  if (!NINJAS[id]) { const D = buildDragon(BREEDS[k]); draw(D.root, moods(D)); return D; }
   const { breeds, dress } = NINJAS[id], c = breeds[k], D = buildNinja(c), J = D.joints, parts = kit(); J.SwordBack.visible = J.Shuriken.visible = false; if (id === 'neon') J.Head.getObjectByName('Head_eye').visible = false;
-  D.pose = dress(D, c, parts); parts.bake(); D.root.name = 'Foe_' + id; return D;
+  D.pose = dress(D, c, parts); parts.bake(); D.root.name = 'Foe_' + id; draw(D.root, moods(D)); return D;
 }
-export function buildBeast(id) { const b = BEASTS[id] ? BEASTS[id]() : { ...buildDrake(), muzzle: [1.5, 0.75] }; b.root.name = 'Beast_' + id; return b; }
+export function buildBeast(id) { const b = BEASTS[id] ? BEASTS[id]() : { ...buildDrake(), muzzle: [1.5, 0.75] }; b.root.name = 'Beast_' + id; draw(b.root, moods(b)); return b; }
