@@ -122,6 +122,24 @@ const NINJAS = {
       const curse = move(J.Head, ball, new THREE.MeshBasicMaterial({ color: '#a8ff7a' }), [0, 0.2, 0.92]); curse.castShadow = false;
       return (t, rage) => { jaw.rotation.x = 0.1 + rage * 0.45; jaw.position.y = 0.17 - rage * 0.05; glowUp(curse, rage, t, 0.15); };
     }
+  },
+  // Shadow ninjas: an empty hood with burning eyes, a torn cloak and smoke for hands
+  shadow: {
+    breeds: [
+      { suit: '#3a2766', dark: '#150c26', accent: '#c54dff', glow: '#d98bff', cloth: '#251743' },
+      { suit: '#1f4a45', dark: '#0c1c1e', accent: '#7dff9a', glow: '#a8ffb8', cloth: '#143331' },
+      { suit: '#5a1f38', dark: '#1f0b16', accent: '#ff5a7a', glow: '#ff9aa8', cloth: '#3a1226' }
+    ],
+    dress(D, c, { put, move }) {
+      const J = D.joints, M = D.materials, cloth = std(c.cloth, { side: THREE.DoubleSide, roughness: 0.95 }), hole = std('#07040d', { roughness: 1 }), glow = lit(c.glow, 1.2), wisp = lit(c.accent, 0.9); M.skin.color.set('#07040d'); M.white.color.set(c.glow); M.white.emissive.set(c.glow); M.white.emissiveIntensity = 0.9; M.wrap.color.set(c.cloth); M.steel.color.set(c.glow); M.steel.emissive.set(c.accent); M.steel.emissiveIntensity = 0.8; J.Sheath.visible = J.Scarf1.visible = false;
+      put(J.Head, ball, hole, [0, 0.38, 0.12], [0.45, 0.43, 0.4]); put(J.Head, new THREE.SphereGeometry(0.62, 22, 14, 0, Math.PI * 2, 0, 1.95).rotateX(-0.62), cloth, [0, 0.44, -0.05]); put(J.Head, cone, cloth, [0, 0.98, -0.34], [0.3, 0.75, 0.3], [-0.85, 0, 0]); put(J.Head, hoop, cloth, [0, 0.4, 0.29], [0.47, 0.5, 0.9]);
+      const eyes = SIDES.map(([, s]) => move(J.Head, ball, glow, [s * 0.17, 0.44, 0.5], [0.105, 0.05, 0.04], [0, s * 0.3, s * 0.42]));
+      for (let r = 0; r < 2; r++) for (let k = 0; k < 9; k++) { const a = k * 0.7 + r * 0.35; put(J.Chest, tuft, cloth, [Math.sin(a) * 0.27, 0.16 - r * 0.22, Math.cos(a) * 0.23 - 0.03], [0.13, 0.52, 0.06], [Math.PI - Math.cos(a) * 0.25, 0, Math.sin(a) * 0.25]); }
+      put(J.Chest, tuft, glow, [0, 0.34, 0.27], [0.07, 0.14, 0.04], [Math.PI, 0, 0]);
+      for (const [S, s] of SIDES) { put(J['Arm' + S], tuft, cloth, [s * 0.12, 0.08, 0], [0.17, 0.36, 0.2], [0, 0, s * -1.1]); for (let k = 0; k < 4; k++) put(J['Fore' + S], tuft, cloth, [Math.sin(k * 1.57) * 0.07, -0.2, Math.cos(k * 1.57) * 0.07], [0.07, 0.34, 0.05], [Math.PI, 0, 0]); put(J['Hand' + S], ball, wisp, [0, -0.04, 0.01], [0.1, 0.11, 0.1]); }
+      const smoke = [0, 1, 2, 3].map(k => move(J.Head, ball, wisp, [0, 0, 0], [0.05, 0.05, 0.05])), orb = move(J.Head, ball, new THREE.MeshBasicMaterial({ color: c.glow }), [0, 0.2, 0.66]); orb.castShadow = false;
+      return (t, rage) => { eyes.forEach(e => { e.scale.y = 0.05 + rage * 0.045 * (1 + Math.sin(t * 34) * 0.4); }); smoke.forEach((o, k) => { const u = (t * 0.6 + k * 0.25) % 1; o.position.set(Math.sin(k * 2.4 + t) * 0.2 * u, 1.15 + u * 0.5, -0.6 - u * 0.2); o.scale.setScalar(0.07 * (1 - u) + 0.001); }); glowUp(orb, rage, t, 0.15); };
+    }
   }
 };
 
@@ -198,11 +216,27 @@ const BEASTS = {
       arms.forEach(({ g, pin, s }, i) => { g.rotation.y = s * (0.12 + Math.sin(t * 1.8 + i) * 0.1 + rage * 0.3 * (1 - bite)) - s * bite * 0.4; g.rotation.x = -0.15 - rage * 0.35; pin.rotation.y = s * -(0.12 + Math.max(0, Math.sin(t * 3.4 + i * 2)) * 0.3 + rage * 0.35) * (1 - bite); });
       tail.forEach((g, i) => { g.rotation.x = (i ? 0.33 : -0.5) + Math.sin(t * 2 - i * 0.4) * 0.03 - rage * (i ? 0.035 : 0.12) + bite * 0.07; g.rotation.z = Math.sin(t * 1.5 - i * 0.3) * 0.04 * (1 - rage); }); glowUp(shot, rage, t, 0.17);
     } };
+  },
+  // The seeing eye: floats on bat wings and stares before it fires
+  shadow() {
+    const root = new THREE.Group(), { put, move, group, bake } = kit(), shell = chunk('#4a2a7a', { roughness: 0.6 }), dark = std('#1c1030'), white = std('#f3e9ff', { roughness: 0.25 }), vein = std('#d0509a'), iris = lit('#b52dff', 0.9), rim = lit('#ffd23d', 0.8), ink = std('#0c0416', { roughness: 0.15 }), skin = std('#7a35b8', { side: THREE.DoubleSide });
+    const body = group(root, 0, 1.2, 0), eye = group(body); put(eye, ball, white, [0, 0, 0], [0.56, 0.56, 0.56]); put(eye, ball, rim, [0, 0, 0.36], [0.31, 0.31, 0.23]); put(eye, ball, iris, [0, 0, 0.385], [0.265, 0.265, 0.225]); const pupil = move(eye, ball, ink, [0, 0, 0.45], [0.1, 0.2, 0.175]); put(eye, ball, white, [0.1, 0.13, 0.575], [0.05, 0.06, 0.03]);
+    for (let k = 0; k < 7; k++) { const a = k * 0.9 + 0.3; put(eye, tuft, vein, [Math.sin(a) * 0.42, Math.cos(a) * 0.42, 0.33], [0.022, 0.26, 0.02], [Math.cos(a) * -0.9, 0, -a]); }
+    // Heavy lids that open in anger, and a crown of spikes
+    const lid = s => { const g = group(body), h = new THREE.SphereGeometry(0.61, 26, 10, 0, Math.PI * 2, 0, 1.12); put(g, h, shell, [0, 0, 0], [1, s, 1]); for (let k = -3; k < 4; k++) { const a = k * 0.36; put(g, cone, rim, [Math.sin(a) * 0.55, s * 0.27, Math.cos(a) * 0.55], [0.035, 0.14, 0.035], [s > 0 ? Math.PI : 0, 0, 0]); } return g; }, top = lid(1), low = lid(-1);
+    put(body, ball, shell, [0, 0, -0.1], [0.6, 0.6, 0.55]); for (let k = 0; k < 7; k++) { const a = (k - 3) * 0.42; put(body, tuft, dark, [Math.sin(a) * 0.6, Math.cos(a) * 0.6, -0.12], [0.09, 0.4 - Math.abs(k - 3) * 0.04, 0.09], [-0.2, 0, -a]); }
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.1); sh.lineTo(0.42, 0.52); sh.lineTo(0.98, 0.4); sh.quadraticCurveTo(0.78, 0.2, 0.82, -0.06); sh.quadraticCurveTo(0.58, 0.1, 0.5, -0.2); sh.quadraticCurveTo(0.3, 0.04, 0, -0.16); const wg = new THREE.ShapeGeometry(sh), wings = [1, -1].map(s => { const g = group(body, s * 0.5, 0.12, -0.18); move(g, wg, skin, [0, 0, 0], [s, 1, 1]); put(g, tube, dark, [s * 0.21, 0.31, 0], [0.035, 0.6, 0.035], [0, 0, s * -0.785]); put(g, tube, dark, [s * 0.7, 0.46, 0], [0.028, 0.58, 0.028], [0, 0, s * -1.78]); put(g, cone, rim, [s * 0.42, 0.6, 0], [0.035, 0.16, 0.035]); return g; });
+    const tails = [-1, 0, 1].map(k => { const list = []; let at = group(body, k * 0.24, -0.5, -0.05); for (let i = 0; i < 4; i++) { put(at, ball, i % 2 ? dark : shell, [0, -0.06, 0], [0.1 - i * 0.018, 0.1, 0.1 - i * 0.018]); list.push(at); at = group(at, 0, -0.14, 0); } put(at, cone, rim, [0, -0.02, 0], [0.04, 0.12, 0.04], [Math.PI, 0, 0]); return list; });
+    const shot = move(body, ball, new THREE.MeshBasicMaterial({ color: '#f0c8ff' }), [0, 0, 0.78]); shot.castShadow = false; bake();
+    return { root, muzzle: [1.2, 0.85], pose: (t, rage, bite = 0) => {
+      const f = Math.sin(t * (7 + rage * 6)); body.position.y = 1.22 - f * 0.04 + Math.sin(t * 1.6) * 0.06; body.position.z = bite * 0.4; wings.forEach((g, i) => { g.rotation.z = (i ? -1 : 1) * f * 0.45; g.rotation.y = (i ? -1 : 1) * 0.3; });
+      const blink = Math.max(0, Math.sin(t * 1.3) - 0.96) * 25, k = 0.12 + rage * 0.5 - blink * 0.4 * (1 - rage); top.rotation.x = -k; low.rotation.x = k; eye.rotation.y = Math.sin(t * 0.9) * 0.35 * (1 - rage); eye.rotation.x = Math.sin(t * 1.3) * 0.12 * (1 - rage); pupil.scale.x = 0.1 - rage * 0.05; tails.forEach((l, n) => l.forEach((g, i) => { g.rotation.z = Math.sin(t * 2.2 - i * 0.7 + n) * 0.22; g.rotation.x = 0.1; })); glowUp(shot, rage, t, 0.2);
+    } };
   }
 };
 
 // Colours of what the beast shoots: core, glow, then the sparks it leaves
-export const SHOTS = { valley: ['#ffe14a', '#ff5a1f', '#f2542b'], neon: ['#ffffff', '#23e0ff', '#ff3d92'], ice: ['#ffffff', '#a8e2ff', '#5fb4e6'], lava: ['#ffe14a', '#ff4a12', '#4a2a2a'], desert: ['#f2ffc0', '#6fe04a', '#2f9a3a'] };
+export const SHOTS = { valley: ['#ffe14a', '#ff5a1f', '#f2542b'], neon: ['#ffffff', '#23e0ff', '#ff3d92'], ice: ['#ffffff', '#a8e2ff', '#5fb4e6'], lava: ['#ffe14a', '#ff4a12', '#4a2a2a'], desert: ['#f2ffc0', '#6fe04a', '#2f9a3a'], shadow: ['#ffffff', '#c54dff', '#5a1fa8'] };
 
 export const NINJA_KINDS = 3;
 export function buildFoe(id, k) {

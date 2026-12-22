@@ -1,8 +1,9 @@
-// The five worlds: colours, the names of their enemies (models in foes.js), what stands on the river banks, and the boss ninja who rules each one.
+// The five worlds of the guardians, and the sorcerer's own city after them: colours, the names of their enemies (models in foes.js), what stands on the river banks, and the boss ninja who rules each one.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildNinja } from './ninja.js';
 import { blade } from './gear.js';
+import { buildWizard } from './mage.js';
 
 // The first world takes its colours from the chosen clan
 export const WORLDS = [
@@ -10,7 +11,8 @@ export const WORLDS = [
   { id: 'neon', name: 'עיר הניאון', boss: 'רובו־נינג׳ה', foe: 'נינג׳ה רובוט', beast: 'פטרודקטיל מכני', shot: 'כדור פלזמה', fall: 'למים', bolt: ['#ffffff', '#23e0ff'], water: '#2536a0', deep: '#0c1038', foam: '#35e8ff', bank: '#343a5e', fog: '#4b349a', light: '#dcdcff', tones: ['#8c97b8', '#76809f', '#a3aeca', '#68718f'], clay: '#ff3d92', rock: '#4c5478', metal: 0.35 },
   { id: 'ice', name: 'עיר הקרח', boss: 'גולם הקרח', foe: 'נינג׳ה יטי', beast: 'ממותת הקרח', shot: 'כדור שלג', fall: 'למים הקפואים', bolt: ['#ffffff', '#7fd4ff'], water: '#2f97cc', deep: '#0f4675', foam: '#ffffff', bank: '#cfe3ef', fog: '#bfe1f3', light: '#ffffff', tones: ['#93c3dc', '#7fb3d0', '#a6d0e4', '#73a5c6'], clay: '#7a6be0', rock: '#8fb7d0' },
   { id: 'lava', name: 'עיר הלבה', boss: 'נינג׳ה המאגמה', foe: 'נינג׳ה שד', beast: 'צב הר געש', shot: 'כדור לבה', fall: 'ללבה', bolt: ['#ffe14a', '#ff4a12'], water: '#ff7414', deep: '#a81a08', foam: '#ffe884', bank: '#3a2a2c', fog: '#7a2a20', light: '#ffd9bd', tones: ['#5d5356', '#6b5f60', '#4e474d', '#776866'], clay: '#c93a1e', rock: '#33282b' },
-  { id: 'desert', name: 'עיר הפירמידות', boss: 'המומיה', foe: 'נינג׳ה תן', beast: 'עקרב ענק', shot: 'כדור ארס', fall: 'למים', bolt: ['#eaffb0', '#58d67a'], water: '#1f9f98', deep: '#0b525c', foam: '#fff3cf', bank: '#e3b764', fog: '#f3cf8a', light: '#fff0cf', tones: ['#d6ae78', '#c49a64', '#e4c690', '#b48a5a'], clay: '#b8452a', rock: '#b98f55' }
+  { id: 'desert', name: 'עיר הפירמידות', boss: 'המומיה', foe: 'נינג׳ה תן', beast: 'עקרב ענק', shot: 'כדור ארס', fall: 'למים', bolt: ['#eaffb0', '#58d67a'], water: '#1f9f98', deep: '#0b525c', foam: '#fff3cf', bank: '#e3b764', fog: '#f3cf8a', light: '#fff0cf', tones: ['#d6ae78', '#c49a64', '#e4c690', '#b48a5a'], clay: '#b8452a', rock: '#b98f55' },
+  { id: 'shadow', name: 'עיר הצללים', boss: 'המכשף האפל', foe: 'נינג׳ה צל', beast: 'העין הרואה', shot: 'כדור קסם', fall: 'לתהום', bolt: ['#ffffff', '#c54dff'], water: '#4a1f8f', deep: '#120724', foam: '#d48bff', bank: '#2b1c40', fog: '#4a2378', light: '#dcc6ff', tones: ['#77698f', '#695c82', '#877a9e', '#5d5175'], clay: '#a32b6e', rock: '#3d2f55' }
 ];
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...o }), lit = (color, k = 0.9) => std(color, { emissive: color, emissiveIntensity: k }), chunk = (color, o = {}) => std(color, { flatShading: true, ...o });
@@ -53,6 +55,16 @@ export function scenery(id) {
     const obelisk = () => group(mesh(cube, sand, 0, 0.1, 0, 0.8, 0.2, 0.8), mesh(new THREE.CylinderGeometry(0.2, 0.36, 2.2, 4), sand, 0, 1.25, 0, 1, 1, 1, [0, 0.785, 0]), mesh(pyr, gold, 0, 2.5, 0, 0.21, 0.34, 0.21), ...[0, 1, 2].map(k => mesh(cube, blue, 0, 0.75 + k * 0.45, 0, 0.5 - k * 0.07, 0.07, 0.5 - k * 0.07)));
     return [pyramid, palmT, cactus, palmT, obelisk, palmT, pyramid, cactus];
   }
+  if (id === 'shadow') {
+    const stone = chunk('#43345e'), dark = chunk('#2c2042'), roof = std('#6a2fb0', { flatShading: true }), glow = lit('#c54dff', 1), lamp = lit('#ffd23d', 1), bark = std('#2b1c33'), bone = std('#d9d4e8');
+    // Crooked towers with lit windows
+    const tower = i => { const h = 2 + i % 3 * 0.55, k = i % 2 ? 0.07 : -0.07, g = group(mesh(new THREE.CylinderGeometry(0.42, 0.56, h, 9), stone, 0, h / 2, 0), mesh(new THREE.CylinderGeometry(0.6, 0.46, 0.24, 9), dark, 0, h, 0), mesh(cone, roof, 0.05, h + 0.75, 0, 0.62, 1.3, 0.62, [0, 0, -0.08]), mesh(cone, roof, 0.18, h + 1.5, 0, 0.13, 0.5, 0.13, [0, 0, -0.5])); for (let n = 0; n < 4; n++) { const a = n * 1.57 + i; g.add(mesh(cube, lamp, Math.sin(a) * 0.45, h * 0.72, Math.cos(a) * 0.45, 0.13, 0.24, 0.13, [0, a, 0])); } g.rotation.z = k; return group(g); };
+    const tree = i => { const g = group(mesh(new THREE.CylinderGeometry(0.08, 0.2, 1.5, 7), bark, 0, 0.75, 0, 1, 1, 1, [0, 0, 0.1])); for (let n = 0; n < 6; n++) { const a = n * 1.05 + i, y = 1.05 + n % 3 * 0.25; g.add(mesh(cone, bark, Math.sin(a) * 0.36, y + 0.32, Math.cos(a) * 0.36, 0.06, 0.95, 0.06, [Math.cos(a) * 0.85, 0, -Math.sin(a) * 0.85])); } g.add(mesh(ball, glow, 0.42, 0.95, 0.25, 0.09)); return g; };
+    const crystal = i => group(...[0, 1, 2, 3].map(n => { const a = n * 2.2 + i, h = 0.7 + (i + n * 3) % 4 * 0.25; return mesh(shard, n % 2 ? glow : roof, Math.sin(a) * 0.3 * !!n, h / 2, Math.cos(a) * 0.3 * !!n, 0.17, h, 0.17, [Math.cos(a) * 0.35 * !!n, 0, -Math.sin(a) * 0.35 * !!n]); }));
+    const cauldron = () => group(mesh(ball, dark, 0, 0.5, 0, 0.55, 0.48, 0.55), mesh(ringG, std('#57456f'), 0, 0.78, 0, 0.46, 0.46, 1, [1.57, 0, 0]), mesh(tube, lit('#8dff5a', 0.9), 0, 0.76, 0, 0.43, 0.06, 0.43), mesh(ball, lit('#8dff5a', 0.9), 0.15, 0.9, 0.1, 0.11), mesh(ball, lit('#8dff5a', 0.9), -0.16, 0.86, -0.08, 0.08), ...[0, 2.1, 4.2].map(a => mesh(cone, dark, Math.sin(a) * 0.35, 0.1, Math.cos(a) * 0.35, 0.09, 0.3, 0.09, [Math.PI, 0, 0])));
+    const skull = () => group(mesh(cube, stone, 0, 0.45, 0, 0.55, 0.9, 0.55), mesh(cube, dark, 0, 0.94, 0, 0.72, 0.13, 0.72), mesh(ball, bone, 0, 1.28, 0, 0.32, 0.3, 0.32), mesh(cube, bone, 0, 1.05, 0.1, 0.3, 0.14, 0.26), ...[1, -1].flatMap(s => [mesh(ball, bark, s * 0.13, 1.3, 0.26, 0.09), mesh(ball, glow, s * 0.13, 1.3, 0.31, 0.045)]));
+    return [tower, tree, crystal, tower, skull, tree, tower, cauldron];
+  }
   return null;
 }
 
@@ -65,9 +77,12 @@ const LOOKS = {
   desert: { suit: '#d9c79c', dark: '#8f7a50', accent: '#2a63b8', skin: '#3b2f22', wrap: '#efe2bd', white: '#8dff9a', arm: 'scythe' }
 };
 export function buildBoss(id) {
-  const c = LOOKS[id], D = buildNinja(c), J = D.joints, M = D.materials, tick = [];
+  const mage = id === 'shadow', c = LOOKS[id] || {}, D = mage ? buildWizard() : buildNinja(c), J = D.joints, M = D.materials, tick = [];
+  if (!mage) {
   M.skin.color.set(c.skin); M.wrap.color.set(c.wrap); M.white.color.set(c.white); M.white.emissive.set(c.white); M.white.emissiveIntensity = 0.7;
-  for (const j of ['SwordBack', 'Sheath']) J[j].visible = false; J.SwordHand.children.forEach(o => o.visible = false); J.Shuriken.children.forEach(o => o.visible = false);
+  for (const j of ['SwordBack', 'Sheath']) J[j].visible = false;
+  }
+  J.SwordHand.children.forEach(o => o.visible = false); J.Shuriken.children.forEach(o => o.visible = false);
   const put = (j, ...a) => { const o = mesh(...a); o.castShadow = true; J[j].add(o); return o; };
   if (c.arm) { const w = blade(c.arm); w.position.set(0, -0.04, 0); w.scale.setScalar(1.12); J.HandR.add(w); }
   if (id === 'valley') {
@@ -110,11 +125,12 @@ export function buildBoss(id) {
     put('Chest', ringG, gold, 0, 0.4, 0.02, 0.27, 0.25, 0.75, [1.62, 0, 0]);
     for (const [S, s] of [['L', 1], ['R', -1]]) { for (let k = 0; k < 3; k++) { put('Arm' + S, ringG, cloth, 0, -0.06 - k * 0.075, 0, 0.1, 0.1, 0.3, [1.57 + (k % 2 ? 0.25 : -0.25), 0, 0]); put('Leg' + S, ringG, cloth, 0, -0.1 - k * 0.09, 0, 0.15, 0.15, 0.35, [1.57 + (k % 2 ? 0.2 : -0.2), 0, 0]); } put('Arm' + S, ball, gold, s * 0.04, 0.05, 0, 0.17, 0.1, 0.18); const b = put('Fore' + S, cube, cloth, s * 0.06, -0.32, -0.06, 0.07, 0.34, 0.015); tick.push(t => { b.rotation.x = 0.3 + Math.sin(t * 3 + s) * 0.35; }); }
   }
+  if (mage) tick.push(t => { D.wave(t); D.hold(); });
   // Little stars circle the head while the boss is worn out
-  const daze = new THREE.Group(), st = lit('#ffe14a', 1); daze.position.y = 1.35; for (let k = 0; k < 4; k++) daze.add(mesh(new THREE.OctahedronGeometry(0.1), st, Math.sin(k * 1.57) * 0.6, 0, Math.cos(k * 1.57) * 0.6)); J.Head.add(daze);
+  const daze = new THREE.Group(), st = lit('#ffe14a', 1); daze.position.y = mage ? 0.85 : 1.35; if (mage) daze.scale.setScalar(1.6); for (let k = 0; k < 4; k++) daze.add(mesh(new THREE.OctahedronGeometry(0.1), st, Math.sin(k * 1.57) * 0.6, 0, Math.cos(k * 1.57) * 0.6)); J.Head.add(daze);
   const m = new THREE.AnimationMixer(D.root), clip = n => m.clipAction(D.clips.find(k => k.name === n)), rest = clip('Idle'), hit = clip('Attack'), cast = clip('Throw');
   for (const a of [hit, cast]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } hit.timeScale = 1.5; cast.timeScale = 1.5; rest.play(); m.addEventListener('finished', () => { hit.stop(); cast.stop(); rest.reset().play(); });
   const play = a => { rest.stop(); hit.stop(); cast.stop(); a.reset().play(); a.time = 0.1; };
   D.root.name = 'Boss_' + id; D.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  return { root: D.root, clips: D.clips, m, swing: () => play(hit), cast: () => play(cast), pose: (t, tired) => { tick.forEach(f => f(t)); daze.visible = tired; daze.rotation.y = t * 4; } };
+  return { root: D.root, clips: D.clips, m, swing: () => play(hit), cast: () => play(cast), pose: (t, tired) => { tick.forEach(f => f(t)); daze.visible = tired; daze.rotation.y = t * 4; }, mood: D.mood };
 }
