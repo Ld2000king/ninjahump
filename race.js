@@ -19,7 +19,7 @@ const LOOK = { suit: '#6a1b8a', dark: '#2a0b38', accent: '#39e07a' };
 
 export function createRace({ scene, stones, TOP, fx, me }) {
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const { puff, splash, ripple, tone, pop } = fx;
+  const { puff, splash, ripple, sfx, pop } = fx;
 
   let L = { ...R };
   // Who can race: a ninja in any outfit from the shop, or the boss of a world. One of them is on the river at a time
@@ -47,7 +47,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   const spike = new THREE.ConeGeometry(0.07, 0.24, 6), spikeM = { me: new THREE.MeshStandardMaterial({ color: '#2fbf6b', emissive: '#0b5a2c' }), bot: new THREE.MeshStandardMaterial({ color: '#a13fe0', emissive: '#3d0b66' }) };
   let traps = [];
   const unplant = t => { scene.remove(t.g); traps = traps.filter(o => o !== t); };
-  const plant = (s, by) => { if (s.i < 1 || s.i >= L.goal || traps.some(t => t.s === s)) return false; const g = new THREE.Group(); for (let k = 0; k < 7; k++) { const a = k * Math.PI * 2 / 7, o = new THREE.Mesh(spike, spikeM[by]); o.position.set(Math.sin(a) * s.r * 0.62, 0.1, Math.cos(a) * s.r * 0.62); o.castShadow = true; g.add(o); } scene.add(g); traps.push({ s, by, g }); puff(s.x, 0.5, s.z, 6, ['#fff', '#ccc'], 1.2); tone(220, 440, 0.15, 0.1, 'square'); return true; };
+  const plant = (s, by) => { if (s.i < 1 || s.i >= L.goal || traps.some(t => t.s === s)) return false; const g = new THREE.Group(); for (let k = 0; k < 7; k++) { const a = k * Math.PI * 2 / 7, o = new THREE.Mesh(spike, spikeM[by]); o.position.set(Math.sin(a) * s.r * 0.62, 0.1, Math.cos(a) * s.r * 0.62); o.castShadow = true; g.add(o); } scene.add(g); traps.push({ s, by, g }); puff(s.x, 0.5, s.z, 6, ['#fff', '#ccc'], 1.2); sfx('trap'); return true; };
 
   // Finish gate
   const gate = new THREE.Group(), red = new THREE.MeshStandardMaterial({ color: '#c93a2b' }), gold = new THREE.MeshStandardMaterial({ color: '#ffc62e', emissive: '#7a4a00' });
@@ -99,19 +99,19 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   W.canTrap = () => open() && trapCd <= 0 && me.cur.i > 0 && me.cur.i < L.goal && !traps.some(x => x.s === me.cur);
   W.gap = () => bot.s.i - me.cur.i;
 
-  const stunBot = d => { if (!hittable()) return; bot.stun = d; bot.swing = 0; warn.visible = false; puff(N.position.x, 1.4, N.position.z, 14, ['#fff', '#ffe14a'], 2.6); tone(700, 120, 0.25, 0.16, 'square'); };
+  const stunBot = d => { if (!hittable()) return; bot.stun = d; bot.swing = 0; warn.visible = false; puff(N.position.x, 1.4, N.position.z, 14, ['#fff', '#ffe14a'], 2.6); sfx('hit'); };
   const dropBot = (dx, dz) => {
     const l = Math.hypot(dx, dz) || 1; bot.state = 'fall'; bot.p = 0; bot.vx = dx / l * 3; bot.vz = dz / l * 3; bot.from.copy(N.position); bot.wet = false; bot.swing = bot.stun = 0; bot.to = null;
-    blend(jump, 0.05); jump.paused = true; jump.time = 0.83; tone(420, 60, 0.45, 0.2);
+    blend(jump, 0.05); jump.paused = true; jump.time = 0.83; sfx('dodge');
   };
   const hitMe = (d, word) => {
     if (safe > 0 || done) return;
     safe = d + L.immune; if (me.block()) return pop(T('הבועה חסמה!'));
-    stun = d; pop(word); puff(me.pos.x, 1.3, me.pos.z, 14, ['#fff', '#c14bff'], 2.6); tone(180, 60, 0.3, 0.25, 'square'); me.stunned();
+    stun = d; pop(word); puff(me.pos.x, 1.3, me.pos.z, 14, ['#fff', '#c14bff'], 2.6); sfx('hurt'); me.stunned();
   };
 
   // The rival sees it coming: a somersault over a star, or a leap away from the blade. Then it needs a moment before the next one
-  const dodges = () => { if (bot.dodgeCd > 0 || bot.state !== 'think' || bot.stun > 0 || bot.swing > 0 || Math.random() >= L.dodge) return false; bot.dodgeCd = L.dodgeCd; pop(T('התחמק!')); tone(500, 1200, 0.16, 0.1, 'triangle'); puff(N.position.x, 0.6, N.position.z, 10, ['#fff', '#ccc'], 2.2); return true; };
+  const dodges = () => { if (bot.dodgeCd > 0 || bot.state !== 'think' || bot.stun > 0 || bot.swing > 0 || Math.random() >= L.dodge) return false; bot.dodgeCd = L.dodgeCd; pop(T('התחמק!')); sfx('dodge'); puff(N.position.x, 0.6, N.position.z, 10, ['#fff', '#ccc'], 2.2); return true; };
   // What the player does to the bot
   W.throwStar = (o, extra) => { shots.push({ by: 'me', o, p: 0, from: new THREE.Vector3(me.pos.x, me.pos.y + 0.95, me.pos.z), d: Math.max(1, near()), stun: L.stun + extra, wait: 0.24, seen: false }); o.visible = false; scene.add(o); };
   W.slash = () => { if (!W.canSlash()) return false; bladeCd = L.bladeCd; if (dodges()) { leap(); return false; } pop(T('למים!')); puff(N.position.x, 1.2, N.position.z, 14, ['#fff', '#ffe14a'], 3); dropBot(N.position.x - me.pos.x, N.position.z - me.pos.z || 1); return true; };
@@ -133,7 +133,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   const arrive = () => {
     bot.s = bot.to; bot.to = null; me.grow(); idle.reset(); blend(idle, 0.12); rest(); ripple(bot.s.x, bot.s.z, bot.s.r);
     const trap = traps.find(x => x.s === bot.s && x.by === 'me');
-    if (trap) { unplant(trap); bot.stun = L.stuck; pop(T('היריב נתקע במלכודת!')); puff(N.position.x, 0.8, N.position.z, 12, ['#2fbf6b', '#fff'], 2.4); tone(500, 120, 0.3, 0.16, 'square'); }
+    if (trap) { unplant(trap); bot.stun = L.stuck; pop(T('היריב נתקע במלכודת!')); puff(N.position.x, 0.8, N.position.z, 12, ['#2fbf6b', '#fff'], 2.4); sfx('snap'); }
     if (bot.s.i >= L.goal) finish(false);
   };
 
@@ -149,7 +149,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
     bot.safe = Math.max(0, bot.safe - dt); bot.dodgeCd = Math.max(0, bot.dodgeCd - dt); bot.throwing = Math.max(0, bot.throwing - dt);
     if (bot.state === 'fall') {
       bot.p += dt; p.x = bot.from.x + bot.vx * bot.p; p.z = bot.from.z + bot.vz * bot.p; p.y = bot.from.y - bot.p * bot.p * 5 + bot.p * 3.5;
-      if (!bot.wet && p.y < 0) { bot.wet = true; ripple(p.x, p.z, 0.6); splash(p.x, p.z, 20, 4); }
+      if (!bot.wet && p.y < 0) { bot.wet = true; ripple(p.x, p.z, 0.6); splash(p.x, p.z, 20, 4); sfx('plop', WORLDS[STAGES[W.stage].world].id); }
       N.visible = p.y > -2.4;
       if (bot.p >= L.fallTime) { const q = spot(bot.s); p.set(q.x, groundY(bot.s), q.z); N.visible = true; bot.safe = 1 + L.recover * 0.6; bot.yaw = 0; mixer.stopAllAction(); idle.reset().setEffectiveWeight(1).play(); now = idle; puff(q.x, 1, q.z, 10, ['#c14bff', '#fff'], 2); rest(); }
       return;
@@ -171,14 +171,14 @@ export function createRace({ scene, stones, TOP, fx, me }) {
       return;
     }
     bot.blade -= dt; bot.star -= dt;
-    if (bot.blade <= 0 && ground && near() < L.reach) { bot.blade = rnd(...L.bladeEvery); bot.swing = L.bladeWarn; blend(slashA, 0.05); slashA.time = 0.05; tone(300, 700, 0.2, 0.12, 'sawtooth'); return; }
+    if (bot.blade <= 0 && ground && near() < L.reach) { bot.blade = rnd(...L.bladeEvery); bot.swing = L.bladeWarn; blend(slashA, 0.05); slashA.time = 0.05; sfx('ready'); return; }
     if (bot.star <= 0 && ground && near() < L.starRange) {
       bot.star = rnd(...L.starEvery); bot.throwing = 0.6; bot.yaw = Math.atan2(me.pos.x - p.x, me.pos.z - p.z); blend(throwA, 0.06); throwA.time = 0.1;
       const aim = (x, z, wait) => { const o = closet.thrower(star.id, base), r = warn.clone(); r.visible = false; if (o.children[0] && star.id === 'star') o.children[0].visible = true; scene.add(o, r); o.visible = false; shots.push({ by: 'bot', o, ring: r, p: 0, from: new THREE.Vector3(p.x, p.y + 0.95, p.z), to: new THREE.Vector3(x, TOP + 0.8, z), wait }); };
       aim(me.pos.x, me.pos.z, 0.15);
       // The neon boss also covers stones ahead of the player, but always leaves one free
       if (L.volley) { const ahead = stones.filter(s => s.i === me.cur.i + 1).sort((a, b) => Math.hypot(a.x - me.pos.x, a.z - me.pos.z) - Math.hypot(b.x - me.pos.x, b.z - me.pos.z)); if (ahead.length > 1) aim(ahead[0].x, ahead[0].z, 0.3); }
-      tone(900, 1700, 0.16, 0.07, 'triangle'); return;
+      sfx('throwing'); return;
     }
     if (!bot.throwing) { if (now !== idle) blend(idle, 0.2); bot.yaw = 0; }
     bot.wait -= dt;
@@ -188,7 +188,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   // dt is real time; wdt slows down with the slow-time power
   W.update = (dt, wdt) => {
     if (!W.on) return; time += dt;
-    if (count > 0) { const was = Math.ceil(count); count -= dt; if (Math.ceil(count) !== was && count <= L.count) { me.meet(false); pop(count > 0 ? String(Math.ceil(count)) : T('קדימה!')); tone(count > 0 ? 440 : 880, count > 0 ? 440 : 880, 0.2, 0.12, 'triangle'); } }
+    if (count > 0) { const was = Math.ceil(count); count -= dt; if (Math.ceil(count) !== was && count <= L.count) { me.meet(false); pop(count > 0 ? String(Math.ceil(count)) : T('קדימה!')); sfx(count > 0 ? 'count' : 'start'); } }
     else if (!done) {
       t += dt; stun = Math.max(0, stun - dt); safe = Math.max(0, safe - dt); bladeCd = Math.max(0, bladeCd - dt); trapCd = Math.max(0, trapCd - dt);
       reloadT += dt; if (reloadT > L.reload) { reloadT = 0; me.reload(); }
