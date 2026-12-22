@@ -3,7 +3,7 @@
 <title>נינג׳ה על הנחל</title>
 <meta name="claude:search" content="A 3D ninja game in Hebrew. Swipe to choose a river pebble and release to leap to it without falling in the water. Horned dragon ninjas guard some stones and must be beaten with a sword slash or a thrown shuriken, while big fire dragons spit fireballs at anyone nearby. Coins buy ninja outfits with special powers, blades and throwing weapons in a shop with a live 3D preview. It gets harder as the score climbs, and the river runs through five worlds, each ending in a boss ninja fight. A stone hopping, swipe-to-jump arcade game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:ital,wght@0,500;0,700;1,900&display=swap">
 <style>
 :root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
 *{box-sizing:border-box;min-width:0}
@@ -15,16 +15,16 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 </style></head><body><main>
 <style>
 #hud{position:absolute;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2}
-#score{font:700 84px/.85 Karantina,Rubik,sans-serif;text-shadow:0 3px 0 #0005}
+#score{font:italic 900 62px/1 'Dela Gothic One',Rubik,sans-serif;text-shadow:0 3px 0 #0005}
 #hud button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#0006;color:#fff;font:inherit;cursor:pointer}
 #lvl{font-size:17px;text-shadow:0 2px 0 #0006}
 #boss{position:absolute;inset:14px 0 auto;margin:auto;width:min(260px,34%);font-size:15px;line-height:1.2;text-align:center;z-index:2;pointer-events:none;text-shadow:0 2px 0 #0008}
 #boss[hidden]{display:none}
 #boss div{height:16px;padding:3px;margin-top:3px;border-radius:9px;background:#000b}
 #boss div span{display:block;height:100%;border-radius:6px;background:#ff3b2e;transform-origin:right;transition:transform .25s}
-.fight #score{font-size:58px}
+.fight #score{font-size:44px}
 .fight #tip{top:122px}
-.fight #pop{top:max(48%,300px);font-size:38px}
+.fight #pop{top:max(48%,300px);font-size:28px}
 #react{position:absolute;inset:168px 0 auto;margin:auto;width:190px;height:14px;padding:3px;border-radius:9px;background:#000a;z-index:2;pointer-events:none}
 #react[hidden]{display:none}
 #react span{display:block;height:100%;border-radius:6px;background:#ffe14a;transform-origin:right}
@@ -49,7 +49,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .race #tip{top:156px}
 .coin{display:inline-block;width:1.15em;height:1.15em;flex:none;border-radius:50%;background:linear-gradient(#7a4a08,#7a4a08) center/32% 32% no-repeat,#ffc62e;box-shadow:inset 0 0 0 2px #d98e12;vertical-align:-.2em}
 #purse{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#0006;font-size:20px;font-variant-numeric:tabular-nums}
-#pop{position:absolute;inset:max(27%,176px) 0 auto;text-align:center;font:700 46px/1 Karantina,Rubik,sans-serif;text-shadow:0 3px 0 #0006;pointer-events:none;opacity:0;margin:0}
+#pop{position:absolute;inset:max(27%,176px) 0 auto;text-align:center;font:italic 900 34px/1.15 'Dela Gothic One',Rubik,sans-serif;text-shadow:0 3px 0 #0006;pointer-events:none;opacity:0;margin:0}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 </style>
@@ -83,7 +83,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #panel{position:absolute;inset:auto 0 0;z-index:3;padding:56px 16px 24px;text-align:center;background:linear-gradient(#0000,var(--deep) 32%);pointer-events:none}
 #panel[hidden]{display:none}
 #panel>*{max-width:420px;margin-inline:auto}
-h1{margin:0 0 4px;font:700 52px/1 Karantina,Rubik,sans-serif}
+h1{margin:0 0 4px;font:italic 900 38px/1.15 'Dela Gothic One',Rubik,sans-serif}
 #panel p{margin:0 auto 14px}
 #panel button{pointer-events:auto;min-height:48px;border:0;border-radius:12px;font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -117,7 +117,47 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #buy[aria-disabled=true]{background:#d9c7a3!important;color:#4c3b33!important;cursor:default}
 #kept{margin:7px 0 0;text-align:center;font-size:13px}
 </style>
-<section id="shop" aria-label="חנות" hidden><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
+<style>
+/* Manga look, after the janimation kit: ink outlines, hard offset shadows, halftone paper, sound-effect lettering */
+:root{--ink:#17152e;--paper:#fff4dd}
+body,#panel button,#shop button{font-weight:700}
+#score,#pop,h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent)}
+#pop{rotate:-5deg}
+h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;height:1.35em;margin-inline-end:10px;vertical-align:.15em;background:var(--accent);color:#fff;border:2.5px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);font:24px/1 'Dela Gothic One',serif;-webkit-text-stroke:0;text-shadow:none;rotate:-8deg}
+#shop{border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
+#shophead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#shophead b{font:italic 900 26px/1 'Dela Gothic One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
+#shophead i{font:normal 16px/1 'Dela Gothic One',serif;padding:6px 9px;background:var(--accent);color:#fff;border:2.5px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);rotate:-4deg}
+#shop #tabs{gap:8px}
+#shop #tabs button,#shop #tabs #shut,#shop #goods button,#shop #buy{border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+#shop #tabs button{border-radius:10px;background:#fff;font-style:italic;font-weight:900}
+#shop #tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--accent)}
+#shop button:active:not([aria-disabled=true]){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#shop #goods{gap:10px;padding:1px 3px 4px 1px}
+#shop #goods button{border-radius:8px;background:#fff}
+#shop #goods button[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent),6px 6px 0 var(--ink);rotate:-1.5deg}
+#goods span{font-style:italic;font-weight:900}
+#goods img{border-bottom:2px solid var(--ink);border-radius:4px;background:radial-gradient(#e5342b33 1.3px,#0000 1.7px) 0 0/6px 6px,#f7e6c4}
+#note{position:relative;padding:8px 12px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font-size:14px}
+#shop #buy{border-radius:12px;font:italic 900 19px/1.2 'Dela Gothic One',Rubik,sans-serif!important}
+#shop #buy[aria-disabled=true]{box-shadow:none}
+#shop{padding-top:8px}
+#shophead{margin-bottom:6px}
+#shophead b{font-size:21px}
+#shophead i{font-size:14px;padding:4px 8px}
+#shop #tabs{margin-bottom:8px}
+#shop #tabs button{min-height:40px}
+#shop #goods{gap:8px}
+#shop #goods button{padding-bottom:4px;line-height:1.2}
+#goods img{height:54px}
+#note{margin:6px 0;padding:5px 10px;font-size:13px;line-height:1.35}
+#shop #buy{position:sticky;bottom:0;z-index:1;min-height:44px}
+#kept{margin-top:5px;font-size:12px}
+.ja-fx{position:fixed;inset:0;direction:ltr;pointer-events:none;z-index:9999;overflow:hidden}
+.ja-fx>*{position:absolute;white-space:nowrap}
+.ja-sfx{display:block;font:italic 900 56px/1 'Dela Gothic One',sans-serif;color:var(--ink);-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
+</style>
+<section id="shop" aria-label="חנות" hidden><div id="shophead"><i aria-hidden="true">忍具屋</i><b>חנות</b></div><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
 </main>
 <style>
 #story { margin:0; padding:0; border:0; max-width:none; max-height:none; width:100%; height:100%; background:#110f19; color:#fff1cd }
@@ -159,6 +199,7 @@ const $ = i => document.getElementById(i);
 try {
   const { T, lang, toggleLang, translateData, translatePage } = await import('./i18n.js');
   translatePage(); $('lang').textContent = lang === 'en' ? 'עברית' : 'English'; $('lang').onclick = toggleLang;
+  const manga = await import('./manga.js');
   const THREE = await import('three');
   const { buildNinja, CLANS } = await import('./ninja.js');
   const { buildDragon, buildDrake, BREEDS } = await import('./dragon.js');
@@ -640,14 +681,16 @@ try {
   const tryOn = id => { pick = id; wear({ [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab !== 'suit') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); };
   const openShop = () => { $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; yaw = 0.35; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); kept(); tryOn(using(tab).id); };
   const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); reset(); yaw = 0; $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.'); $('again').hidden = true; $('panel').hidden = false; };
+  const middle = id => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
   const buy = () => {
     const x = item(tab, pick); if (using(tab).id === pick) return; wake();
-    if (!has(tab, pick)) { if (coins() < x.price) return tone(200, 140, 0.18, 0.12, 'square'); bank.owned.push(tab + ':' + pick); [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.08)); puff(0, 1.2, 0.3, 20, ['#ffc62e', '#fff', '#ff5a3c'], 3.2); }
+    if (!has(tab, pick)) { if (coins() < x.price) { const [bx, by, r] = middle('buy'); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); return tone(200, 140, 0.18, 0.12, 'square'); } bank.owned.push(tab + ':' + pick); [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.08)); puff(0, 1.2, 0.3, 20, ['#ffc62e', '#fff', '#ff5a3c'], 3.2); }
     bank[tab] = pick; picked = true; store(true); wear(); goods();
+    const [bx, by, r] = middle('buy'); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
   $('open').onclick = openShop; $('versus').onclick = () => { wake(); $('pop').classList.remove('on'); if (race.on) { race.on = false; shutShop(); } else { race.on = true; again(); } }; $('shut').onclick = shutShop; $('buy').onclick = buy;
-  $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); } });
-  $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); } };
+  $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
+  $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); const [, y, r] = middle('g-' + id); manga.puff(r.right - 8, r.top + 8, 14); manga.ticks(r.left + 10, r.top + 4); } };
 
   let clanAt = 0;
   const clan = i => {
