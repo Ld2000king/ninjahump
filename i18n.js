@@ -27,6 +27,20 @@ const EN = {
   'צייד הנחל': 'River hunter', 'נצח אויב ראשון': 'Beat your first enemy', 'אימת הנחל': 'Terror of the river', 'נצח {n} אויבים': 'Beat {n} enemies', 'מפיל בוסים': 'Boss breaker', 'נצח בוס ראשון': 'Beat your first boss', 'שליט העולמות': 'Ruler of worlds', 'נצח {n} בוסים': 'Beat {n} bosses', 'מטייל': 'Traveller', 'הגע לכל {n} העולמות': 'Reach all {n} worlds',
   'ניצחון ראשון': 'First win', 'נצח את הבוט במרוץ': 'Beat the bot in a race', 'אלוף המרוצים': 'Race champion', 'נצח {n} מרוצים': 'Win {n} races', 'קנייה ראשונה': 'First purchase', 'קנה פריט בחנות': 'Buy something in the shop', 'אספן': 'Collector', 'קנה {n} פריטים בחנות': 'Buy {n} things in the shop',
   'הסיפור': 'The story', 'בחר עולם': 'Pick a world', 'צא למסע': 'Set off', 'המסע בנחל': 'The river journey', 'נעול': 'Locked', 'הבוס הובס': 'Boss beaten', 'הבוס: {boss}': 'Boss: {boss}', 'ניצחונות: {n}': 'Wins: {n}',
+  'ליבה בוערת': 'Burning core', '4 הנחיתות הבאות שורפות כל אויב שעל האבן': 'Your next 4 landings burn any enemy on the stone', 'שריון בזלת, רעמת אש וכבשן על הגב': 'Basalt armour, a mane of fire and a furnace on the back', 'נשרף!': 'Burned!',
+  'שורשים': 'Roots', 'האבנים שלפניך גדלות ונעצרות. מול בוס מחזירה לב': 'The stones ahead grow and stop moving. Against a boss it gives back a heart', 'כובע קש עם נבט ותרמיל במבוק': 'A straw hat with a sprout and a bamboo pack',
+  'מגנט שמש': 'Sun magnet', 'מושך אליך את כל המטבעות שמסביב': 'Pulls in every coin around you', 'קרני זהב וכנפי חרפושית': 'Golden horns and beetle wings',
+  'ריצת ניאון': 'Neon rush', '3 קפיצות מהירות ברצף': '3 quick leaps in a row', 'אוזניות, נעליים זוהרות ותיק ברק': 'Headphones, glowing shoes and a lightning pack',
+  'זינוק נמר': 'Leopard pounce', 'מזנק על האויב הקרוב ומפיל אותו': 'Pounces on the nearest enemy and takes it down', 'נמר שלג עם אוזניים וזנב': 'A snow leopard with ears and a tail', 'טרף!': 'Pounced!',
+  'כנפי עגור': 'Crane wings', '5 הקפיצות הבאות תמיד נוחתות על אבן. מול בוס חוסמת פגיעה': 'Your next 5 jumps always land on a stone. Against a boss it blocks a hit', 'עגור אוריגמי מזהב': 'A golden origami crane',
+  // Treasure chests and the suits inside them
+  'תיבה! קפוץ עליה כדי לפתוח': 'A chest! Jump on it to open it', 'חליפה חדשה!': 'New outfit!', 'מחכה לך בחנות. לחץ כדי להמשיך': 'Waiting in the shop. Tap to go on', 'כבר יש לך את החליפה': 'You already have this outfit', 'מטבעות!': 'Coins!', 'אוצר!': 'Treasure!', 'אופס, מקפצה!': 'Oops, a spring!', 'זינוק קדימה!': 'Leap ahead!',
+  'נוצל': 'Used', 'מוכן': 'Ready', 'נחסם!': 'Blocked!', 'לייזר!': 'Laser!', 'קמת לתחייה!': 'You rose again!', 'מתיבה': 'Chest', 'מחכה בתיבות: {world}': 'In chests: {world}', '{name}: {note}.': '{name}: {note}.',
+  'שומר הבמבוק': 'Bamboo Guard', 'חומת במבוק': 'Bamboo wall', 'חוסמת את המכה או הירייה הבאה': 'Blocks the next strike or shot', 'כובע קש ושריון במבוק': 'A straw hat and bamboo armour',
+  'סייבר': 'Cyber', 'קרן לייזר': 'Laser beam', 'מפילה את כל האויבים בקו ישר': 'Takes down every enemy in a straight line', 'אוזניות, משקף וסילון גב': 'Headphones, a visor and a jet pack',
+  'נינג׳ת הכפור': 'Frost Ninja', 'הקפאה': 'Freeze', 'אויבים קופאים ואבנים לא שוקעות 5 שניות': 'Freezes enemies and stops stones sinking for 5 seconds', 'כתר קרח וצווארון פרווה': 'An ice crown and a fur collar',
+  'עוף החול': 'Phoenix', 'קימה לתחייה': 'Rebirth', 'מצילה אותך פעם אחת בכל משחק': 'Saves you once every run', 'כנפי אש וזנב נוצות': 'Wings of fire and a feather tail',
+  'פרעה': 'Pharaoh', 'ברכת פרעה': 'Pharaoh’s blessing', 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה': 'The next chest is always good. Against a boss or the bot it blocks a hit', 'כיסוי ראש מפוספס וצווארון זהב': 'A striped headdress and a gold collar',
   // Enemies
   'נינג׳ה דרקון': 'Dragon Ninja', 'דרקון האש': 'Fire Dragon', 'כדור אש': 'Fireball', 'נינג׳ה רובוט': 'Robot Ninja', 'פטרודקטיל מכני': 'Robot Pterodactyl', 'כדור פלזמה': 'Plasma ball', 'נינג׳ה יטי': 'Yeti Ninja', 'ממותת הקרח': 'Ice Mammoth', 'כדור שלג': 'Snowball', 'נינג׳ה שד': 'Demon Ninja', 'צב הר געש': 'Volcano Tortoise', 'כדור לבה': 'Lava ball', 'נינג׳ה תן': 'Jackal Ninja', 'עקרב ענק': 'Giant Scorpion', 'כדור ארס': 'Venom ball',
   // Race

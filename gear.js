@@ -2,15 +2,29 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { growDragon } from './dragon.js';
+import { growEmber } from './ember.js';
+import { growSuit, palette } from './wardrobe5.js';
 
 // Suit colours: suit = limbs, body = torso, hood = head. A suit without colours follows the chosen clan.
+// chest: the world whose treasure chests hide this suit. It cannot be bought.
 export const SUITS = [
   { id: 'classic', name: 'קלאסית', price: 0, power: { id: 'dash', name: 'זינוק צל', note: 'קופץ לבד לאבן הבאה', cd: 8 }, note: 'משתנה לפי צבע השבט' },
   { id: 'samurai', name: 'סמוראי', price: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
   { id: 'panda', name: 'פנדה', price: 90, power: { id: 'bubble', name: 'בועת הצלה', note: 'מצילה אותך מהנפילה הבאה', cd: 12 }, note: 'אוזניים, זנב והרבה חמידות', suit: '#24242a', body: '#f4f2ec', hood: '#f4f2ec', dark: '#1a1a1f', accent: '#58ad46', wrap: '#24242a', skin: '#2a2a30' },
   { id: 'shadow', name: 'צללים', price: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
   { id: 'dragon', name: 'דרקון', price: 200, power: { id: 'soar', name: 'תעופה', note: 'עף שלוש שורות קדימה ואוסף מטבעות בדרך', cd: 10 }, note: 'קרניים, כנפיים וזנב', suit: '#1f6e58', dark: '#0f3430', accent: '#f0a52b', wrap: '#e9d98f' },
-  { id: 'gold', name: 'מלך הזהב', price: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true }
+  { id: 'gold', name: 'מלך הזהב', price: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true },
+  { id: 'ember', name: 'Ember Core', price: 260, power: { id: 'burn', name: 'ליבה בוערת', note: '4 הנחיתות הבאות שורפות כל אויב שעל האבן', cd: 10 }, note: 'שריון בזלת, רעמת אש וכבשן על הגב', suit: '#302939', dark: '#1b1925', accent: '#cc172b', wrap: '#392f39', gold: '#995238' },
+  { id: 'scout', name: 'Bamboo Scout', price: 110, power: { id: 'roots', name: 'שורשים', note: 'האבנים שלפניך גדלות ונעצרות. מול בוס מחזירה לב', cd: 9 }, note: 'כובע קש עם נבט ותרמיל במבוק', ...palette(0) },
+  { id: 'scarab', name: 'Sun Scarab', price: 150, power: { id: 'magnet', name: 'מגנט שמש', note: 'מושך אליך את כל המטבעות שמסביב', cd: 6 }, note: 'קרני זהב וכנפי חרפושית', ...palette(3) },
+  { id: 'rush', name: 'Neon Rush', price: 170, power: { id: 'rush', name: 'ריצת ניאון', note: '3 קפיצות מהירות ברצף', cd: 9 }, note: 'אוזניות, נעליים זוהרות ותיק ברק', ...palette(1), gold: '#d8ff7a' },
+  { id: 'paw', name: 'Frost Paw', price: 190, power: { id: 'pounce', name: 'זינוק נמר', note: 'מזנק על האויב הקרוב ומפיל אותו', cd: 7 }, note: 'נמר שלג עם אוזניים וזנב', ...palette(2) },
+  { id: 'crane', name: 'Golden Crane', price: 230, power: { id: 'glide', name: 'כנפי עגור', note: '5 הקפיצות הבאות תמיד נוחתות על אבן. מול בוס חוסמת פגיעה', cd: 10 }, note: 'עגור אוריגמי מזהב', ...palette(4) },
+  { id: 'guard', name: 'שומר הבמבוק', price: 0, chest: 'valley', power: { id: 'ward', name: 'חומת במבוק', note: 'חוסמת את המכה או הירייה הבאה', cd: 9 }, note: 'כובע קש ושריון במבוק', suit: '#4c7f3b', dark: '#22361d', accent: '#e0b64a', wrap: '#d8cb92' },
+  { id: 'cyber', name: 'סייבר', price: 0, chest: 'neon', power: { id: 'laser', name: 'קרן לייזר', note: 'מפילה את כל האויבים בקו ישר', cd: 9 }, note: 'אוזניות, משקף וסילון גב', suit: '#e6ecfb', body: '#2b2f5a', hood: '#e6ecfb', dark: '#20244a', accent: '#ff3d92', wrap: '#8f9cc8', skin: '#1b2146', white: '#9ff6ff', glow: '#d11a6c' },
+  { id: 'frost', name: 'נינג׳ת הכפור', price: 0, chest: 'ice', power: { id: 'freeze', name: 'הקפאה', note: 'אויבים קופאים ואבנים לא שוקעות 5 שניות', cd: 10 }, note: 'כתר קרח וצווארון פרווה', suit: '#7cc6ea', body: '#4d97cc', hood: '#d6f1fd', dark: '#2b628f', accent: '#ffffff', wrap: '#eaf8ff' },
+  { id: 'phoenix', name: 'עוף החול', price: 0, chest: 'lava', power: { id: 'rebirth', name: 'קימה לתחייה', note: 'מצילה אותך פעם אחת בכל משחק', cd: 0, auto: true }, note: 'כנפי אש וזנב נוצות', suit: '#d23a1a', body: '#f0701f', hood: '#b3241a', dark: '#5a1414', accent: '#ffcf3d', wrap: '#ffd98a' },
+  { id: 'pharaoh', name: 'פרעה', price: 0, chest: 'desert', power: { id: 'luck', name: 'ברכת פרעה', note: 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה', cd: 10 }, note: 'כיסוי ראש מפוספס וצווארון זהב', suit: '#f3ead2', body: '#f3ead2', hood: '#f0b92c', dark: '#1d3f86', accent: '#2a63b8', wrap: '#f2b834' }
 ];
 export const SWORDS = [
   { id: 'katana', name: 'קטאנה', price: 0, note: 'החרב הנאמנה שלך', trail: '#ffffff' },
@@ -68,7 +82,7 @@ export function wardrobe(ninja) {
   const J = ninja.joints, M = ninja.materials, body = M.suit.clone(), hood = M.suit.clone(), base = {};
   for (const k in M) base[k] = M[k].color.clone();
   J.Chest.getObjectByName('Chest_suit').material = J.Hips.getObjectByName('Hips_suit').material = body; J.Head.getObjectByName('Head_suit').material = hood;
-  const extras = {}, live = {};
+  const extras = {}, live = {}, fit = {};
   const cape = (put, color, trim, torn) => {
     const s = new THREE.Shape(); s.moveTo(-0.24, 0); s.lineTo(0.24, 0); s.quadraticCurveTo(0.34, -0.5, 0.4, -0.86);
     if (torn) for (const [x, y] of [[0.28, -0.74], [0.2, -0.94], [0.08, -0.78], [-0.02, -0.98], [-0.14, -0.78], [-0.24, -0.92], [-0.3, -0.74], [-0.4, -0.88]]) s.lineTo(x, y); else s.quadraticCurveTo(0, -0.98, -0.4, -0.86);
@@ -98,14 +112,65 @@ export function wardrobe(ninja) {
       put('Head', mesh(new THREE.CylinderGeometry(0.29, 0.25, 0.15, 24, 1, true), gold, [0, 0.9, 0]));
       for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, x = Math.sin(a) * 0.28, z = Math.cos(a) * 0.28; put('Head', mesh(new THREE.ConeGeometry(0.075, 0.2, 8), gold, [x, 1.04, z])); put('Head', mesh(new THREE.SphereGeometry(0.036, 10, 8), glow(i % 2 ? '#e5253f' : '#2f8df0', 0.4), [x, 1.16, z])); }
       return cape(put, '#a3142e', '#fff6e0', false);
+    },
+    ember(put) { const e = growEmber(ninja); e.parts.forEach(o => put(null, o)); fit.ember = e.wear; },
+    ...Object.fromEntries(['scout', 'rush', 'paw', 'scarab', 'crane'].map((id, i) => [id, put => { const e = growSuit(i, ninja); e.parts.forEach(o => put(null, o)); fit[id] = e.wear; }])),
+    // The suits hidden in treasure chests, one for each world
+    guard(put) {
+      const straw = mat('#dcb964', { flatShading: true }), rim = mat('#a57f38'), cane = mat('#8cbf4a'), knot = mat('#557f2f'), leaf = mat('#5fa83f', { side: THREE.DoubleSide });
+      put('Head', mesh(new THREE.ConeGeometry(0.8, 0.44, 20), straw, [0, 0.93, -0.02], [0.06, 0, 0])); put('Head', mesh(new THREE.TorusGeometry(0.79, 0.03, 8, 30), rim, [0, 0.715, -0.035], [H + 0.06, 0, 0]));
+      for (let k = 0; k < 5; k++) { put('Chest', mesh(cyl(0.045, 0.045, 0.3), cane, [-0.18 + k * 0.09, 0.17, 0.225])); put('Chest', mesh(cyl(0.05, 0.05, 0.03), knot, [-0.18 + k * 0.09, 0.17 + (k % 2 ? 0.06 : -0.05), 0.225])); }
+      for (const [S, s] of [['L', 1], ['R', -1]]) for (let k = 0; k < 3; k++) { const x = s * (0.1 + k * 0.014), y = 0.1 - k * 0.08; put('Arm' + S, mesh(cyl(0.052, 0.052, 0.36), cane, [x, y, 0], [H, 0, 0])); put('Arm' + S, mesh(cyl(0.057, 0.057, 0.03), knot, [x, y, 0.07 - k * 0.05], [H, 0, 0])); }
+      const cloak = new THREE.Group(); cloak.position.set(0, 0.36, -0.25); for (let r = 0; r < 3; r++) for (let k = 0; k < 6 - r % 2; k++) { const a = (k - (5 - r % 2) / 2) * 0.13; cloak.add(mesh(new THREE.SphereGeometry(1, 8, 6), leaf, [a, -0.12 - r * 0.2, -0.02 - r * 0.02], [0.1, 0, a * 0.9], [0.075, 0.2, 0.022])); } put('Chest', cloak);
+      return t => { cloak.rotation.x = 0.16 + Math.sin(t * 2.4) * 0.05; };
+    },
+    cyber(put) {
+      const shell = mat('#f4f7ff', { metalness: 0.3, roughness: 0.3 }), dark = mat('#1b1f42', { metalness: 0.3, roughness: 0.4 }), cyan = glow('#23e0ff', 1.1), pink = glow('#ff3d92', 1);
+      put('Head', mesh(new RoundedBoxGeometry(0.82, 0.17, 0.3, 4, 0.07), dark, [0, 0.72, 0.36], [-0.42, 0, 0])); put('Head', mesh(new RoundedBoxGeometry(0.72, 0.1, 0.3, 4, 0.05), cyan, [0, 0.728, 0.385], [-0.42, 0, 0]));
+      put('Head', mesh(new RoundedBoxGeometry(0.07, 0.12, 0.72, 3, 0.03), pink, [0, 0.93, -0.12], [0.28, 0, 0]));
+      const jets = []; for (const [S, s] of [['L', 1], ['R', -1]]) {
+        put('Head', mesh(cyl(0.18, 0.18, 0.12, 24), shell, [s * 0.55, 0.42, -0.02], [0, 0, H])); put('Head', mesh(new THREE.TorusGeometry(0.115, 0.024, 8, 24), cyan, [s * 0.615, 0.42, -0.02], [0, H, 0])); put('Head', mesh(new RoundedBoxGeometry(0.045, 0.42, 0.1, 2, 0.015), shell, [s * 0.6, 0.72, -0.08], [-0.25, 0, s * -0.16])); put('Head', mesh(new THREE.SphereGeometry(0.04, 10, 8), pink, [s * 0.635, 0.94, -0.135]));
+        put('Arm' + S, mesh(new RoundedBoxGeometry(0.25, 0.2, 0.32, 3, 0.05), shell, [s * 0.07, 0.03, 0])); put('Arm' + S, mesh(new RoundedBoxGeometry(0.2, 0.03, 0.27, 2, 0.01), cyan, [s * 0.075, 0.14, 0])); put('Fore' + S, mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 22), cyan, [0, -0.13, 0], [H, 0, 0])); put('Shin' + S, mesh(new THREE.TorusGeometry(0.115, 0.02, 8, 22), cyan, [0, -0.2, 0], [H, 0, 0]));
+        put('Chest', mesh(cyl(0.095, 0.115, 0.36, 18), shell, [s * 0.14, 0.2, -0.34])); put('Chest', mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), pink, [s * 0.14, 0.27, -0.34], [H, 0, 0])); const f = mesh(new THREE.ConeGeometry(0.075, 0.22, 12), cyan, [s * 0.14, -0.08, -0.34], [Math.PI, 0, 0]); put('Chest', f); jets.push(f);
+      }
+      put('Chest', mesh(cyl(0.09, 0.09, 0.05, 6), cyan, [0, 0.2, 0.245], [H, 0, 0]));
+      return t => jets.forEach((f, i) => { f.scale.y = 0.8 + Math.abs(Math.sin(t * 17 + i)) * 0.6; });
+    },
+    frost(put) {
+      const ice = mat('#8fdcff', { flatShading: true, roughness: 0.12, emissive: '#1f86c9', emissiveIntensity: 0.35 }), pale = mat('#ecfaff', { flatShading: true, roughness: 0.2 }), fur = mat('#ffffff', { roughness: 0.95 }), shard = (r, h) => new THREE.ConeGeometry(r, h, 5), star = new THREE.Group();
+      for (let k = 0; k < 9; k++) { const a = (k - 4) * 0.36, h = 0.34 - Math.abs(k - 4) * 0.03; put('Head', mesh(shard(0.075, h), k % 2 ? pale : ice, [Math.sin(a) * 0.46, 0.84 + Math.cos(a) * 0.17, Math.cos(a) * 0.2 + 0.02], [0.12, 0, -a * 0.75])); }
+      for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; put('Chest', mesh(new THREE.IcosahedronGeometry(0.1, 1), fur, [Math.sin(a) * 0.27, 0.41 + (k % 2) * 0.02, Math.cos(a) * 0.22])); }
+      for (const [S, s] of [['L', 1], ['R', -1]]) { for (let k = 0; k < 3; k++) put('Arm' + S, mesh(shard(0.075, 0.34 - k * 0.05), k % 2 ? pale : ice, [s * (0.07 + k * 0.07), 0.17 - k * 0.07, 0], [0, 0, s * (-0.2 - k * 0.45)])); for (let k = 0; k < 6; k++) { const a = k * 1.047; put('Fore' + S, mesh(new THREE.IcosahedronGeometry(0.05, 1), fur, [Math.sin(a) * 0.08, -0.22, Math.cos(a) * 0.08])); put('Shin' + S, mesh(new THREE.IcosahedronGeometry(0.06, 1), fur, [Math.sin(a) * 0.1, -0.06, Math.cos(a) * 0.1])); } }
+      for (let k = 0; k < 3; k++) star.add(mesh(new RoundedBoxGeometry(0.03, 0.24, 0.025, 2, 0.008), pale, [0, 0, 0], [0, 0, k * Math.PI / 3])); star.position.set(0, 0.17, 0.25); put('Chest', star);
+      const c = cape(put, '#bfe8fb', '#ffffff', false); return t => { c(t); star.rotation.z = t * 0.6; };
+    },
+    phoenix(put) {
+      const tones = ['#b3201a', '#f0561c', '#ffb02e', '#ffe05a'].map((c, i) => mat(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: 0.12 + i * 0.12 })), feather = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.11, 0.3, 0, 0.72); s.quadraticCurveTo(-0.11, 0.3, 0, 0); return new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false, curveSegments: 8 }); })();
+      for (let k = 0; k < 7; k++) put('Head', mesh(feather, tones[1 + k % 3], [(k - 3) * 0.035, 0.84, 0.12 - k * 0.012], [-0.5 - (k % 2) * 0.25, 0, (3 - k) * 0.24], [0.8, 0.72 - Math.abs(k - 3) * 0.08, 1])); put('Head', mesh(new THREE.OctahedronGeometry(0.075), glow('#ffe14a', 0.8), [0, 0.71, 0.47], [0, 0, 0], [1, 1.2, 0.5]));
+      const wings = [1, -1].map(s => { const g = new THREE.Group(); g.position.set(s * 0.12, 0.3, -0.27); for (let r = 0; r < 3; r++) for (let k = 0; k < 7 - r; k++) g.add(mesh(feather, tones[r], [s * (0.05 + k * 0.045), 0.06 - k * 0.012, r * 0.022], [0, 0, s * (-0.35 - k * 0.27)], [1.25, 1.32 - r * 0.36 - Math.abs(k - 2) * 0.07, 1])); put('Chest', g); return g; });
+      const tail = new THREE.Group(); tail.position.set(0, 0.02, -0.22); for (let k = 0; k < 5; k++) { tail.add(mesh(feather, tones[1 + k % 2], [(k - 2) * 0.04, 0, -k % 2 * 0.02], [Math.PI + 0.55, 0, (k - 2) * 0.2], [1.1, 1.25 - Math.abs(k - 2) * 0.16, 1])); } put('Hips', tail);
+      for (const [S, s] of [['L', 1], ['R', -1]]) for (let k = 0; k < 4; k++) put('Arm' + S, mesh(feather, tones[k % 3 + 1], [s * (0.05 + k * 0.03), 0.09, (k - 1.5) * 0.07], [0, 0, s * (-1.9 - k * 0.1)], [0.8, 0.42, 1]));
+      return t => { wings.forEach((g, i) => { const s = i ? -1 : 1; g.rotation.y = s * (0.3 + Math.sin(t * 3.4) * 0.2); g.rotation.z = s * Math.sin(t * 3.4) * 0.07; }); tail.rotation.y = Math.sin(t * 2.4) * 0.14; };
+    },
+    pharaoh(put) {
+      const gold = mat('#ffc62e', { metalness: 0.35, roughness: 0.3, emissive: '#7a4300', emissiveIntensity: 0.35 }), blue = mat('#2a63b8', { roughness: 0.5 }), red = glow('#e5253f', 0.4);
+      for (let k = 0; k < 6; k++) put('Head', mesh(new THREE.SphereGeometry(0.56, 30, 4, 0, Math.PI * 2, 0.08 + k * 0.185, 0.185), k % 2 ? blue : gold, [0, 0.41, -0.05], undefined, [1.03, 1, 1]));
+      for (const s of [1, -1]) for (let k = 0; k < 6; k++) put('Head', mesh(new RoundedBoxGeometry(0.13, 0.095, 0.36 - k * 0.025, 2, 0.02), k % 2 ? blue : gold, [s * (0.52 - k * 0.014), 0.36 - k * 0.09, -0.02 + k * 0.035], [0, 0, s * 0.07]));
+      const cobra = new THREE.CatmullRomCurve3([[0, 0.66, 0.48], [0, 0.74, 0.59], [0, 0.83, 0.55], [0, 0.89, 0.61]].map(p => new THREE.Vector3(...p))); put('Head', mesh(new THREE.TubeGeometry(cobra, 14, 0.035, 8), gold)); put('Head', mesh(new THREE.SphereGeometry(0.06, 12, 8), gold, [0, 0.9, 0.63], undefined, [1, 0.7, 1.25])); for (const s of [1, -1]) put('Head', mesh(new THREE.SphereGeometry(0.014, 8, 6), red, [s * 0.035, 0.92, 0.68]));
+      [[0.4, 0.33, gold], [0.36, 0.36, blue], [0.32, 0.345, gold]].forEach(([y, r, m]) => put('Chest', mesh(cyl(r, r + 0.02, 0.045, 28), m, [0, y, 0.005], undefined, [1, 1, 0.84]))); put('Chest', mesh(new THREE.OctahedronGeometry(0.06), red, [0, 0.3, 0.29], undefined, [1, 1.2, 0.5]));
+      put('Hips', mesh(new RoundedBoxGeometry(0.19, 0.36, 0.03, 2, 0.01), gold, [0, -0.15, 0.25], [-0.1, 0, 0])); put('Hips', mesh(new RoundedBoxGeometry(0.09, 0.32, 0.03, 2, 0.01), blue, [0, -0.15, 0.262], [-0.1, 0, 0]));
+      for (const [S, s] of [['L', 1], ['R', -1]]) { put('Arm' + S, mesh(new THREE.SphereGeometry(0.17, 16, 10, 0, Math.PI * 2, 0, H), gold, [s * 0.03, 0, 0], [0, 0, s * -0.35])); put('Fore' + S, mesh(cyl(0.098, 0.092, 0.1, 18), gold, [0, -0.17, 0])); put('Shin' + S, mesh(cyl(0.122, 0.112, 0.08, 18), gold, [0, -0.12, 0])); }
+      return cape(put, '#1f4f9e', '#ffc62e', false);
     }
   };
   const suit = (id, clan) => {
     const d = SUITS.find(s => s.id === id) || SUITS[0], c = d.suit ? d : clan;
+    for (const k in fit) fit[k](false); // the scarf goes home before another outfit is built or worn
     if (make[d.id] && !extras[d.id]) { const parts = extras[d.id] = []; live[d.id] = make[d.id]((j, o) => { if (j) J[j].add(o); parts.push(o); }); }
     for (const k in extras) for (const o of extras[k]) o.visible = k === d.id;
+    fit[d.id]?.(true);
     M.suit.color.set(c.suit); body.color.set(c.body || c.suit); hood.color.set(c.hood || c.suit); M.dark.color.set(c.dark); M.accent.color.set(c.accent);
-    for (const k of ['wrap', 'skin', 'white']) c[k] ? M[k].color.set(c[k]) : M[k].color.copy(base[k]);
+    for (const k of ['wrap', 'skin', 'white', 'gold']) c[k] ? M[k].color.set(c[k]) : M[k].color.copy(base[k]);
     for (const m of [M.accent, M.white]) { m.emissive.set(d.glow || '#000'); m.emissiveIntensity = 0.8; }
     for (const m of [M.suit, body, hood]) { m.metalness = d.shine ? 0.35 : 0; m.roughness = d.shine ? 0.3 : 0.75; m.emissive.set(d.shine ? '#6b3a00' : '#000'); m.emissiveIntensity = 0.45; }
     W.tick = live[d.id] || (() => { });
