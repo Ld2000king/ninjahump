@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>נינג׳ה על הנחל</title>
+<meta name="claude:search" content="A 3D ninja game in Hebrew. Swipe to choose a river pebble and release to leap to it without falling in the water. Horned dragon ninjas guard some stones and must be beaten with a sword slash or a thrown shuriken, while big fire dragons spit fireballs at anyone nearby. Coins buy ninja outfits with special powers, blades and throwing weapons in a shop with a live 3D preview. It gets harder as the score climbs, and the river runs through five worlds, each ending in a boss ninja fight. A stone hopping, swipe-to-jump arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--deep);color:#fff;font:500 16px/1.45 Rubik,Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#hud{position:absolute;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2}
+#score{font:700 84px/.85 Karantina,Rubik,sans-serif;text-shadow:0 3px 0 #0005}
+#hud button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#0006;color:#fff;font:inherit;cursor:pointer}
+#lvl{font-size:17px;text-shadow:0 2px 0 #0006}
+#boss{position:absolute;inset:14px 0 auto;margin:auto;width:min(260px,34%);font-size:15px;line-height:1.2;text-align:center;z-index:2;pointer-events:none;text-shadow:0 2px 0 #0008}
+#boss[hidden]{display:none}
+#boss div{height:16px;padding:3px;margin-top:3px;border-radius:9px;background:#000b}
+#boss div span{display:block;height:100%;border-radius:6px;background:#ff3b2e;transform-origin:right;transition:transform .25s}
+.fight #score{font-size:58px}
+.fight #tip{top:122px}
+.fight #pop{top:max(48%,300px);font-size:38px}
+#react{position:absolute;inset:168px 0 auto;margin:auto;width:190px;height:14px;padding:3px;border-radius:9px;background:#000a;z-index:2;pointer-events:none}
+#react[hidden]{display:none}
+#react span{display:block;height:100%;border-radius:6px;background:#ffe14a;transform-origin:right}
+#ouch{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(#0000 35%,#ff2a1ad0)}
+#ouch.on{animation:ouch .5s ease-out}
+@keyframes ouch{0%{opacity:1}100%{opacity:0}}
+#slow{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 120px 30px #6a35ff}
+#slow.on{opacity:.75}
+#side{display:grid;gap:8px;justify-items:end}
+.coin{display:inline-block;width:1.15em;height:1.15em;flex:none;border-radius:50%;background:linear-gradient(#7a4a08,#7a4a08) center/32% 32% no-repeat,#ffc62e;box-shadow:inset 0 0 0 2px #d98e12;vertical-align:-.2em}
+#purse{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#0006;font-size:20px;font-variant-numeric:tabular-nums}
+#pop{position:absolute;inset:max(27%,176px) 0 auto;text-align:center;font:700 46px/1 Karantina,Rubik,sans-serif;text-shadow:0 3px 0 #0006;pointer-events:none;opacity:0;margin:0}
+#pop.on{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+</style>
+<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false">צליל פועל</button></div></div>
+<div id="slow"></div><div id="ouch"></div><div id="boss" hidden><b id="bname"></b><div><span id="bhp"></span></div></div><div id="react" hidden><span></span></div><p id="pop"></p><p id="tip" role="status"></p>
+<style>
+#tip{position:absolute;inset:112px 16px auto;margin:0 auto;width:fit-content;max-width:330px;padding:8px 14px;border-radius:12px;background:#000a;text-align:center;pointer-events:none;z-index:2}
+#tip:empty{display:none}
+#arms{position:absolute;inset:auto 16px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;pointer-events:none;z-index:2}
+#arms[hidden]{display:none}
+#arms button{pointer-events:auto;touch-action:none;width:88px;height:88px;border:0;border-radius:50%;background:var(--sun);color:#1d1230;font:inherit;font-size:15px;line-height:1.1;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:2px;box-shadow:0 5px 0 #0006}
+#arms button:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+#arms button[aria-disabled=true]{background:#0006;color:#ffffffb0;box-shadow:none}
+#arms svg{width:34px;height:34px;fill:currentColor}
+#arms #power{position:relative;align-self:end;background:radial-gradient(#7a3cf0 0 38px,#0000 39px),conic-gradient(#ffe14a var(--p,0%),#0008 0);color:#fff;font-size:13px}
+#arms #power[aria-disabled=true]{background:radial-gradient(#35254f 0 38px,#0000 39px),conic-gradient(#ffe14a var(--p,0%),#0008 0);color:#ffffffc4}
+#power svg{width:26px;height:26px}
+#power span{max-width:68px}
+#power small{font-size:13px}
+#power small:empty{display:none}
+</style>
+<div id="arms" hidden><button id="sword" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M31 2Q17 9 10 20L14 24Q26 16 31 2ZM5 18L16 29L14 31L10 27L5 32L2 29L7 24L3 20Z"/></svg>חרב</button><button id="power" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path id="pico" fill-rule="evenodd" d=""/></svg><span id="pname"></span><small id="pleft"></small></button><button id="star" aria-disabled="true"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0L21 13L34 17L21 21L17 34L13 21L0 17L13 13ZM17 14A3 3 0 1 0 17 20A3 3 0 1 0 17 14Z"/></svg><span>כוכב <b id="ammo">3</b></span></button></div>
+<style>
+#panel{position:absolute;inset:auto 0 0;z-index:3;padding:56px 16px 24px;text-align:center;background:linear-gradient(#0000,var(--deep) 32%);pointer-events:none}
+#panel[hidden]{display:none}
+#panel>*{max-width:420px;margin-inline:auto}
+h1{margin:0 0 4px;font:700 52px/1 Karantina,Rubik,sans-serif}
+#panel p{margin:0 auto 14px}
+#panel button{pointer-events:auto;min-height:48px;border:0;border-radius:12px;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#again[hidden]{display:none}
+#row{display:flex;gap:8px;margin-bottom:10px!important}
+#row button{flex:1;font-size:18px;color:#1d1230;background:var(--sun)}
+#row #open{background:#ffc62e}
+#clans{display:flex;gap:8px}
+#clans button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
+#clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+#clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
+</style>
+<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="open">חנות</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
+<style>
+#shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
+#shop[hidden]{display:none}
+#shop button{border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#shop button:focus-visible{outline-color:#2a1a1f}
+#tabs{display:flex;gap:6px;margin-bottom:10px}
+#tabs button{flex:1;min-height:44px;border-radius:12px;background:#f0dcb4}
+#tabs button[aria-pressed=true]{background:#2a1a1f;color:#fff}
+#tabs #shut{flex:0 0 72px;background:none;box-shadow:inset 0 0 0 2px #2a1a1f}
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#goods button{padding:4px 4px 7px;border-radius:14px;background:#fff;font-size:15px;line-height:1.3;display:grid;justify-items:center;align-content:start}
+#goods button[aria-pressed=true]{box-shadow:0 0 0 3px #e5342b}
+#goods img{width:100%;height:72px;object-fit:contain;border-radius:10px;background:#f7e6c4}
+#goods small{font-size:14px}
+#note{margin:9px 0 8px;text-align:center}
+#buy{width:100%;min-height:50px;border-radius:14px;background:#e5342b!important;color:#fff!important;font-size:18px!important}
+#buy[aria-disabled=true]{background:#d9c7a3!important;color:#4c3b33!important;cursor:default}
+#kept{margin:7px 0 0;text-align:center;font-size:13px}
+</style>
+<section id="shop" aria-label="חנות" hidden><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = i => document.getElementById(i);
+try {
+  const THREE = await import('three');
+  const { buildNinja, CLANS } = await import('./ninja.js');
+  const { buildDragon, buildDrake, BREEDS } = await import('./dragon.js');
+  const { SUITS, SWORDS, STARS, wardrobe } = await import('./gear.js');
+  const { WORLDS, scenery, buildBoss } = await import('./worlds.js');
+  // Tuning: change these to change how the game feels
+  // Pairs are [at score 0, at a very high score]; ease is the score where about two thirds of the way is done
+  const G = { minJump: 0.7, maxJump: 4.7, dragGain: 1.55, ease: 170, levelEvery: 40, perfect: 0.18,
+    stone: [0.84, 0.47], gap: [2.2, 2.8], grace: [0.32, 0.07], sinkTime: [9, 2.6], drift: [0, 0.6], driftSpeed: [1.1, 2.5], clay: [0, 0.4], dragonGap: [5, 1.7], duel: [2, 0.75],
+    firstDrake: 8, drakeGap: [8, 4], drakeRange: 6, fireEvery: [3.5, 1.6], fireWarn: [1.3, 0.65], fireSpeed: [7, 12.5], foeEase: 110, drakeHits: 2, drakePts: 3, drakeCoins: 3,
+    firstDragon: 4, stars: 3, starsMax: 5, swordPts: 3, starPts: 2, coinOdds: 0.4, bigOdds: 0.14, bigCoin: 5, coinReach: 0.45, killCoins: 3, ahead: 6, slowFor: 7,
+    worldEvery: 75, bossFrom: 28, bossTo: 52, bossHp: 6, bossPts: 20, bossCoins: 15, bossWarn: [1.6, 0.85], bossOpen: [2.6, 1.6], arenaSink: 9 };
+  const LOOK = {
+    night: { water: '#1f7f8f', deep: '#123f52', foam: '#ffe3c2', bank: '#8f4a3c', leaf: '#f2683c', fog: '#f0916a', light: '#ffe2c0' },
+    fire: { water: '#d9682b', deep: '#5e1f18', foam: '#fff0b8', bank: '#6e2a20', leaf: '#ffc23d', fog: '#f7b04a', light: '#fff0cc' },
+    forest: { water: '#2f9c94', deep: '#12463f', foam: '#f2fbd8', bank: '#5d9a4c', leaf: '#2f7d4c', fog: '#b4dcae', light: '#fffbe0' },
+    snow: { water: '#2f86bd', deep: '#143f69', foam: '#ffffff', bank: '#e6eef5', leaf: '#ffffff', fog: '#bfe0f2', light: '#ffffff' }
+  };
+  const main = document.querySelector('main'), renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  main.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
+  scene.background = new THREE.Color(); scene.fog = new THREE.Fog('#fff', 13, 27);
+  const hemi = new THREE.HemisphereLight('#fff', '#55707a', 1.9), sun = new THREE.DirectionalLight('#fff', 3);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 6, bottom: -5, far: 24 });
+  scene.add(hemi, sun, sun.target);
+
+  // Water: drifting foam streaks, all in world space so the plane can follow the ninja
+  const U = { t: { value: 0 }, water: { value: new THREE.Color() }, deep: { value: new THREE.Color() }, foam: { value: new THREE.Color() }, fog: { value: new THREE.Color() } };
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(60, 70).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: 'varying vec3 w;varying float d;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;p=viewMatrix*p;d=-p.z;gl_Position=projectionMatrix*p;}',
+    fragmentShader: `uniform float t;uniform vec3 water,deep,foam,fog;varying vec3 w;varying float d;
+      float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.3);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      void main(){vec2 p=w.xz;p.x+=.35*sin(p.y*.7+t*.3);float a=n(vec2(p.x*1.5,p.y*.5+t*.75)),b=n(vec2(p.x*3.2+9.,p.y*.9+t*1.15));
+        vec3 c=mix(deep,water,smoothstep(.1,.75,a*.6+b*.4));float s=a*.55+b*.45;
+        c=mix(c,foam,.75*smoothstep(.025,.0,abs(s-.62)));c=mix(c,foam,.22*smoothstep(.02,.0,abs(s-.42)));
+        gl_FragColor=vec4(mix(c,fog,smoothstep(13.,27.,d)),1.);
+        #include <colorspace_fragment>
+      }` }));
+  scene.add(water);
+
+  // Pebbles
+  const pebble = seed => {
+    const g = new THREE.SphereGeometry(1, 36, 18), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), q = Math.min(1, Math.hypot(x, z)), a = Math.atan2(z, x);
+      const k = 1.06 + 0.07 * Math.sin(a * 2 + seed) + 0.04 * Math.sin(a * 3 + seed * 2.3);
+      p.setXYZ(i, x * k, y > 0 ? 0.3 * Math.pow(Math.max(0, 1 - q ** 5), 0.6) : y * 0.3, z * k);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  const shapes = [0, 1.7, 3.1, 4.6].map(pebble), tones = ['#b9aea4', '#a39c98', '#c9b9a4', '#8f949c'].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
+  const clay = new THREE.MeshStandardMaterial({ color: '#d0633f', roughness: 0.85 });
+  const foamMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.75, depthWrite: false }), foamGeo = new THREE.RingGeometry(1.02, 1.17, 40).rotateX(-Math.PI / 2);
+  const TOP = 0.3, stones = [], pool = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let score = 0; const hard = () => 1 - Math.exp(-score / G.ease), lv = p => p[0] + (p[1] - p[0]) * hard(), quick = p => p[0] + (p[1] - p[0]) * (1 - Math.exp(-score / G.foeEase));
+  const addStone = (x, z, r, i) => {
+    let s = pool.pop();
+    if (!s) { s = { g: new THREE.Group(), m: new THREE.Mesh(shapes[0], tones[0]), f: new THREE.Mesh(foamGeo, foamMat) }; s.m.castShadow = s.m.receiveShadow = true; s.f.position.y = 0.015; s.g.add(s.m, s.f); s.c = new THREE.Mesh(coinGeo, coinM); s.c.castShadow = true; scene.add(s.g, s.c); }
+    s.g.visible = true; s.m.geometry = shapes[(i + stones.length) % 4]; s.sinks = i > 5 && Math.random() < lv(G.clay); s.m.material = s.sinks ? clay : tones[(i * 3 + stones.length) % 4];
+    Object.assign(s, { x, z, z0: z, r, i, sink: 0, drift: i > 5 && Math.random() < lv(G.drift) ? rnd(0.25, 0.42) : 0, sure: false, ph: rnd(0, 6), born: 0, dip: 0, e: null, coin: 0, arena: false }); s.c.visible = false;
+    if (i > 0 && Math.random() < G.coinOdds) { const big = i > 3 && Math.random() < G.bigOdds; s.coin = big ? G.bigCoin : 1; s.c.material = big ? bigM : coinM; s.c.scale.setScalar(big ? 1.35 : 1); s.c.visible = true; }
+    s.g.scale.set(r, 1, r); s.g.position.set(x, 0, z); stones.push(s); return s;
+  };
+  // The river fills row by row. Every stone always has at least one stone within reach in the row after it.
+  let dragonAt = G.firstDragon, drakeAt = G.firstDrake, row = 0, rowZ = 0, last = [];
+  const nextRow = () => {
+    row++; const h = hard(), idleFoe = big => foes.find(e => e.drake === big && !e.stone && !e.dead), big = row >= drakeAt && idleFoe(true), foe = big || row >= dragonAt && idleFoe(false), z = rowZ + lv(G.gap) + rnd(-0.15, 0.25);
+    let n = row < 3 ? 2 : Math.random() < 0.5 - 0.3 * h ? 3 : Math.random() < 0.12 + 0.38 * h ? 1 : 2; if (foe && n > 2 || big) n = 2;
+    const rs = Array.from({ length: n }, (_, k) => foe && !k ? (big ? 1.1 : 0.95) : (lv(G.stone) + rnd(-0.05, 0.05)) * (n > 2 ? 0.84 : 1)); let set = null;
+    for (let t = 0; t < 60 && !set; t++) {
+      const c = rs.map(r => ({ x: rnd(-2.15, 2.15), z: z + rnd(-0.28, 0.28), r }));
+      if (c.every((p, i) => c.every((q, j) => j <= i || Math.abs(p.x - q.x) > (p.r + q.r) * 1.1 + 0.15)) && last.every(p => c.some(q => Math.hypot(p.x - q.x, p.z - q.z) < 3.9))) set = c;
+    }
+    set ||= [{ x: 0, z, r: rs[0] }]; rowZ = z;
+    last = set.map(p => addStone(p.x, p.z, p.r, row));
+    if (foe) { const s = last[0]; s.drift = 0; s.sinks = false; s.m.material = tones[row % 4]; s.e = foe; foe.stone = s; s.coin = 0; s.c.visible = false; foe.rage = foe.off = foe.t = 0; foe.hp = big ? G.drakeHits : 1; if (big) drakeAt = row + Math.round(lv(G.drakeGap) + rnd(-1, 1)); foe.ax = 0; foe.az = 1; foe.root.visible = true; foe.root.rotation.set(0, Math.PI, 0); dragonAt = row + Math.max(1, Math.round(lv(G.dragonGap) + rnd(-0.6, 0.9))); }
+  };
+
+  // River banks, trees, lanterns: a fixed set that leapfrogs ahead
+  const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
+  const bankM = mat('#fff'), leafM = mat('#fff'), wood = mat('#5b3a33'), rockM = mat('#847c7d'), red = mat('#c93a2b'), glow = new THREE.MeshBasicMaterial({ color: '#ffe08a' });
+  const mesh = (g, m, x, y, z, sx = 1, sy = sx, sz = sx) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); return o; };
+  const blob = new THREE.IcosahedronGeometry(1, 3), tube = new THREE.CylinderGeometry(1, 1, 1, 10), cube = new THREE.BoxGeometry(1, 1, 1), roof = new THREE.ConeGeometry(1, 1, 4).rotateY(Math.PI / 4);
+  const tree = () => { const g = new THREE.Group(); g.add(mesh(tube, wood, 0, 0.9, 0, 0.13, 1.8, 0.13), mesh(blob, leafM, 0, 2.2, 0, 0.95, 0.72, 0.95), mesh(blob, leafM, 0.55, 1.75, 0.3, 0.6, 0.45, 0.6), mesh(blob, leafM, -0.55, 1.85, -0.2, 0.62, 0.46, 0.62)); return g; };
+  const lantern = () => { const g = new THREE.Group(); g.add(mesh(cube, rockM, 0, 0.08, 0, 0.6, 0.16, 0.6), mesh(tube, rockM, 0, 0.45, 0, 0.12, 0.7, 0.12), mesh(cube, rockM, 0, 0.84, 0, 0.5, 0.1, 0.5), mesh(cube, glow, 0, 1.04, 0, 0.32, 0.32, 0.32), mesh(roof, rockM, 0, 1.36, 0, 0.52, 0.34, 0.52)); return g; };
+  const bamboo = () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const h = 2 + (i * 37 % 10) / 6, x = Math.sin(i * 2.4) * 0.45, z = Math.cos(i * 2.4) * 0.45; g.add(mesh(tube, leafM, x, h / 2, z, 0.06, h, 0.06), mesh(blob, leafM, x + 0.2, h, z, 0.34, 0.07, 0.13), mesh(blob, leafM, x - 0.18, h * 0.78, z, 0.3, 0.06, 0.12)); } return g; };
+  const torii = () => { const g = new THREE.Group(); g.add(mesh(tube, red, 0, 1.1, -0.8, 0.12, 2.2, 0.12), mesh(tube, red, 0, 1.1, 0.8, 0.12, 2.2, 0.12), mesh(cube, red, 0, 1.75, 0, 0.13, 0.15, 2), mesh(cube, wood, 0, 2.28, 0, 0.3, 0.16, 2.6)); return g; };
+  const deco = [], SPAN = 32, bankG = new THREE.Group(); scene.add(bankG);
+  for (const s of [-1, 1]) bankG.add(mesh(cube, bankM, s * 13.3, 0.1, 0, 20, 0.5, 80));
+  const kinds = [tree, bamboo, lantern, tree, torii, bamboo, tree, lantern];
+  for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, k = kinds[(i >> 1) % 8 ^ (i & 1 ? 3 : 0)], o = k(); o.position.set(s * (3.8 + (i * 53 % 10) / 9), 0.33, i * 2 - 8); o.rotation.y = k === torii ? 0 : i * 1.3; o.userData = { w: 0, z0: i * 2 - 8 }; deco.push(o); }
+  for (let i = 0; i < 36; i++) { const s = i % 2 ? 1 : -1, z = i * SPAN / 36 - 8, o = i % 3 ? mesh(blob, rockM, s * (3.35 + (i * 29 % 10) / 22), 0.08, z, 0.3 + (i * 17 % 10) / 28, 0.26, 0.42) : mesh(blob, bankM, s * 3.5, 0.05, z, 0.8, 0.3, 1.3); o.rotation.y = i; o.userData = { w: -1, z0: z }; deco.push(o); }
+  const plant = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = m.material !== glow; m.receiveShadow = true; } }); scene.add(o); };
+  deco.forEach(plant);
+
+  // Ninja, landing marker, shadow on the water, splash
+  const ninja = buildNinja(CLANS[0]), N = ninja.root; N.scale.setScalar(0.8); scene.add(N);
+  const mixer = new THREE.AnimationMixer(N), act = n => mixer.clipAction(ninja.clips.find(c => c.name === n)), idle = act('Idle'), jump = act('Jump'), slashA = act('Attack'), throwA = act('Throw'), acts = [idle, jump, slashA, throwA];
+  jump.setLoop(THREE.LoopOnce); jump.clampWhenFinished = true;
+  for (const a of [slashA, throwA]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } slashA.timeScale = 1.7; throwA.timeScale = 1.45;
+  const blend = (to, f = 0.1) => { for (const a of acts) if (a !== to && a.getEffectiveWeight() > 0) a.fadeOut(f); to.reset().setEffectiveWeight(1).fadeIn(f).play(); };
+  // Dragons, the flying star, and puffs for hits and fire
+  const gear = wardrobe(ninja);
+  const foes = BREEDS.map(b => { const d = buildDragon(b), m = new THREE.AnimationMixer(d.root); d.root.scale.setScalar(0.82); d.root.visible = false; scene.add(d.root); const rest = m.clipAction(d.clips[0]), hit = m.clipAction(d.clips.find(c => c.name === 'Attack')); rest.play(); hit.setLoop(THREE.LoopOnce); hit.clampWhenFinished = true; hit.timeScale = 1.5; m.addEventListener('finished', () => { hit.stop(); rest.reset().play(); });
+    return { strike: () => { rest.stop(); hit.reset().play(); hit.time = 0.1; }, calm: () => { hit.stop(); rest.reset().play(); }, root: d.root, pose: d.pose, m, drake: false, stone: null, dead: false, v: new THREE.Vector3(), rage: 0, off: 0, ax: 0, az: 1 }; });
+  for (let i = 0; i < 2; i++) { const d = buildDrake(); d.root.scale.setScalar(0.92); d.root.visible = false; scene.add(d.root); foes.push({ root: d.root, pose: d.pose, m: { update() { } }, drake: true, stone: null, dead: false, v: new THREE.Vector3(), rage: 0, off: 0, ax: 0, az: 1, t: 0 }); }
+  // Fireballs, and the red ring that shows where the next one will land
+  const balls = foes.filter(e => e.drake).map(e => { const g = new THREE.Group(); g.add(new THREE.Mesh(blob, new THREE.MeshBasicMaterial({ color: '#ffe14a' })), new THREE.Mesh(blob, new THREE.MeshBasicMaterial({ color: '#ff5a1f', transparent: true, opacity: 0.55, depthWrite: false }))); g.children[0].scale.setScalar(0.17); g.children[1].scale.setScalar(0.27); g.visible = false;
+    const r = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.64, 36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff2a1a', transparent: true, depthTest: false })); r.visible = false; r.renderOrder = 8; scene.add(g, r); e.ball = { g, r, f: 1, from: new THREE.Vector3(), to: new THREE.Vector3(), d: 1 }; return e.ball; });
+  const starIn = ninja.joints.Shuriken.children[0], star = new THREE.Group(); starIn.visible = false; star.visible = false; star.scale.setScalar(1.15); scene.add(star);
+  // Old square-hole coins, lying in wait over the middle of a stone or flying to the ninja
+  const ring = new THREE.Shape(); ring.absarc(0, 0, 0.2, 0, Math.PI * 2); const sq = new THREE.Path(); sq.moveTo(-0.055, -0.055); sq.lineTo(-0.055, 0.055); sq.lineTo(0.055, 0.055); sq.lineTo(0.055, -0.055); ring.holes.push(sq);
+  const coinGeo = new THREE.ExtrudeGeometry(ring, { depth: 0.03, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2, curveSegments: 14 }).translate(0, 0, -0.015);
+  const coinM = new THREE.MeshStandardMaterial({ color: '#ffc62e', roughness: 0.3, metalness: 0.3, emissive: '#a35f00', emissiveIntensity: 0.55 }), bigM = coinM.clone(); bigM.color.set('#ff5a3c'); bigM.emissive.set('#a31200');
+  const flyers = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(coinGeo, coinM); m.visible = false; scene.add(m); return { m, t: 1, from: new THREE.Vector3() }; });
+  // Slash trail in the colour of the blade
+  const trail = new THREE.Mesh(new THREE.RingGeometry(0.62, 1.28, 30, 1, 0, 2.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); trail.visible = false; scene.add(trail);
+  const claw = trail.clone(); claw.material = trail.material.clone(); claw.material.color.set('#ff4a2e'); scene.add(claw);
+  const puffs = Array.from({ length: 34 }, () => { const m = new THREE.Mesh(blob, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return { m, v: new THREE.Vector3(), t: 0, k: 1 }; });
+  let puffAt = 0;
+  const puff = (x, y, z, n, cols, sp = 2.4, vx = 0, vz = 0) => { for (let i = 0; i < n; i++) { const p = puffs[puffAt++ % puffs.length]; p.v.set(vx + rnd(-sp, sp), rnd(-0.4, 1) * sp, vz + rnd(-sp, sp)); p.m.position.set(x, y, z); p.m.material.color.set(cols[i % cols.length]); p.t = 0; p.k = rnd(0.12, 0.3); p.m.visible = true; } };
+  const FIRE = ['#ffe14a', '#ff9a2e', '#f2542b'];
+  const marker = new THREE.Group(), mk = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, depthTest: false }), mk2 = mk.clone();
+  marker.add(new THREE.Mesh(new THREE.RingGeometry(0.17, 0.24, 32).rotateX(-Math.PI / 2), mk), new THREE.Mesh(new THREE.CircleGeometry(0.09, 20).rotateX(-Math.PI / 2), mk2)); marker.renderOrder = 9; marker.children.forEach(c => c.renderOrder = 9); scene.add(marker);
+  const path = Array.from({ length: 9 }, () => { const m = new THREE.Mesh(blob, mk); m.scale.setScalar(0.05); m.renderOrder = 9; m.visible = false; scene.add(m); return m; });
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.12, 28, 18), new THREE.MeshStandardMaterial({ color: '#9fe8ff', emissive: '#4fc3ff', emissiveIntensity: 0.35, transparent: true, opacity: 0.3, roughness: 0.1, depthWrite: false })); bubble.visible = false; scene.add(bubble);
+  const shade = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#06202b', transparent: true, opacity: 0.35, depthWrite: false })); shade.position.y = 0.02; scene.add(shade);
+  const drops = Array.from({ length: 26 }, () => { const m = new THREE.Mesh(blob, foamMat); m.visible = false; scene.add(m); return { m, v: new THREE.Vector3() }; });
+  const rings = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(foamGeo, foamMat.clone()); m.visible = false; scene.add(m); return { m, t: 1, k: 1 }; });
+  const ripple = (x, z, k) => { const r = rings.reduce((a, b) => a.t > b.t ? a : b); r.t = 0; r.k = k; r.m.position.set(x, 0.03, z); r.m.visible = true; r.m.material.color.copy(foamMat.color); };
+  const splash = (x, z, n, up) => { for (const d of drops.slice(0, n)) { const a = rnd(0, 6.28), s = rnd(0.5, 2); d.v.set(Math.cos(a) * s, rnd(0.5, 1) * up, Math.sin(a) * s); d.m.position.set(x, 0.05, z); d.m.scale.setScalar(rnd(0.035, 0.1)); d.m.visible = true; } };
+
+  // Sound, made on the fly
+  let ac, muted = false;
+  const tone = (f, g, t = 0.15, v = 0.12, type = 'sine', at = 0) => { if (muted || !ac) return; const o = ac.createOscillator(), a = ac.createGain(), s = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, s); o.frequency.exponentialRampToValueAtTime(g, s + t); a.gain.setValueAtTime(v, s); a.gain.exponentialRampToValueAtTime(0.001, s + t); o.connect(a).connect(ac.destination); o.start(s); o.stop(s + t); };
+  const wake = () => { try { ac ??= new (self.AudioContext || self.webkitAudioContext)(); ac.resume(); } catch { } };
+  $('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'צליל כבוי' : 'צליל פועל'; $('mute').setAttribute('aria-pressed', muted); };
+
+  // Game state
+  const load = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
+  const calmMotion = matchMedia('(prefers-reduced-motion:reduce)').matches; let hold = 0, quake = 0, zoom = 1;
+  let world = 0, worldAt = 0, bossAt = 0, beaten = false, won = 0, arena = null, gone = null, lostTo = '';
+  let best = +load('nahal-best', 0) || 0, state = 'aim', streak = 0, cur, target, power = 0, F = null, rec = 1, overAt = 0, yaw = 0, time = 0, ammo = G.stars, kills = 0, buffered = false, S = null, shot = null, burnt = false;
+  // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned.
+  const SHOP = { suit: SUITS, sword: SWORDS, star: STARS }, item = (t, id) => SHOP[t].find(x => x.id === id), has = (t, id) => { const x = item(t, id); return !!x && (!x.price || bank.owned.includes(t + ':' + id)); };
+  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star') });
+  let bank; { let d = null; try { d = JSON.parse(load('nahal-bank', 'null')); } catch { } bank = clean(d); best = bank.best = Math.max(best, bank.best); }
+  const coins = () => Math.max(0, bank.earned - bank.owned.reduce((a, k) => a + (item(...k.split(':'))?.price || 0), 0));
+  const using = t => item(t, has(t, bank[t]) ? bank[t] : SHOP[t][0].id);
+  let doc = null, busy = false, dirty = false, picked = false;
+  const push = async () => { dirty = true; if (!doc || busy) return; busy = true; while (dirty) { dirty = false; try { await doc.set({ ...bank, owned: [...bank.owned] }); } catch (e) { doc = null; kept(); break; } } busy = false; };
+  const store = cloud => { save('nahal-bank', JSON.stringify(bank)); $('coins').textContent = coins(); if (cloud) push(); };
+  const kept = () => { $('kept').textContent = doc ? 'המטבעות והקניות נשמרים בחשבון שלך' : 'המטבעות והקניות נשמרים בדפדפן הזה'; };
+  const collect = (n, x, y, z) => { bank.earned += n; store(false); for (let i = 0; i < Math.min(n, 5); i++) { const f = flyers.reduce((a, b) => a.t > b.t ? a : b); f.t = -i * 0.09; f.from.set(x + rnd(-0.3, 0.3), y, z + rnd(-0.3, 0.3)); f.m.material = coinM; tone(990, 1000, 0.06, 0.06, 'square', i * 0.09); tone(1480, 1500, 0.14, 0.05, 'square', i * 0.09 + 0.05); } };
+  const ICON = {
+    dash: 'M2 14H17V6L32 17L17 28V20H2ZM0 8H11V11H0ZM0 23H11V26H0Z', storm: 'M17 0L20 12L32 5L23 16L34 21L21 21L22 34L15 23L4 31L11 19L0 15L13 13Z', bubble: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM17 5A12 12 0 1 1 17 29A12 12 0 1 1 17 5ZM11 10A9 9 0 0 1 18 8V11A6 6 0 0 0 13 13Z',
+    slow: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM17 5A12 12 0 1 1 17 29A12 12 0 1 1 17 5ZM15 8H19V16L25 20L23 23L15 18Z', soar: 'M17 11L20 16Q24 4 34 5Q31 10 33 16Q28 15 27 20Q22 18 17 29Q12 18 7 20Q6 15 1 16Q3 10 0 5Q10 4 14 16Z', midas: 'M17 1A16 16 0 1 0 17 33A16 16 0 1 0 17 1ZM12 12H22V22H12Z' };
+  let throws = 0, starDef = STARS[0], suitDef = SUITS[0], juice = 0, slow = 0, wt = 0, face = 0, top = 0, drag = null, aim = null;
+  const wear = (o = {}) => { const g = t => o[t] || using(t).id; suitDef = item('suit', g('suit')); $('pico').setAttribute('d', ICON[suitDef.power.id]); $('pname').textContent = suitDef.power.name; gear.suit(g('suit'), CLANS[clanAt]); gear.sword(g('sword')); starDef = item('star', g('star')); star.clear(); star.add(gear.thrower(starDef.id, starIn)); trail.material.color.set(item('sword', g('sword')).trail); };
+  const look = new THREE.Vector3(), eye = new THREE.Vector3();
+  const pop = t => { const p = $('pop'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); };
+  const goal = () => fighting() ? look.set(N.position.x * 0.3, 0.5, arena.Z - 0.55) : look.set(N.position.x * 0.62, 0.5, N.position.z + 2.05);
+  // Where the finger points: the landing spot follows the swipe on screen, starting from the ninja's feet
+  const ray = new THREE.Vector3(), clampJump = (dx, dz) => { const l = Math.hypot(dx, dz) || 1, d = Math.min(G.maxJump, Math.max(G.minJump, l)); return { dx: dx / l, dz: dz / l, d, x: N.position.x + dx / l * d, z: N.position.z + dz / l * d }; };
+  const aimAt = () => {
+    if (drag.key) { const s = drag.key, dx = s.x - N.position.x, dz = s.z - N.position.z, l = Math.hypot(dx, dz), d = Math.min(G.maxJump, G.minJump + power * 2.6); return clampJump(dx / l * d, dz / l * d); }
+    if (Math.hypot(drag.x, drag.y) < 16) return null;
+    cam.updateMatrixWorld(); ray.set(N.position.x, TOP, N.position.z).project(cam); ray.x += drag.x * G.dragGain * 2 / main.clientWidth; ray.y = Math.min(0.98, ray.y - drag.y * G.dragGain * 2 / main.clientHeight); ray.z = 0.5;
+    ray.unproject(cam).sub(cam.position); if (ray.y > -0.01) return null; const k = (TOP - cam.position.y) / ray.y; return clampJump(cam.position.x + ray.x * k - N.position.x, cam.position.z + ray.z * k - N.position.z);
+  };
+  const stoneAt = p => { let b = null, m = 1e9; for (const s of stones) { if (s === cur) continue; const d = Math.hypot(s.x - p.x, s.z - p.z) - s.r; if (d < m) { m = d; b = s; } } return b; };
+  const alive = s => s && s.e && !s.e.dead ? s.e : null;
+  const away = s => Math.hypot(s.x - N.position.x, s.z - N.position.z), foesIn = r => stones.filter(s => alive(s) && s.i >= cur.i && away(s) < r).sort((a, b) => away(a) - away(b)).map(s => s.e), foeAhead = () => fighting() ? arena : foesIn(7)[0];
+  const free = e => { e.bite = 0; e.calm?.(); if (e.stone) e.stone.e = null; e.stone = null; e.dead = false; e.root.visible = false; };
+  const drop = s => { if (s.e) free(s.e); s.c.visible = s.g.visible = false; pool.push(s); };
+  const level = () => 1 + Math.floor(score / G.levelEvery);
+  const add = n => { const l = level(); score += n; $('score').textContent = score; if (level() > l) { $('lvl').textContent = 'שלב ' + level(); [392, 523, 659].forEach((f, i) => tone(f, f, 0.16, 0.06, 'triangle', 0.25 + i * 0.09)); } };
+  const kill = (e, dx, dz, pts, word, bonus = 0) => {
+    if (e.drake) { pts += G.drakePts; bonus += G.drakeCoins; e.t = 0; e.ball.r.visible = e.ball.g.visible; }
+    const p = e.root.position; collect(G.killCoins + bonus, p.x, 1.2, p.z); e.stone.e = null; e.stone = null; e.dead = true; e.rage = 0; e.v.set(dx * 3.4, 5.2, dz * 3.4); kills++; add(pts); pop(word + ' \u200e+' + pts);
+    puff(p.x, 1.4, p.z, 14, ['#ffffff', '#ffe14a', '#c9f0ff'], 3); tone(700, 120, 0.25, 0.16, 'square'); tone(140, 50, 0.3, 0.25, 'triangle');
+  };
+  const slash = () => { S = { t: 0, e: alive(cur) }; trail.visible = true; trail.t = -0.07; state = 'slash'; rec = 1; buffered = false; blend(slashA, 0.05); slashA.time = 0.24; tone(1500, 300, 0.14, 0.07, 'sawtooth'); };
+  const sword = () => { wake(); if (canStrike()) { const w = using('sword'); strike(w.pts ? 3 : 2, w); } else if (state === 'fly' && F.hit && alive(target)) buffered = true; else if (state === 'duel') slash(); };
+  const throwStar = () => {
+    if (state !== 'aim' || shot || ammo < 1) return; const e = foeAhead(); if (!e) return; wake(); face = Math.atan2(e.stone.x - N.position.x, e.stone.z - N.position.z);
+    if (!(starDef.back && ++throws % 2 === 0)) ammo--; rec = 1; shot = { t: 0, e, from: null }; blend(throwA, 0.06); throwA.time = 0.1;
+  };
+  let seen = 0, wasHot = false;
+  const arms = () => {
+    $('ammo').textContent = ammo; $('arms').hidden = !$('panel').hidden || state === 'shop'; $('score').style.visibility = $('lvl').style.visibility = $('mute').style.visibility = state === 'shop' ? 'hidden' : '';
+    $('sword').setAttribute('aria-disabled', !(canStrike() || state === 'duel' || state === 'fly' && F.hit && !!alive(target) && !buffered)); $('star').setAttribute('aria-disabled', !(state === 'aim' && !shot && ammo > 0 && foeAhead()));
+    const pw = suitDef.power, left = Math.max(0, pw.cd - juice); $('power').style.setProperty('--p', Math.min(100, juice / pw.cd * 100) + '%'); $('power').setAttribute('aria-disabled', !canPower()); $('pleft').textContent = pw.id === 'slow' && slow > 0 || shield ? 'פעיל' : left ? 'עוד ' + left : '';
+    const duel = state === 'duel';  $('react').hidden = !duel; if (duel) { const k = Math.max(0, 1 - S.t / S.T); $('react').firstChild.style.transform = `scaleX(${k})`; $('react').firstChild.style.background = k < 0.4 ? '#ff4a2e' : '#ffe14a'; }
+    $('boss').hidden = !fighting(); main.classList.toggle('fight', fighting()); if (fighting()) $('bhp').style.transform = `scaleX(${Math.max(0, arena.hp / arena.max)})`;
+    const hot = foes.some(e => e.drake && e.root.visible && !e.dead && (e.rage > 0 && e.stone !== cur || e.ball.f < 1)); if (hot && !wasHot) seen++; wasHot = hot;
+    const near = state === 'fly' ? alive(target) : foesIn(4.4).length > 0, t = fighting() && won < 2 && $('panel').hidden ? (arena.mode === 'open' ? 'עכשיו! הכה בחרב' : arena.mode === 'slam' ? 'קפוץ לאבן בלי סימון!' : arena.mode === 'rest' ? '' : 'קפוץ! הוא מכוון אליך') : hot && seen < 4 && !duel && state !== 'fly' && $('panel').hidden ? 'אש בדרך! קפוץ לאבן אחרת' : kills > 2 || state === 'shop' || !$('panel').hidden ? '' : state === 'duel' ? 'עכשיו! הכה בחרב' : near && state === 'fly' ? 'לחץ כדי להכות בחרב' : near && state === 'aim' && !shot ? 'דרקון! זרוק כוכב, הכה או עקוף אותו' : '';
+    if ($('tip').textContent !== t) $('tip').textContent = t;
+  };
+  // Outfit powers, recharged by landing on stones
+  let shield = false;
+  const autoLeap = (s, T, h, kind) => {
+    const dx = s.x - N.position.x, dz = s.z - N.position.z, l = Math.hypot(dx, dz) || 1, e = alive(s); let x = s.x, z = s.z; if (e) { x -= dx / l * 0.45; z -= dz / l * 0.45; e.ax = dx / l; e.az = dz / l; }
+    if (state !== 'fly') { blend(jump, 0.06); jump.paused = true; } target = s; s.held = true; buffered = !!e; rec = 1; face = Math.atan2(dx, dz);
+    F = { x0: N.position.x, y0: N.position.y, z0: N.position.z, x, z, d: l, off: 0, hit: true, auto: true, kind, p: 0, T, h }; state = 'fly';
+  };
+  const ahead = (n, r) => stones.filter(s => s.i > cur.i && s.i <= cur.i + n && away(s) < r).sort((a, b) => !!alive(a) - !!alive(b) || b.i - a.i || away(a) - away(b))[0];
+  const canPower = () => { const id = suitDef.power.id; return juice >= suitDef.power.cd && (state === 'aim' || state === 'duel' && /storm|slow|bubble/.test(id)) && !shot && !shield && (id !== 'storm' || fighting() || foesIn(9).length > 0); };
+  const usePower = () => {
+    if (!canPower()) return; wake(); juice = 0; const id = suitDef.power.id, p = N.position; pop(suitDef.power.name + '!'); [330, 494, 740].forEach((f, i) => tone(f, f * 1.5, 0.22, 0.09, 'triangle', i * 0.06));
+    if (fighting() && /dash|soar|storm/.test(id)) return strike(3, null);
+    if (id === 'dash') { puff(p.x, 1, p.z, 16, ['#2b1c4d', '#7a3cf0', '#fff'], 2); autoLeap(ahead(1, 6), 0.2, 0.15, id); }
+    if (id === 'soar') autoLeap(ahead(3, 14), 1.4, 2.1, id);
+    if (id === 'storm') { const list = foesIn(9); blend(slashA, 0.05); slashA.time = 0.24; S = { t: 0, e: null }; state = 'slash'; rec = 1; trail.visible = true; trail.t = -0.05; for (const e of list) { const q = e.root.position, l = Math.hypot(q.x - p.x, q.z - p.z) || 1; kill(e, (q.x - p.x) / l, (q.z - p.z) / l, G.swordPts, 'סערת להבים!'); } }
+    if (id === 'slow') slow = G.slowFor;
+    if (id === 'bubble') { shield = true; puff(p.x, 1, p.z, 10, ['#9fe8ff', '#fff'], 2); }
+    if (id === 'midas') for (const s of stones) if ((s.i > cur.i || fighting()) && !s.e) { s.coin = 3; s.sure = true; s.c.material = bigM; s.c.scale.setScalar(1.2); puff(s.x, 0.6, s.z, 2, ['#ffc62e', '#fff'], 1); }
+  };
+  const rescue = () => {
+    const s = stones.filter(s => s !== cur && !alive(s) && s !== target).concat(target && target !== cur && !alive(target) ? [target] : []).sort((a, b) => (a.i < cur.i) - (b.i < cur.i) || away(a) - away(b))[0]; if (!s) return false;
+    shield = burnt = false; pop('הבועה הצילה אותך!'); puff(N.position.x, 0.8, N.position.z, 18, ['#9fe8ff', '#fff'], 3); splash(N.position.x, N.position.z, 14, 3); tone(300, 900, 0.3, 0.15); autoLeap(s, 0.75, 1.7, 'bubble'); return true;
+  };
+  const reset = () => {
+    foes.forEach(free); for (const b of balls) { b.f = 1; b.g.visible = b.r.visible = false; } dragonAt = G.firstDragon; drakeAt = G.firstDrake; ammo = G.stars + (starDef.extra || 0); throws = 0; kills = 0; trail.visible = false; for (const f of flyers) { f.t = 1; f.m.visible = false; } buffered = burnt = false; S = shot = null; star.visible = claw.visible = false; hold = quake = 0;
+    while (stones.length) { drop(stones.pop()); }
+    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); enter(0, true); shield = false; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = 'שלב 1'; cur = addStone(0, 0, 0.95, 0); last = [cur]; while (row < G.ahead) nextRow();
+    for (const s of stones) s.born = 1;
+    for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w <= 0; }
+    N.position.set(0, TOP, 0); N.visible = true; mixer.stopAllAction(); idle.reset().play(); state = 'aim'; rec = 1; goal(); eye.copy(look);
+  };
+  const press = d => {
+    if (state === 'fly' && !F.auto || state === 'duel') return sword();
+    if (state !== 'aim' || shot && !shot.from) return; wake(); $('panel').hidden = true;
+    drag = d; aim = null; state = 'charge'; power = 0; rec = 1; blend(jump, 0.1); jump.paused = true; jump.time = 0;
+  };
+  const release = () => {
+    if (state !== 'charge') return; const a = aimAt(); if (!a) { cancel(); if (canStrike()) sword(); return; }
+    const t = stoneAt(a), dc = Math.hypot(cur.x - a.x, cur.z - a.z); if (!drag.key && dc < cur.r * 0.8 && Math.hypot(t.x - a.x, t.z - a.z) > t.r) return cancel();
+    target = t; const off = Math.hypot(t.x - a.x, t.z - a.z), hit = off <= t.r + lv(G.grace); let x = a.x, z = a.z;
+    if (hit && alive(t)) { x = t.x - a.dx * 0.45; z = t.z - a.dz * 0.45; t.e.ax = a.dx; t.e.az = a.dz; } else if (hit && off > t.r * 0.72) { const k = t.r * 0.72 / off; x = t.x + (a.x - t.x) * k; z = t.z + (a.z - t.z) * k; }
+    t.held = true; face = Math.atan2(a.dx, a.dz); F = { x0: N.position.x, y0: N.position.y, z0: N.position.z, x, z, d: a.d, off, hit, p: 0, T: 0.42 + a.d * 0.06 };
+    state = 'fly'; tone(260, 620, 0.2, 0.1, 'triangle');
+  };
+  const cancel = () => { if (state === 'charge') { state = 'aim'; drag = aim = null; blend(idle, 0.12); } };
+  const land = () => {
+    cur = target; target.held = false; cur.dip = 1; target = null; const adv = Math.max(0, cur.i - top), perfect = !F.auto && adv > 0 && F.off < G.perfect; top = Math.max(top, cur.i); if (perfect) streak++; else if (!F.auto) streak = 0; const pts = adv + (perfect ? Math.min(streak, 3) : 0); juice++; if (F.kind === 'dash') puff(cur.x, 1, cur.z, 14, ['#2b1c4d', '#7a3cf0', '#fff'], 2);
+    add(pts); ripple(cur.x, cur.z, cur.r); if (cur.coin && (cur.sure || F.off < G.coinReach)) { collect(cur.coin, cur.x, TOP + 0.4, cur.z); cur.coin = 0; cur.c.visible = false; }
+    if (perfect) { pop('מושלם! \u200e+' + pts); [0, 1, 2].forEach(i => tone(520 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 530 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 0.22, 0.08, 'sine', i * 0.05)); splash(cur.x, cur.z, 12, 2.6); } else tone(190, 90, 0.12, 0.16, 'triangle');
+    state = 'aim'; rec = 0; face = 0; journey();
+    if (alive(cur)) { state = 'duel'; face = Math.atan2(cur.e.ax, cur.e.az); S = { t: 0, T: quick(G.duel) + (using('sword').time || 0) }; if (buffered) slash(); }
+    if (cur.arena && arena && !arena.on) startFight();
+    for (let i = stones.length - 1; i >= 0; i--) if (stones[i].z < cur.z - 5 && stones[i] !== cur) drop(stones.splice(i, 1)[0]);
+  };
+  const fall = () => { if (shield && rescue()) return; slow = 0; state = 'fall'; F = { v: 0, t: 0, y: N.position.y }; shot = null; star.visible = false; marker.visible = false; if (!burnt) { ripple(N.position.x, N.position.z, 0.6); splash(N.position.x, N.position.z, 26, 4.6); } tone(420, 60, 0.45, 0.2); tone(900, 200, 0.25, 0.05, 'sawtooth'); };
+  const over = () => {
+    state = 'over'; overAt = time; const rec = score > best; if (rec) { best = bank.best = score; save('nahal-best', best); } store(true);
+    $('ttl').textContent = rec ? 'שיא חדש: ' + score : burnt === 'boss' ? lostTo + ' ניצח הפעם' : burnt === 'fire' ? 'כדור אש פגע בך' : burnt ? 'הדרקון העיף אותך' : 'פלופ! נפלת ' + WORLDS[world].fall; $('txt').textContent = rec ? 'הנינג׳ה רטוב, אבל גאה.' : `${score} נקודות, ${kills === 1 ? 'דרקון אחד הובס' : kills + ' דרקונים הובסו'}. השיא שלך: ${best}`; $('again').hidden = false; $('panel').hidden = false;
+  };
+  const again = () => { $('pop').classList.remove('on'); reset(); $('panel').hidden = true; };
+
+  // Worlds: colours melt into the new ones while its scenery comes up ahead
+  const TINT = [[U.water.value, 'water'], [U.deep.value, 'deep'], [U.foam.value, 'foam'], [U.fog.value, 'fog'], [scene.background, 'fog'], [scene.fog.color, 'fog'], [foamMat.color, 'foam'], [bankM.color, 'bank'], [leafM.color, 'leaf'], [sun.color, 'light'], [hemi.color, 'light'], [clay.color, 'clay'], [rockM.color, 'rock'], ...tones.map((m, i) => [m.color, 'tones', i])].map(([c, k, i]) => ({ c, k, i, to: new THREE.Color() }));
+  let melt = 0;
+  const dress = now => { const w = WORLDS[world], L = { ...LOOK[CLANS[clanAt].id], ...w }; for (const t of TINT) { const v = t.i === undefined ? L[t.k] : L[t.k][t.i]; if (v) { t.to.set(v); if (now) t.c.copy(t.to); } } for (const m of tones) m.metalness = w.metal || 0; melt = now ? 0 : 1.6; document.documentElement.style.setProperty('--deep', L.deep); };
+  const enter = (w, now) => {
+    world = w; worldAt = score + G.worldEvery; bossAt = score + Math.round(rnd(G.bossFrom, G.bossTo)); beaten = false; dress(now); if (now) return;
+    if (w && !deco.some(o => o.userData.w === w)) { const k = scenery(WORLDS[w].id); for (let i = 0; i < 16; i++) { const o = k[(i >> 1) % 8 ^ (i & 1 ? 3 : 0)](i); o.position.set((i % 2 ? 1 : -1) * (4.05 + i * 53 % 10 / 10), 0.33, 0); o.rotation.y = i * 0.7 % 0.9 - 0.4; o.userData = { w, z0: 0 }; o.visible = false; plant(o); deco.push(o); } }
+    const z = N.position.z + 9; let i = 0; for (const o of deco) if (o.userData.w >= 0) { if (o.userData.w === w) { o.visible = true; o.position.z = z + i++ * SPAN / 16; } else if (o.position.z > z - 1) o.visible = false; }
+    pop(WORLDS[w].name); [294, 392, 494, 587].forEach((f, k) => tone(f, f, 0.4, 0.07, 'triangle', k * 0.1));
+  };
+
+  // Boss fight: five stones around the boss's rock. Dodge the marked stones, strike while the boss is worn out.
+  const fighting = () => !!arena && arena.on, bossRock = new THREE.Mesh(shapes[0], tones[1]); bossRock.scale.set(1.42, 1.25, 1.42); bossRock.castShadow = bossRock.receiveShadow = true; bossRock.visible = false; scene.add(bossRock);
+  const marks = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.78, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff2a1a', transparent: true, depthTest: false })); m.renderOrder = 8; m.visible = false; scene.add(m); return m; });
+  const shotB = new THREE.Group(); shotB.add(new THREE.Mesh(blob, new THREE.MeshBasicMaterial()), new THREE.Mesh(blob, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false }))); shotB.children[0].scale.setScalar(0.2); shotB.children[1].scale.setScalar(0.32); shotB.visible = false; scene.add(shotB);
+  const bosses = {}, hush = () => { marks.forEach(m => m.visible = false); shotB.visible = false; };
+  const bossAhead = () => {
+    const w = WORLDS[world], b = bosses[w.id] ||= buildBoss(w.id); if (!b.root.parent) { b.root.scale.setScalar(1.3); scene.add(b.root); }
+    for (let i = stones.length - 1; i >= 0; i--) if (stones[i].i > cur.i + 3) drop(stones.splice(i, 1)[0]);
+    row = cur.i + 3; rowZ = Math.max(...stones.filter(s => s.i === row).map(s => s.z0)); row++; const Z = rowZ + 5.3;
+    const ring5 = [-80, -40, 0, 40, 80].map(d => { const a = d * Math.PI / 180, s = addStone(Math.sin(a) * 2.42, Z - Math.cos(a) * 3.1, 0.74, row); s.arena = true; s.drift = 0; s.sinks = false; s.m.material = tones[0]; return s; });
+    bossRock.position.set(0, 0, Z); bossRock.visible = true; b.root.visible = true; b.root.position.set(0, TOP * 1.25, Z); b.root.rotation.set(0, Math.PI, 0); shotB.children[0].material.color.set(w.bolt[0]); shotB.children[1].material.color.set(w.bolt[1]);
+    const hp = G.bossHp + Math.min(4, won); arena = { ...b, b, w, Z, ring: ring5, on: false, hp, max: hp, t: 0, mode: 'rest', left: 2, stone: { x: 0, z: Z }, v: new THREE.Vector3(), hurt: 0 };
+    pop('בוס מתקרב!'); [196, 185, 175].forEach((f, k) => tone(f, f, 0.3, 0.16, 'sawtooth', k * 0.28));
+  };
+  const startFight = () => { arena.on = true; arena.t = -0.6; for (const e of foes) if (e.stone) { puff(e.root.position.x, 1, e.root.position.z, 6, ['#fff', '#ccc'], 2); free(e); } for (const b of balls) { b.f = 1; b.g.visible = b.r.visible = false; } $('bname').textContent = arena.w.boss; pop(arena.w.boss); arena.b.swing(); tone(120, 60, 0.6, 0.25, 'sawtooth'); };
+  // What comes next after each landing: a new world, a boss, or simply more river
+  const journey = () => { if (!arena) { if (beaten && score >= worldAt) enter((world + 1) % WORLDS.length); if (!beaten && score >= bossAt) bossAhead(); } while (!arena && row < cur.i + G.ahead) nextRow(); };
+  const hurtBoss = n => {
+    if (!fighting()) return; const p = arena.root.position; arena.hp -= n; arena.hurt = 0.25; hold = 0.06; quake = 0.2; puff(p.x, 1.6, p.z, 14, ['#fff', ...arena.w.bolt], 3); tone(700, 90, 0.25, 0.2, 'square');
+    if (arena.hp > 0) return pop('\u200e-' + n);
+    const k = arena, last5 = arena.ring; hush(); gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; bossRock.visible = false; quake = 0.5;
+    const c = addStone(0, k.Z, 1.3, ++row); c.born = 1; c.coin = 0; c.c.visible = false; c.drift = 0; c.sinks = false; last = [c]; rowZ = k.Z + 0.5; for (const s of last5) s.arena = false;
+    puff(p.x, 1.6, p.z, 30, ['#fff', '#ffe14a', ...k.w.bolt], 5); add(G.bossPts); collect(G.bossCoins, p.x, 1.8, p.z); ammo = Math.max(ammo, G.starsMax); store(true); while (row < cur.i + G.ahead) nextRow();
+    pop('הבוס הובס! \u200e+' + G.bossPts); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.1));
+  };
+  const strike = (n, w) => { const p = arena.root.position, dx = N.position.x - p.x, dz = N.position.z - p.z, l = Math.hypot(dx, dz) || 1; S = { t: 0, n, w, x0: N.position.x, z0: N.position.z, x1: p.x + dx / l * 1.15, z1: p.z + dz / l * 1.15 }; state = 'strike'; rec = 1; face = Math.atan2(-dx, -dz); blend(jump, 0.05); jump.paused = true; tone(300, 900, 0.2, 0.12, 'triangle'); };
+  const bossTurn = (wdt, dt) => {
+    if (gone) { gone.v.y -= 13 * dt; gone.root.position.addScaledVector(gone.v, dt); gone.root.rotation.x -= dt * 8; gone.b.m.update(dt); if (gone.root.position.y < -1.5 && gone.v.y < 0) { const p = gone.root.position; ripple(p.x, p.z, 1.3); splash(p.x, p.z, 26, 6); gone.root.visible = false; gone = null; } }
+    if (!arena) return; const a = arena, p = a.root.position, open = a.mode === 'open'; a.b.m.update(wdt); a.b.pose(time, open); a.hurt = Math.max(0, a.hurt - dt); a.root.scale.setScalar(1.3 * (1 + Math.sin(a.hurt * 50) * a.hurt * 0.3));
+    const want = Math.atan2(N.position.x - p.x, N.position.z - p.z); a.root.rotation.y += Math.atan2(Math.sin(want - a.root.rotation.y), Math.cos(want - a.root.rotation.y)) * Math.min(1, wdt * 6); a.root.rotation.x += ((open ? 0.22 : 0) - a.root.rotation.x) * Math.min(1, dt * 8); p.y = TOP * 1.25;
+    if (!a.on || state === 'fall' || state === 'over' || state === 'strike') { if (state === 'fall' || state === 'over') hush(); return; }
+    a.t += wdt; const warn = quick(G.bossWarn), ground = state === 'aim' || state === 'charge';
+    if (a.mode === 'rest' && a.t > 0.45) {
+      a.t = 0;
+      if (a.left <= 0) { a.mode = 'open'; pop('הבוס מותש!'); tone(500, 180, 0.4, 0.1); }
+      else if (cur.arena && Math.random() < 0.55) {
+        // One stone close to the ninja always stays safe
+        a.mode = 'slam'; const n = Math.min(4, 2 + (hard() > 0.3) + (hard() > 0.6)), at = a.ring.indexOf(cur), near = a.ring.filter(s => s !== cur && Math.abs(a.ring.indexOf(s) - at) <= 2), safe = near[Math.floor(Math.random() * near.length)];
+        a.marked = [cur, ...a.ring.filter(s => s !== cur && s !== safe).sort(() => Math.random() - 0.5)].slice(0, n);
+      } else a.mode = 'bolt';
+    } else if (a.mode === 'slam') {
+      const k = Math.min(1, a.t / warn), j = Math.max(0, (a.t - warn + 0.42) / 0.42); marks.forEach((m, i) => { const q = a.marked[i]; m.visible = !!q; if (q) { m.position.set(q.x, TOP + 0.05, q.z); m.scale.setScalar(1.25 - 0.25 * k); m.material.opacity = 0.45 + 0.5 * Math.abs(Math.sin(a.t * (5 + k * 9))); } });
+      p.y += j > 0 && j < 1 ? Math.sin(Math.PI * j) * 1.7 : 0; if (j > 0.45 && !a.swung) { a.swung = true; a.b.swing(); }
+      if (a.t >= warn) { hush(); quake = 0.3; tone(130, 40, 0.4, 0.3, 'sawtooth'); for (const q of a.marked) { puff(q.x, 0.6, q.z, 7, ['#fff', ...a.w.bolt], 3); ripple(q.x, q.z, q.r); splash(q.x, q.z, 5, 3); } a.swung = false; a.mode = 'rest'; a.t = 0; a.left--; if (ground && a.marked.includes(cur)) knock(N.position.x - p.x, N.position.z - p.z, 'boss'); }
+    } else if (a.mode === 'bolt') {
+      const at = state === 'fly' ? F : N.position, m = marks[0], k = Math.min(1, a.t / warn); m.visible = true; m.position.set(at.x, TOP + 0.05, at.z); m.scale.setScalar(1.5 - 0.6 * k); m.material.opacity = 0.4 + 0.5 * k; if (a.t > warn - 0.2 && !a.swung) { a.swung = true; a.b.cast(); }
+      if (a.t >= warn && ground) { a.swung = false; a.mode = 'shot'; a.t = 0; a.from = new THREE.Vector3(p.x, 1.9, p.z); a.to = new THREE.Vector3(N.position.x, TOP + 0.4, N.position.z); a.d = a.from.distanceTo(a.to); shotB.visible = true; tone(600, 160, 0.3, 0.18, 'sawtooth'); }
+    } else if (a.mode === 'shot') {
+      const k = Math.min(1, a.t * quick(G.fireSpeed) / a.d); shotB.position.lerpVectors(a.from, a.to, k); shotB.rotation.y += dt * 12; puff(shotB.position.x, shotB.position.y, shotB.position.z, 1, a.w.bolt, 0.5); marks[0].position.set(a.to.x, TOP + 0.05, a.to.z);
+      if (k === 1) { hush(); puff(a.to.x, 0.7, a.to.z, 14, a.w.bolt, 3); tone(170, 50, 0.3, 0.22, 'sawtooth'); a.mode = 'rest'; a.t = 0; a.left--; if (ground && Math.hypot(N.position.x - a.to.x, N.position.z - a.to.z) < 0.7) knock(N.position.x - p.x, N.position.z - p.z, 'boss'); }
+    } else if (open && a.t > quick(G.bossOpen)) { a.mode = 'rest'; a.t = 0; a.left = 2 + (hard() > 0.45); }
+  };
+  const canStrike = () => state === 'aim' && fighting() && arena.mode === 'open' && !shot;
+  // Any blow throws the ninja: a short freeze on impact, then a spinning arc into the river
+  const knock = (dx, dz, why) => {
+    burnt = why; if (arena) lostTo = arena.w.boss; hold = 0.1; quake = 0.35; $('ouch').classList.remove('on'); void $('ouch').offsetWidth; $('ouch').classList.add('on');
+    puff(N.position.x, 1.1, N.position.z, 12, ['#ffffff', '#ffe14a', '#ff5a1f'], 3.2); tone(180, 40, 0.3, 0.32, 'square'); tone(900, 120, 0.18, 0.14, 'sawtooth'); trail.visible = false;
+    fall(); if (state !== 'fall') return; const l = Math.hypot(dx, dz) || 1; blend(jump, 0.05); jump.paused = true; jump.time = 0.83;
+    F.vx = dx / l * 3.3 || 0.01; F.vz = dz / l * 3.3; F.base = N.position.clone(); F.turn = 0;
+  };
+  const tip = new THREE.Vector3();
+  const step = dt => {
+    if (hold > 0) { hold -= dt; dt *= 0.06; } quake = Math.max(0, quake - dt);
+    slow = Math.max(0, slow - dt); const wdt = dt * (slow > 0 ? 0.3 : 1); time += dt; wt += wdt * lv(G.driftSpeed); U.t.value += wdt; $('slow').classList.toggle('on', slow > 0);
+    for (const s of stones) {
+      s.born = Math.min(1, s.born + dt * 3); s.dip = Math.max(0, s.dip - dt * 4);
+      if (s.drift && !s.held && s !== cur) s.z = s.z0 + Math.sin(wt + s.ph) * s.drift;
+      if (s === cur && s.i > 2 && (state === 'aim' || state === 'charge')) s.sink += wdt / (s.arena ? G.arenaSink : lv(G.sinkTime)) * (s.sinks ? 1.9 : 1); else if (s !== cur) s.sink = Math.max(0, s.sink - dt * 0.4);
+      const shake = s.sink > 0.45 && s === cur ? Math.sin(time * 45) * 0.012 : 0;
+      s.g.position.set(s.x + shake, 0, s.z); s.m.position.y = (s.born - 1) * 0.6 - s.sink * 0.34 - Math.sin(s.dip * Math.PI) * 0.07; const k = 1 + Math.sin(time * 2.2 + s.ph) * 0.03; s.f.scale.set(k, 1, k);
+      if (s.coin) { s.c.position.set(s.x, TOP + s.m.position.y + 0.42 + Math.sin(time * 3 + s.ph) * 0.06, s.z); s.c.rotation.y = time * 2.6 + s.ph; s.c.visible = true; }
+    }
+    if (state === 'duel') {
+      S.t += wdt; const e = cur.e; e.rage = Math.min(1, S.t / S.T); if (rec < 1) { rec = Math.min(1, rec + dt / 0.26); jump.time = 0.851 + rec * 0.29; if (rec === 1) blend(idle, 0.12); }
+      if (S.t >= S.T) { state = 'struck'; S = { t: 0, e }; rec = 1; blend(idle, 0.05); if (e.strike) { e.strike(); claw.visible = true; claw.t = -0.16; } tone(260, 700, 0.22, 0.12, 'sawtooth'); }
+    } else if (state === 'struck') {
+      S.t += dt; const e = S.e, p = e.root.position; e.rage = Math.max(0, 1 - S.t * 4); if (e.drake) e.bite = Math.min(1, S.t / 0.24);
+      if (S.t >= 0.24) { puff(p.x - e.ax * 0.6, 1.2, p.z - e.az * 0.6, e.drake ? 20 : 8, FIRE, 1.2, -e.ax * 4.5, -e.az * 4.5); knock(-e.ax, -e.az, 'blow'); }
+    } else if (state === 'slash') {
+      S.t += dt; if (S.e && S.t > 0.12) { const w = using('sword'); kill(S.e, S.e.ax, S.e.az, G.swordPts + (w.pts || 0), 'חתוך!', w.coins || 0); S.e = null; ammo = Math.min(G.starsMax, ammo + 1 + (w.ammo || 0)); }
+      if (S.t > 0.42) { state = 'aim'; rec = 1; blend(idle, 0.18); }
+    }
+    else if (state === 'strike') {
+      S.t += dt; const back = S.t > 0.52, q = back ? Math.min(1, (S.t - 0.52) / 0.36) : Math.min(1, S.t / 0.26), k = back ? 1 - q : q; N.position.set(S.x0 + (S.x1 - S.x0) * k, TOP + cur.m.position.y + Math.sin(Math.PI * q) * (back ? 0.9 : 0.8) * (S.hit && !back ? 0 : 1), S.z0 + (S.z1 - S.z0) * k);
+      if (!S.hit) { jump.time = 0.207 + q * 0.3; if (q === 1) { S.hit = true; blend(slashA, 0.04); slashA.time = 0.36; trail.visible = true; trail.t = -0.02; if (S.w) ammo = Math.min(G.starsMax, ammo + 1 + (S.w.ammo || 0)); if (arena) { arena.mode = 'rest'; arena.t = -0.5; arena.left = 2 + (hard() > 0.45); } hurtBoss(S.n); } }
+      else if (back) { if (!S.back) { S.back = true; blend(jump, 0.06); jump.paused = true; } jump.time = 0.33 + q * 0.52; if (q === 1) { state = 'aim'; rec = 0; face = 0; journey(); } }
+    }
+    bossTurn(wdt, dt);
+    if (melt > 0) { melt -= dt; for (const t of TINT) t.c.lerp(t.to, 1 - Math.exp(-dt * 3.5)); }
+    if (shot) {
+      shot.t += dt; const p = shot.e.root.position;
+      if (!shot.from && shot.t > 0.24) { shot.from = new THREE.Vector3(N.position.x, N.position.y + 0.95, N.position.z); shot.f = 0; shot.d = Math.hypot(p.x - shot.from.x, p.z - shot.from.z); star.visible = true; tone(900, 1700, 0.16, 0.07, 'triangle'); }
+      if (shot.from) { shot.f = Math.min(1, shot.f + dt * 13 / shot.d); star.position.set(shot.from.x + (p.x - shot.from.x) * shot.f, shot.from.y + (1.35 - shot.from.y) * shot.f, shot.from.z + (p.z - shot.from.z) * shot.f); if (starDef.spin) star.rotation.y += dt * 32; else star.rotation.y = Math.atan2(p.x - shot.from.x, p.z - shot.from.z); if (starDef.fire) puff(star.position.x, star.position.y, star.position.z, 1, FIRE, 0.5);
+        if (shot.f === 1) { const dx = (p.x - shot.from.x) / shot.d, dz = (p.z - shot.from.z) / shot.d; star.visible = false; if (shot.e.max) { if (shot.e === arena) hurtBoss(starDef.fire ? 2 : 1); } else if (shot.e.stone && --shot.e.hp > 0) { pop('עוד פגיעה אחת!'); shot.e.t = 0; puff(p.x, 1.3, p.z, 10, ['#fff', '#ffe14a'], 2.4); tone(500, 160, 0.2, 0.14, 'square'); } else if (shot.e.stone) { if (starDef.fire) puff(p.x, 1.3, p.z, 12, FIRE, 3); kill(shot.e, dx, dz, G.starPts + (starDef.pts || 0), 'פגיעה!'); } shot = null; if (state === 'aim') blend(idle, 0.35); } }
+    }
+    gear.tick(time);
+    for (const f of flyers) if (f.t < 1) { f.t = Math.min(1, f.t + dt * 2.2); const t = Math.max(0, f.t), k = t * t; f.m.visible = f.t > 0 && f.t < 1; f.m.position.set(f.from.x + (N.position.x - f.from.x) * k, f.from.y + (N.position.y + 1.5 - f.from.y) * k + Math.sin(t * Math.PI) * 0.9, f.from.z + (N.position.z - f.from.z) * k); f.m.rotation.y = time * 9 + f.from.x * 5; f.m.scale.setScalar(1 - k * 0.6); }
+    if (trail.visible) { trail.t += dt; const t = Math.max(0, trail.t) / 0.26; trail.position.set(N.position.x, N.position.y + 0.72, N.position.z); trail.rotation.set(0, yaw - 2.6 + t * 1.1, 0.16); trail.material.opacity = trail.t < 0 ? 0 : 0.85 * (1 - t) ; if (t >= 1) trail.visible = false; }
+    for (const e of foes) if (e.bite && state !== 'struck') e.bite = Math.max(0, e.bite - dt * 3);
+    if (claw.visible) { claw.t += dt; const e = S?.e || cur.e, t = Math.max(0, claw.t) / 0.24; if (e) { claw.position.set(e.root.position.x, 1.05, e.root.position.z); claw.rotation.set(0, e.root.rotation.y - 2.6 + t * 1.1, 0.2); } claw.material.opacity = claw.t < 0 ? 0 : 0.9 * (1 - t); if (t >= 1 || !e) claw.visible = false; }
+    if (state === 'shop') { yaw += dt * 0.7; showG.rotation.y += dt * 1.1; }
+    for (const e of foes) if (e.root.visible) {
+      const p = e.root.position;
+      if (e.dead) { e.v.y -= 13 * dt; p.addScaledVector(e.v, dt); e.root.rotation.x -= dt * 9; if (p.y < -0.6 && e.v.y < 0) { ripple(p.x, p.z, 0.7); splash(p.x, p.z, 26, 3.8); tone(420, 80, 0.3, 0.14); free(e); } }
+      else { const s = e.stone, want = s === cur || s === target && state === 'fly' ? 0.62 : 0; e.off += ((want && e.drake ? 0.8 : want) - e.off) * Math.min(1, dt * 9); p.set(s.x + e.ax * e.off, TOP + s.m.position.y + Math.abs(Math.sin(e.off * 6)) * 0.12, s.z + e.az * e.off); const dx = N.position.x - p.x, dz = N.position.z - p.z; e.root.rotation.y = Math.atan2(dx, dz); }
+      e.m.update(wdt); e.pose(time, e.rage, e.bite || 0);
+    }
+    // Fire dragons: every few seconds near the ninja they breathe in, then spit at the stone it stands on
+    for (const e of foes) if (e.drake) {
+      const b = e.ball, every = quick(G.fireEvery), warn = quick(G.fireWarn), busy = state === 'duel' || state === 'struck' || state === 'slash' || state === 'fly', p = e.root.position;
+      if (b.f < 1) {
+        b.f = Math.min(1, b.f + wdt * b.v / b.d); b.g.position.lerpVectors(b.from, b.to, b.f); b.g.position.y += Math.sin(Math.PI * b.f) * 0.5; b.g.rotation.y += dt * 9; b.g.scale.setScalar(1 + Math.sin(time * 40) * 0.1); puff(b.g.position.x, b.g.position.y, b.g.position.z, 1, FIRE, 0.4); b.r.material.opacity = 1;
+        if (b.f === 1) {
+          b.g.visible = b.r.visible = false; puff(b.to.x, 0.6, b.to.z, 16, FIRE, 2.8); tone(150, 45, 0.35, 0.22, 'sawtooth');
+          if ((state === 'aim' || state === 'charge') && Math.hypot(N.position.x - b.to.x, N.position.z - b.to.z) < 0.75) { const vx = b.to.x - b.from.x, vz = b.to.z - b.from.z, l = Math.hypot(vx, vz) || 1; knock(vx / l, vz / l, 'fire'); }
+        }
+      } else if (alive(e.stone) && e.stone !== cur && (state === 'aim' || state === 'charge' || busy) && Math.hypot(N.position.x - p.x, N.position.z - p.z) < G.drakeRange) {
+        if (!busy || e.t < every - 0.35) e.t += state === 'duel' || state === 'struck' || state === 'slash' ? 0 : wdt;
+        const w = Math.max(0, (e.t - every + warn) / warn); e.rage = Math.min(1, w); b.r.visible = w > 0 && !busy; b.r.position.set(N.position.x, TOP + 0.05, N.position.z); b.r.scale.setScalar(1.7 - 0.7 * e.rage); b.r.material.opacity = 0.35 + 0.5 * e.rage;
+        if (e.t >= every && !busy) { e.t = 0; e.rage = 0; const a = e.root.rotation.y; b.from.set(p.x + Math.sin(a) * 0.75, p.y + 1.5, p.z + Math.cos(a) * 0.75); b.to.set(N.position.x, TOP + 0.35, N.position.z); b.d = Math.max(3, b.from.distanceTo(b.to)); b.v = quick(G.fireSpeed); b.f = 0; b.g.visible = b.r.visible = true; b.r.scale.setScalar(1); tone(220, 90, 0.4, 0.22, 'sawtooth'); }
+      } else if (e.stone !== cur) { e.t = 0; e.rage = Math.max(0, e.rage - dt * 3); b.r.visible = false; }
+      else b.r.visible = false;
+    }
+    for (const p of puffs) if (p.m.visible) { p.t += dt * 2; p.v.multiplyScalar(Math.exp(-dt * 3)); p.m.position.addScaledVector(p.v, dt); p.m.scale.setScalar(p.k * (0.6 + p.t)); p.m.material.opacity = Math.max(0, 1 - p.t); if (p.t >= 1) p.m.visible = false; }
+    if (state === 'aim' || state === 'charge') {
+      N.position.y = TOP + cur.m.position.y;
+      if (state === 'charge') {
+        power += dt; aim = aimAt(); jump.time = Math.min(1, power / 0.2) * 0.207;
+        if (aim) { face = Math.atan2(aim.dx, aim.dz); const t = stoneAt(aim), on = Math.hypot(t.x - aim.x, t.z - aim.z) <= t.r + lv(G.grace); marker.position.set(aim.x, TOP + 0.03, aim.z); mk2.color.set(on ? '#ffe14a' : '#ffffff'); mk.color.copy(mk2.color); }
+      }
+      else if (rec < 1) { rec = Math.min(1, rec + dt / 0.26); jump.time = 0.851 + rec * 0.29; if (rec === 1) blend(idle, 0.15); }
+      if (cur.sink >= 1) fall();
+    } else if (state === 'fly') {
+      F.p = Math.min(1, F.p + dt / F.T); const p = F.p, y1 = F.hit ? TOP : 0;
+      N.position.set(F.x0 + (F.x - F.x0) * p, F.y0 + (y1 - F.y0) * p + Math.sin(Math.PI * p) * (F.h ?? 0.2 + F.d * 0.12), F.z0 + (F.z - F.z0) * p); jump.time = 0.207 + p * 0.644;
+      if (F.kind === 'soar') { puff(N.position.x, N.position.y + 0.6, N.position.z, 1, FIRE, 0.6); for (const s of stones) if (s.coin && s !== target && away(s) < 1.5) { collect(s.coin, s.x, TOP + 0.4, s.z); s.coin = 0; s.c.visible = false; } }
+      if (p === 1) F.hit ? land() : fall();
+    } else if (state === 'fall') { F.t += dt; N.position.y = F.y - F.t * F.t * 5 + F.t * (F.vx ? 4.4 : -1.5); if (F.vx) { F.base.x += F.vx * dt; F.base.z += F.vz * dt; F.turn += dt * 11; tip.set(0, 0.8, 0).applyQuaternion(N.quaternion); N.position.x = F.base.x - tip.x; N.position.z = F.base.z - tip.z; N.position.y += 0.8 - tip.y; if (!F.wet && N.position.y < 0) { F.wet = true; ripple(N.position.x, N.position.z, 0.6); splash(N.position.x, N.position.z, 26, 4.2); } } if (N.position.y < -2.6) N.visible = false; if (F.t > (F.vx ? 1.35 : 0.95)) over(); }
+    arms(); marker.visible = state === 'charge' && !!aim; path.forEach((m, i) => { m.visible = marker.visible; if (aim) { const p = (i + 1) / 10; m.position.set(N.position.x + (aim.x - N.position.x) * p, N.position.y + 0.1 + Math.sin(Math.PI * p) * (0.2 + aim.d * 0.12), N.position.z + (aim.z - N.position.z) * p); } });
+    if (state !== 'shop') yaw += Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)) * Math.min(1, dt * 14); bubble.visible = shield; bubble.position.set(N.position.x, N.position.y + 0.92, N.position.z); N.rotation.set(state === 'fall' && F.vx ? -F.turn : 0, yaw, 0, 'YXZ'); shade.position.x = N.position.x; shade.position.z = N.position.z; shade.visible = state === 'fly' || state === 'fall' && !!F.vx && !F.wet;
+    for (const d of drops) if (d.m.visible) { d.v.y -= 11 * dt; d.m.position.addScaledVector(d.v, dt); if (d.m.position.y < 0) d.m.visible = false; }
+    for (const r of rings) if (r.m.visible) { r.t += dt * 1.3; const k = r.k * (1 + r.t * 1.1); r.m.scale.set(k, 1, k); r.m.material.opacity = 0.8 * (1 - r.t); if (r.t >= 1) r.m.visible = false; }
+    for (const o of deco) while (o.visible && o.position.z < N.position.z - 9) { if (o.userData.w > 0 && o.userData.w !== world || o.userData.w === 0 && world) { o.visible = false; break; } o.position.z += SPAN; }
+    mixer.update(dt); if (state !== 'fall' && state !== 'over' && state !== 'struck') goal(); else if (state === 'fall' && F.base) { look.x = F.base.x * 0.9; look.z = Math.min(look.z, F.base.z + 1.6); } eye.lerp(look, 1 - Math.exp(-dt * 5));
+    zoom += ((fighting() ? 1.17 : 1) - zoom) * Math.min(1, dt * 3); const far = Math.max(1, 0.68 / cam.aspect) * zoom; cam.position.set(eye.x - 0.8 * far, 8.2 * far, eye.z - 6 * far); cam.lookAt(eye.x, eye.y, eye.z);
+    if (state === 'shop') { const w = tab !== 'suit' ? 0.42 : 0, d = Math.max(7.5, 4 / cam.aspect); cam.position.set(w, 2.1, d); cam.lookAt(w, 1.05 - d * 0.205, 0); }
+    if (quake > 0 && !calmMotion) { cam.position.x += Math.sin(time * 91) * quake * 0.22; cam.position.y += Math.sin(time * 77) * quake * 0.22; }
+    water.position.z = bankG.position.z = N.position.z + 12; sun.target.position.set(N.position.x, 0, N.position.z + 1.5); sun.position.set(N.position.x - 4, 9, N.position.z + (state === 'shop' ? 6 : -2.5));
+  };
+
+  // Shop: tapping an item tries it on, the big button buys or wears it
+  let tab = 'suit', pick = '', thumbs = null; const showG = new THREE.Group(), KEYS = { suit: 'לבש', sword: 'צייד', star: 'צייד' }; showG.position.set(1.02, 1.25, 0.3); scene.add(showG);
+  const snap = () => {
+    thumbs = {}; const sc = new THREE.Scene(), c = new THREE.PerspectiveCamera(28, 1, 0.1, 30), key = new THREE.DirectionalLight('#fff', 3); key.position.set(-2, 3, 5); sc.background = new THREE.Color('#f7e6c4'); sc.add(new THREE.HemisphereLight('#fff', '#a08a80', 2.2), key);
+    const ratio = renderer.getPixelRatio(), par = N.parent, box = new THREE.Box3(), mid = new THREE.Vector3(), dim = new THREE.Vector3(); renderer.setPixelRatio(1); renderer.setSize(180, 180, false);
+    const shoot = (k, o, dir) => { sc.add(o); o.updateMatrixWorld(true); box.setFromObject(o).getCenter(mid); box.getSize(dim); c.position.copy(mid).addScaledVector(dir.normalize(), Math.max(dim.x, dim.y, dim.z) * 2.15 + 0.1); c.lookAt(mid); renderer.render(sc, c); thumbs[k] = renderer.domElement.toDataURL('image/png'); sc.remove(o); };
+    const pos = N.position.clone(), ry = N.rotation.y; N.position.set(0, 0, 0); N.rotation.y = 0;
+    for (const s of SUITS) { gear.suit(s.id, CLANS[clanAt]); gear.sword('katana'); gear.tick(0.4); const head = ninja.joints.Head; sc.add(N); N.updateMatrixWorld(true); head.getWorldPosition(mid); mid.y += 0.2; c.position.set(mid.x + 1.1, mid.y + 0.35, mid.z + 3.6); c.lookAt(mid); renderer.render(sc, c); thumbs['suit:' + s.id] = renderer.domElement.toDataURL('image/png'); }
+    par.add(N); N.position.copy(pos); N.rotation.y = ry;
+    for (const s of SWORDS) { const g = new THREE.Group(), b = gear.showBlade(s.id); b.rotation.set(-0.8, 0, 0); g.add(b); shoot('sword:' + s.id, g, new THREE.Vector3(1, 0.12, 0.25)); }
+    for (const s of STARS) { const g = new THREE.Group(), b = gear.thrower(s.id, starIn); b.rotation.y = 0.5; g.add(b); shoot('star:' + s.id, g, new THREE.Vector3(0.2, 1, 0.5)); }
+    renderer.setPixelRatio(ratio); size();
+  };
+  const goods = () => {
+    const list = SHOP[tab], cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
+    for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
+    $('goods').innerHTML = list.map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"><img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span><small>${using(tab).id === i.id ? 'בשימוש' : has(tab, i.id) ? 'שלך' : `${i.price} <i class="coin"></i>`}</small></button>`).join('');
+    $('note').textContent = x.power ? `${x.power.name}: ${x.power.note}. נטענת ב־${x.power.cd} קפיצות.` : x.note; $('buy').setAttribute('aria-disabled', on || !mine && cash < x.price);
+    $('buy').textContent = on ? 'בשימוש' : mine ? KEYS[tab] : cash < x.price ? `חסרים לך ${x.price - cash} מטבעות` : `קנה ב־${x.price} מטבעות`;
+  };
+  const tryOn = id => { pick = id; wear({ [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab !== 'suit') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); };
+  const openShop = () => { $('pop').classList.remove('on'); reset(); state = 'shop'; yaw = 0.35; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); kept(); tryOn(using(tab).id); };
+  const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); reset(); yaw = 0; $('ttl').textContent = 'נינג׳ה על הנחל'; $('txt').textContent = 'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.'; $('again').hidden = true; $('panel').hidden = false; };
+  const buy = () => {
+    const x = item(tab, pick); if (using(tab).id === pick) return; wake();
+    if (!has(tab, pick)) { if (coins() < x.price) return tone(200, 140, 0.18, 0.12, 'square'); bank.owned.push(tab + ':' + pick); [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.08)); puff(0, 1.2, 0.3, 20, ['#ffc62e', '#fff', '#ff5a3c'], 3.2); }
+    bank[tab] = pick; picked = true; store(true); wear(); goods();
+  };
+  $('open').onclick = openShop; $('shut').onclick = shutShop; $('buy').onclick = buy;
+  $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); } });
+  $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); } };
+
+  let clanAt = 0;
+  const clan = i => {
+    clanAt = i; wear(); thumbs = null; if (!world) dress(true);
+    [...$('clans').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); save('nahal-clan', i);
+  };
+  $('clans').innerHTML = CLANS.map((c, i) => `<button id="c-${c.id}" data-i="${i}"><i style="background:${c.suit}"></i>${c.name}</button>`).join('');
+  $('clans').onclick = e => { const b = e.target.closest('button'); if (b) clan(+b.dataset.i); };
+  $('again').onclick = again;
+  for (const [id, f] of [['sword', sword], ['star', throwStar], ['power', usePower]]) { $(id).addEventListener('pointerdown', e => { e.preventDefault(); f(); }); $(id).addEventListener('click', e => { if (!e.detail) f(); }); }
+  main.addEventListener('pointerdown', e => { if (!e.target.closest('button,#shop') && e.isPrimary) press({ id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }); });
+  addEventListener('pointermove', e => { if (drag && !drag.key && e.pointerId === drag.id) { drag.x = e.clientX - drag.x0; drag.y = e.clientY - drag.y0; } });
+  addEventListener('pointerup', e => { if (drag && !drag.key && e.pointerId === drag.id) release(); }); addEventListener('pointercancel', cancel); addEventListener('blur', cancel);
+  addEventListener('contextmenu', e => e.preventDefault());
+  // Keyboard: arrows pick a stone in the next row, holding Space sets the distance
+  let keyAt = 0; const keyStones = () => stones.filter(s => s.i === cur.i + 1).sort((a, b) => b.x - a.x);
+  addEventListener('keydown', e => { if (e.code === 'KeyX') return sword(); if (e.code === 'KeyC') return throwStar(); if (e.code === 'KeyV') return usePower(); if (/^Arrow(Left|Right)$/.test(e.code)) { const o = keyStones(); if (o.length) keyAt = (keyAt + (e.code === 'ArrowLeft' ? o.length - 1 : 1)) % o.length; if (o[keyAt]) face = Math.atan2(o[keyAt].x - N.position.x, o[keyAt].z - N.position.z); return; } if (e.code !== 'Space' || e.target.closest('button')) return; e.preventDefault(); if (e.repeat) return; if (state === 'over' && time - overAt > 0.3) again(); else { const o = keyStones(); press({ key: o[keyAt] || o[0] }); keyAt = 0; } });
+  addEventListener('keyup', e => { if (e.code === 'Space') release(); });
+  const size = () => { const w = main.clientWidth, h = main.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(size); ro.observe(main); size();
+  clan(Math.min(3, Math.max(0, +load('nahal-clan', 0) || 0))); reset();
+  $('txt').textContent = 'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!' + (best ? ` השיא שלך: ${best}` : '');
+  store(false); kept();
+  // Bring in what this viewer saved on other devices; the game is playable meanwhile
+  (async () => {
+    try {
+      const [db, user] = await Promise.all([self.claude?.use?.('db'), self.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
+      const d = db.doc('data/users/' + id + '/nahal'), s = await d.get(); if (s.metadata?.fromCache) return;
+      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
+      doc = d; store(dirty); kept();
+    } catch (e) { console.warn(e); }
+  })();
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => { step(Math.min(clock.getDelta(), 0.05)); renderer.render(scene, cam); });
+self.game = { renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return balls.map(b => b.f); } };
+} catch (e) { console.error(e); $('txt').textContent = 'המשחק לא נטען. נסה לרענן את הדף.'; }
+</script></body></html>
