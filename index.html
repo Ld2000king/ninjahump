@@ -123,7 +123,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><h2>הנתונים שלי</h2><div id="stats"></div></div>
 <div id="s-achieve"><p id="got"></p><ul id="ach"></ul></div></section>
 <div id="toast" role="status"></div>
-<div id="prize" role="status" hidden><div><i>חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בחנות. לחץ כדי להמשיך</small></div></div>
+<div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בחנות. לחץ כדי להמשיך</small></div></div>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -560,11 +560,11 @@ try {
   // World the next run starts from, picked on the map
   let from = 0;
   let best = +load('nahal-best', 0) || 0, state = 'aim', streak = 0, cur, target, power = 0, F = null, rec = 1, overAt = 0, yaw = 0, time = 0, ammo = G.stars, kills = 0, buffered = false, S = null, shot = null, burnt = false;
-  // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned.
+  // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned, apart from gifts out of chests.
   const SHOP = { suit: SUITS, sword: SWORDS, star: STARS }, item = (t, id) => SHOP[t].find(x => x.id === id), has = (t, id) => { const x = item(t, id); return !!x && (!x.price && !x.chest || bank.owned.includes(t + ':' + id)); };
-  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star'), name: String(d?.name || '').slice(0, 16), stats: cleanStats(d?.stats), done: cleanDone(d?.done) });
+  const clean = d => ({ earned: Math.max(0, Math.floor(+d?.earned) || 0), best: Math.max(0, Math.floor(+d?.best) || 0), owned: Array.isArray(d?.owned) ? [...new Set(d.owned.filter(k => typeof k === 'string' && item(...(k.split(':').length === 2 && SHOP[k.split(':')[0]] ? k.split(':') : ['suit', '']))))] : [], suit: String(d?.suit || 'classic'), sword: String(d?.sword || 'katana'), star: String(d?.star || 'star'), name: String(d?.name || '').slice(0, 16), gifts: Array.isArray(d?.gifts) ? [...new Set(d.gifts.filter(k => typeof k === 'string'))] : [], stats: cleanStats(d?.stats), done: cleanDone(d?.done) });
   let bank; { let d = null; try { d = JSON.parse(load('nahal-bank', 'null')); } catch { } bank = clean(d); best = bank.best = Math.max(best, bank.best); }
-  const coins = () => Math.max(0, bank.earned - bank.owned.reduce((a, k) => a + (item(...k.split(':'))?.price || 0), 0));
+  const coins = () => Math.max(0, bank.earned - bank.owned.reduce((a, k) => a + (bank.gifts.includes(k) ? 0 : item(...k.split(':'))?.price || 0), 0));
   const using = t => item(t, has(t, bank[t]) ? bank[t] : SHOP[t][0].id);
   let doc = null, busy = false, dirty = false, picked = false;
   const push = async () => { dirty = true; if (!doc || busy) return; busy = true; while (dirty) { dirty = false; try { await doc.set({ ...bank, owned: [...bank.owned] }); } catch (e) { doc = null; kept(); break; } } busy = false; };
@@ -607,7 +607,7 @@ try {
   // Stones are recycled once both racers have passed them
   const prune = () => { const b = race.on && race.bot, z = b ? Math.min(cur.z, b.s.z) : cur.z; for (let i = stones.length - 1; i >= 0; i--) { const s = stones[i]; if (!b && s.z < z - 5 && s.e && !s.e.dead && s !== cur) free(s.e); if (s.z < z - (b ? 5 : 11) && s !== cur && !(b && (s === b.s || s === b.to))) drop(stones.splice(i, 1)[0]); } };
   // Lifetime numbers and achievements
-  const values = () => ({ ...bank.stats, best: Math.max(best, race.on ? 0 : score), items: bank.owned.filter(k => !item(...k.split(':'))?.chest).length });
+  const values = () => ({ ...bank.stats, best: Math.max(best, race.on ? 0 : score), items: bank.owned.filter(k => !bank.gifts.includes(k) && !item(...k.split(':'))?.chest).length });
   const toasts = []; let toasting = false;
   const toast = () => { if (toasting || !toasts.length) return; toasting = true; const el = $('toast'), a = toasts.shift(); el.textContent = T('הישג: {name} (+{n} מטבעות)', { name: T(a.name), n: a.reward }); el.classList.add('on'); [784, 988, 1319].forEach((f, i) => tone(f, f, 0.2, 0.07, 'triangle', i * 0.07)); setTimeout(() => { el.classList.remove('on'); setTimeout(() => { toasting = false; toast(); }, 300); }, 2200); };
   const achieve = () => { const v = values(); for (const a of ACHIEVEMENTS) if (!bank.done.includes(a.id) && v[a.key] >= a.goal) { bank.done.push(a.id); bank.earned += a.reward; toasts.push(a); } store(false); toast(); };
@@ -620,7 +620,7 @@ try {
     puff(p.x, 1.4, p.z, 14, ['#ffffff', '#ffe14a', '#c9f0ff'], 3); tone(700, 120, 0.25, 0.16, 'square'); tone(140, 50, 0.3, 0.25, 'triangle');
   };
   const slash = () => { S = { t: 0, e: alive(cur) }; trail.visible = true; trail.t = -0.07; state = 'slash'; rec = 1; buffered = false; blend(slashA, 0.05); slashA.time = 0.24; tone(1500, 300, 0.14, 0.07, 'sawtooth'); };
-  const sword = () => { wake(); if (race.on) { if (state === 'aim' && race.canSlash()) { const w = using('sword'); slash(); if (race.slash()) { ammo = Math.min(G.starsMax, ammo + (w.ammo || 0)); if (w.coins) collect(w.coins, N.position.x, 1.2, N.position.z); } } return; } if (canStrike()) { const w = using('sword'); strike(w.pts ? 3 : 2, w); } else if (state === 'fly' && F.hit && alive(target)) buffered = true; else if (state === 'duel') slash(); };
+  const sword = () => { wake(); if (race.on) { if (state === 'aim' && race.canSlash()) { const w = using('sword'); slash(); if (race.slash()) { ammo = Math.min(G.starsMax, ammo + (w.ammo || 0)); if (w.coins) collect(w.coins, N.position.x, 1.2, N.position.z); } } return; } if (canStrike()) { const w = using('sword'); strike(w.boss ? 2 + w.boss : w.pts ? 3 : 2, w); } else if (state === 'fly' && F.hit && alive(target)) buffered = true; else if (state === 'duel') slash(); };
   const throwStar = () => {
     if (race.on) {
       if (state !== 'aim' || ammo < 1 || !race.canStar()) return; wake(); if (!(starDef.back && ++throws % 2 === 0)) ammo--;
@@ -646,7 +646,7 @@ try {
     const words = said ? T(said) : !racing && cur.i === 0 && $('panel').hidden && (state === 'aim' || state === 'charge') ? T('החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!') : ''; if ($('tip').textContent !== words) $('tip').textContent = words;
   };
   // Outfit powers, recharged by landing on stones
-  let shield = false, ward = false, luck = false, reborn = false, frost = 0, burn = 0, glide = 0, chain = 0;
+  let shield = false, ward = false, luck = false, reborn = false, frost = 0, burn = 0, steady = 0, glide = 0, chain = 0;
   const autoLeap = (s, T, h, kind) => {
     const dx = s.x - N.position.x, dz = s.z - N.position.z, l = Math.hypot(dx, dz) || 1, e = alive(s); let x = s.x, z = s.z; if (e) { x -= dx / l * 0.45; z -= dz / l * 0.45; e.ax = dx / l; e.az = dz / l; } else if (s.chest) { x -= dx / l * 0.4; z -= dz / l * 0.4; s.chest.ax = dx / l; s.chest.az = dz / l; }
     if (state !== 'fly') { blend(jump, 0.06); jump.paused = true; } target = s; s.held = true; buffered = !!e; rec = 1; face = Math.atan2(dx, dz);
@@ -695,7 +695,7 @@ try {
   const reset = () => {
     foes.forEach(free); hushBalls(); dragonAt = G.firstDragon; drakeAt = G.firstDrake; ammo = G.stars + (starDef.extra || 0); throws = 0; kills = 0; trail.visible = false; for (const f of flyers) { f.t = 1; f.m.visible = false; } buffered = burnt = false; S = shot = null; star.visible = claw.visible = false; hold = quake = 0;
     while (stones.length) { drop(stones.pop()); }
-    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); immune = 0; wish = null; enter(race.on ? 0 : from, true); shield = ward = luck = reborn = false; frost = burn = glide = chain = 0; chestAt = CHEST.first; spring.t = 9; $('prize').hidden = true; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
+    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); immune = 0; wish = null; enter(race.on ? 0 : from, true); shield = ward = luck = reborn = false; frost = burn = steady = glide = chain = 0; chestAt = CHEST.first; spring.t = 9; $('prize').hidden = true; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
     for (const s of stones) s.born = 1;
     for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w < 0 || o.userData.w === world; }
     N.position.set(0, TOP, 0); N.visible = true; mixer.stopAllAction(); idle.reset().play(); state = 'aim'; rec = 1; goal(); eye.copy(look);
@@ -732,15 +732,19 @@ try {
     if (cur.chest && state === 'aim') { state = 'loot'; S = { t: 0, c: cur.chest }; face = Math.atan2(S.c.ax, S.c.az); tone(140, 260, 0.3, 0.12, 'triangle'); }
     if (race.on) race.arrived(); prune();
   };
+  const unveil = (kind, pic, name, note) => { S.end = 9; store(true); $('p-kind').textContent = T(kind); $('p-img').src = `menu/${pic}.webp`; $('p-name').textContent = name; $('p-note').textContent = note; $('prize').hidden = false; [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, f, 0.32, 0.1, 'triangle', i * 0.09)); buzz([40, 40, 90]); };
   // Opening a chest: it rattles, the lid flies open, and the draw decides
   const loot = () => {
     const c = S.c, p = c.root.position, x = p.x, z = p.z, lucky = luck, w = WORLDS[world], suit = SUITS.find(s => s.chest === w.id); luck = false; let what = drawPrize(lucky), to = null;
     if (what === 'back') { to = stones.filter(s => s.i < cur.i && s.i >= cur.i - CHEST.backRows && !alive(s) && !s.chest && !s.arena).sort((a, b) => a.i - b.i || away(a) - away(b))[0]; if (!to) what = 'coins'; }
     if (what === 'forward' && !(to = ahead(CHEST.forwardRows, 18))) what = 'coins';
-    puff(x, 0.9, z, 22, ['#ffe14a', '#fff', '#ffc62e'], 3.4); buzz(30); const [sx, sy] = spot(x, 1, z); if (what !== 'suit' || has('suit', suit.id)) manga.sfx(sx, sy - 70, 'ドン!'); S.what = what; S.to = to; S.end = 0.75; bank.stats.chests++;
+    // A weapon the player does not have yet, bought or not
+    const racks = what === 'weapon' ? ['sword', 'star'].flatMap(t => SHOP[t].filter(x => !has(t, x.id)).map(x => [t, x])) : [], find = racks[Math.floor(Math.random() * racks.length)]; if (what === 'weapon' && !find) what = 'coins';
+    puff(x, 0.9, z, 22, ['#ffe14a', '#fff', '#ffc62e'], 3.4); buzz(30); const [sx, sy] = spot(x, 1, z); if (what !== 'weapon' && (what !== 'suit' || has('suit', suit.id))) manga.sfx(sx, sy - 70, 'ドン!'); S.what = what; S.to = to; S.end = 0.75; bank.stats.chests++;
     if (what === 'suit') {
       if (has('suit', suit.id)) { collect(CHEST.spare, x, 1, z); pop(T('כבר יש לך את החליפה') + ' \u200e+' + CHEST.spare); }
-      else { bank.owned.push('suit:' + suit.id); S.end = 9; store(true); $('p-img').src = `menu/tok-${suit.id}.webp`; $('p-name').textContent = suit.name; $('p-note').textContent = suit.power.name + ': ' + suit.power.note; $('prize').hidden = false; [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, f, 0.32, 0.1, 'triangle', i * 0.09)); buzz([40, 40, 90]); }
+      else { bank.owned.push('suit:' + suit.id); unveil('חליפה חדשה!', `tok-${suit.id}`, suit.name, suit.power.name + ': ' + suit.power.note); }
+    } else if (what === 'weapon') { const [t, i] = find, k = t + ':' + i.id; bank.gifts.push(k); bank.owned.push(k); unveil('נשק חדש!', `arm-${t}-${i.id}`, i.name, i.note);
     } else if (what === 'coins') { const n = purse(); collect(n, x, 1, z); pop(T(n === CHEST.jackpot ? 'אוצר!' : 'מטבעות!') + ' \u200e+' + n); if (n === CHEST.jackpot) { puff(x, 1.4, z, 30, ['#ffc62e', '#fff'], 5); [784, 988, 1175, 1568].forEach((f, i) => tone(f, f, 0.25, 0.1, 'triangle', i * 0.08)); } }
     else { S.end = 0.4; pop(T(what === 'back' ? 'אופס, מקפצה!' : 'זינוק קדימה!')); } achieve();
   };
@@ -893,11 +897,11 @@ try {
   const tip = new THREE.Vector3();
   const step = dt => {
     if (hold > 0) { hold -= dt; dt *= 0.06; } if (unthrow > 0 && (unthrow -= dt) <= 0 && state === 'aim') blend(idle, 0.3); quake = Math.max(0, quake - dt);
-    slow = Math.max(0, slow - dt); const wdt = dt * (slow > 0 ? 0.3 : 1), fdt = frost > 0 ? 0 : wdt; frost = Math.max(0, frost - dt); time += dt; wt += wdt * lv(G.driftSpeed); U.t.value += wdt; $('slow').classList.toggle('on', slow > 0);
+    slow = Math.max(0, slow - dt); const wdt = dt * (slow > 0 ? 0.3 : 1), fdt = frost > 0 ? 0 : wdt; frost = Math.max(0, frost - dt); steady = Math.max(0, steady - dt); time += dt; wt += wdt * lv(G.driftSpeed); U.t.value += wdt; $('slow').classList.toggle('on', slow > 0);
     for (const s of stones) {
       s.born = Math.min(1, s.born + dt * 3); s.dip = Math.max(0, s.dip - dt * 4);
       if (s.drift && !s.held && s !== cur) s.z = s.z0 + Math.sin(wt + s.ph) * s.drift;
-      if (s === cur && s.i > 2 && !s.arena && (state === 'aim' || state === 'charge')) s.sink += fdt / lv(G.sinkTime) * (s.sinks ? 1.9 : 1); else if (s !== cur) s.sink = Math.max(0, s.sink - dt * 0.4);
+      if (s === cur && s.i > 2 && !s.arena && (state === 'aim' || state === 'charge')) s.sink += (steady > 0 ? 0 : fdt) / lv(G.sinkTime) * (s.sinks ? 1.9 : 1); else if (s !== cur) s.sink = Math.max(0, s.sink - dt * 0.4);
       const shake = s.sink > 0.45 && s === cur ? Math.sin(time * 45) * 0.012 : 0;
       s.g.position.set(s.x + shake, 0, s.z); s.m.position.y = (s.born - 1) * 0.6 - s.sink * 0.34 - Math.sin(s.dip * Math.PI) * 0.07; const k = 1 + Math.sin(time * 2.2 + s.ph) * 0.03; s.f.scale.set(k, 1, k);
       if (s.coin) { s.c.position.set(s.x, TOP + s.m.position.y + 0.42 + Math.sin(time * 3 + s.ph) * 0.06, s.z); s.c.rotation.y = time * 2.6 + s.ph; s.c.visible = true; }
@@ -912,12 +916,12 @@ try {
       S.t += dt; const e = S.e, p = e.root.position; e.rage = Math.max(0, 1 - S.t * 4); if (e.drake) e.bite = Math.min(1, S.t / 0.24);
       if (S.t >= 0.24 && ward) { parry(); kill(e, e.ax, e.az, G.starPts, T('נחסם!')); state = 'aim'; S = null; rec = 1; claw.visible = false; } else if (S.t >= 0.24) { puff(p.x - e.ax * 0.6, 1.2, p.z - e.az * 0.6, e.drake ? 20 : 8, e.fx, 1.2, -e.ax * 4.5, -e.az * 4.5); slainBy = { foe: e.drake ? WORLDS[e.w].beast : WORLDS[e.w].foe, shot: '' }; knock(-e.ax, -e.az, 'blow'); }
     } else if (state === 'slash') {
-      S.t += dt; if (S.e && S.t > 0.12) { const w = using('sword'); kill(S.e, S.e.ax, S.e.az, G.swordPts + (w.pts || 0), T('חתוך!'), w.coins || 0); S.e = null; ammo = Math.min(G.starsMax, ammo + 1 + (w.ammo || 0)); }
+      S.t += dt; if (S.e && S.t > 0.12) { const w = using('sword'); kill(S.e, S.e.ax, S.e.az, G.swordPts + (w.pts || 0), T('חתוך!'), w.coins || 0); S.e = null; juice += w.juice || 0; if (w.steady) { steady = w.steady; puff(cur.x, 0.5, cur.z, 12, ['#fff', '#8fe9ff'], 2.2); } ammo = Math.min(G.starsMax, ammo + 1 + (w.ammo || 0)); }
       if (S.t > 0.42) { state = 'aim'; rec = 1; blend(idle, 0.18); }
     }
     else if (state === 'strike') {
       S.t += dt; const back = S.t > 0.52, q = back ? Math.min(1, (S.t - 0.52) / 0.36) : Math.min(1, S.t / 0.26), k = back ? 1 - q : q; N.position.set(S.x0 + (S.x1 - S.x0) * k, TOP + cur.m.position.y + Math.sin(Math.PI * q) * (back ? 0.9 : 0.8) * (S.hit && !back ? 0 : 1), S.z0 + (S.z1 - S.z0) * k);
-      if (!S.hit) { jump.time = 0.207 + q * 0.3; if (q === 1) { S.hit = true; blend(slashA, 0.04); slashA.time = 0.36; trail.visible = true; trail.t = -0.02; if (S.w) ammo = Math.min(G.starsMax, ammo + 1 + (S.w.ammo || 0)); hurtBoss(S.n); } }
+      if (!S.hit) { jump.time = 0.207 + q * 0.3; if (q === 1) { S.hit = true; blend(slashA, 0.04); slashA.time = 0.36; trail.visible = true; trail.t = -0.02; if (S.w) juice += S.w.juice || 0; if (S.w) ammo = Math.min(G.starsMax, ammo + 1 + (S.w.ammo || 0)); hurtBoss(S.n); } }
       else if (back) { if (!S.back) { S.back = true; blend(jump, 0.06); jump.paused = true; } jump.time = 0.33 + q * 0.52; if (q === 1) { state = 'aim'; rec = 0; face = 0; journey(); } }
     }
     bossTurn(wdt, dt); if (state !== 'shop') race.update(dt, wdt);
@@ -926,7 +930,7 @@ try {
       shot.t += dt; const p = shot.e.root.position;
       if (!shot.from && shot.t > 0.24) { shot.from = new THREE.Vector3(N.position.x, N.position.y + 0.95, N.position.z); shot.f = 0; shot.d = Math.hypot(p.x - shot.from.x, p.z - shot.from.z); star.visible = true; tone(900, 1700, 0.16, 0.07, 'triangle'); }
       if (shot.from) { shot.f = Math.min(1, shot.f + dt * 13 / shot.d); star.position.set(shot.from.x + (p.x - shot.from.x) * shot.f, shot.from.y + (1.35 - shot.from.y) * shot.f, shot.from.z + (p.z - shot.from.z) * shot.f); if (starDef.spin) star.rotation.y += dt * 32; else star.rotation.y = Math.atan2(p.x - shot.from.x, p.z - shot.from.z); if (starDef.fire) puff(star.position.x, star.position.y, star.position.z, 1, FIRE, 0.5);
-        if (shot.f === 1) { const dx = (p.x - shot.from.x) / shot.d, dz = (p.z - shot.from.z) / shot.d; star.visible = false; if (shot.e.max) { if (shot.e === arena) hurtBoss(starDef.fire ? 2 : 1); } else if (shot.e.stone && --shot.e.hp > 0) { pop(T('עוד פגיעה אחת!')); shot.e.t = 0; puff(p.x, 1.3, p.z, 10, ['#fff', '#ffe14a'], 2.4); tone(500, 160, 0.2, 0.14, 'square'); } else if (shot.e.stone) { if (starDef.fire) puff(p.x, 1.3, p.z, 12, FIRE, 3); kill(shot.e, dx, dz, G.starPts + (starDef.pts || 0), T('פגיעה!')); } shot = null; if (state === 'aim') blend(idle, 0.35); } }
+        if (shot.f === 1) { const dx = (p.x - shot.from.x) / shot.d, dz = (p.z - shot.from.z) / shot.d; star.visible = false; if (shot.e.max) { if (shot.e === arena) hurtBoss(1 + (starDef.boss || (starDef.fire ? 1 : 0))); } else if (shot.e.stone && --shot.e.hp > 0) { pop(T('עוד פגיעה אחת!')); shot.e.t = 0; puff(p.x, 1.3, p.z, 10, ['#fff', '#ffe14a'], 2.4); tone(500, 160, 0.2, 0.14, 'square'); } else if (shot.e.stone) { if (starDef.fire) puff(p.x, 1.3, p.z, 12, FIRE, 3); kill(shot.e, dx, dz, G.starPts + (starDef.pts || 0), T('פגיעה!'), starDef.coins || 0); if (starDef.again) ammo++; } shot = null; if (state === 'aim') blend(idle, 0.35); } }
     }
     gear.tick(time);
     for (const f of flyers) if (f.t < 1) { f.t = Math.min(1, f.t + dt * 2.2); const t = Math.max(0, f.t), k = t * t; f.m.visible = f.t > 0 && f.t < 1; f.m.position.set(f.from.x + (N.position.x - f.from.x) * k, f.from.y + (N.position.y + 1.5 - f.from.y) * k + Math.sin(t * Math.PI) * 0.9, f.from.z + (N.position.z - f.from.z) * k); f.m.rotation.y = time * 9 + f.from.x * 5; f.m.scale.setScalar(1 - k * 0.6); }
@@ -1088,13 +1092,13 @@ try {
     try {
       const [db, user] = await Promise.all([self.claude?.use?.('db'), self.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
       const d = db.doc('data/users/' + id + '/nahal'), s = await d.get(); if (s.metadata?.fromCache) return;
-      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
+      if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; bank.gifts = [...new Set([...bank.gifts, ...c.gifts])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
       doc = d; store(dirty); kept(); achieve(); if (!$('panel').hidden && $('panel').dataset.view === 'home') front();
     } catch (e) { console.warn(e); }
   })();
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
   renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') renderer.render(scene, cam); });
-self.game = { tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { burn, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
+self.game = { tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // Tuning. odds add up to 1. gap and first are in rows. Every chest is a fresh draw: earlier ones change nothing.
-export const CHEST = { first: 9, gap: [14, 20], odds: { coins: 0.55, back: 0.2, forward: 0.15, suit: 0.1 }, coins: [8, 20], jackpot: 50, jackpotOdds: 0.15, spare: 40, backRows: 3, forwardRows: 4 };
+export const CHEST = { first: 9, gap: [14, 20], odds: { coins: 0.45, back: 0.2, forward: 0.15, suit: 0.1, weapon: 0.1 }, coins: [8, 20], jackpot: 50, jackpotOdds: 0.15, spare: 40, backRows: 3, forwardRows: 4 };
 
 // lucky: the pharaoh's blessing leaves out the spring
 export function draw(lucky, r = Math.random()) {

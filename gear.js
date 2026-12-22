@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { growDragon } from './dragon.js';
 import { growEmber } from './ember.js';
+import { makeWeapon } from './weapons.js';
 import { growSuit, palette } from './wardrobe5.js';
 
 // Suit colours: suit = limbs, body = torso, hood = head. A suit without colours follows the chosen clan.
@@ -26,18 +27,30 @@ export const SUITS = [
   { id: 'phoenix', name: 'עוף החול', price: 0, chest: 'lava', power: { id: 'rebirth', name: 'קימה לתחייה', note: 'מצילה אותך פעם אחת בכל משחק', cd: 0, auto: true }, note: 'כנפי אש וזנב נוצות', suit: '#d23a1a', body: '#f0701f', hood: '#b3241a', dark: '#5a1414', accent: '#ffcf3d', wrap: '#ffd98a' },
   { id: 'pharaoh', name: 'פרעה', price: 0, chest: 'desert', power: { id: 'luck', name: 'ברכת פרעה', note: 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה', cd: 10 }, note: 'כיסוי ראש מפוספס וצווארון זהב', suit: '#f3ead2', body: '#f3ead2', hood: '#f0b92c', dark: '#1d3f86', accent: '#2a63b8', wrap: '#f2b834' }
 ];
+// Bonuses. coins, pts, ammo: extra per strike. time: seconds to react. steady: seconds the stone stops sinking.
+// juice: jumps off the suit's charge. boss: extra damage to a boss
 export const SWORDS = [
   { id: 'katana', name: 'קטאנה', price: 0, note: 'החרב הנאמנה שלך', trail: '#ffffff' },
   { id: 'flame', name: 'להב אש', price: 50, note: 'עוד מטבע על כל אויב', trail: '#ff9a2e', coins: 1 },
+  { id: 'staff', name: 'Bamboo Staff', price: 60, note: 'קצת יותר זמן להגיב בדו־קרב', trail: '#9acc4e', time: 0.3 },
   { id: 'axe', name: 'גרזן כפול', price: 80, note: 'עוד 2 נקודות לכל מכה', trail: '#d9e6f2', pts: 2 },
+  { id: 'sun', name: 'Sunbreaker', price: 110, note: 'עוד 2 מטבעות על כל אויב', trail: '#ffc62e', coins: 2 },
   { id: 'scythe', name: 'חרמש', price: 130, note: 'יותר זמן להגיב לפני האש', trail: '#c08bff', time: 0.4 },
+  { id: 'ice', name: 'Frostbite', price: 150, note: 'אחרי מכה, האבן שלך לא שוקעת 4 שניות', trail: '#8fe9ff', steady: 4 },
+  { id: 'maul', name: 'Dragon Maul', price: 180, note: 'נזק כפול לבוס', trail: '#ff6a2e', boss: 2 },
+  { id: 'crane', name: 'Crane Legacy', price: 200, note: 'כל מכה מקרבת את טעינת החליפה בקפיצה אחת', trail: '#ffe9b0', juice: 1 },
   { id: 'bolt', name: 'להב ברק', price: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 }
 ];
 export const STARS = [
   { id: 'star', name: 'שוריקן', price: 0, note: 'כוכב הנינג׳ה המקורי', spin: 1 },
   { id: 'kunai', name: 'קונאי', price: 40, note: 'מתחילים כל משחק עם כוכב נוסף', extra: 1 },
+  { id: 'venom', name: 'Venom Kunai', price: 70, note: 'פי 3 נזק לבוס', boss: 2 },
+  { id: 'feather', name: 'Golden Feather', price: 90, note: 'עוד מטבע על כל פגיעה', coins: 1 },
   { id: 'boomerang', name: 'בומרנג', price: 100, note: 'כל זריקה שנייה חוזרת אליך', spin: 1, back: 1 },
-  { id: 'fireball', name: 'כדור אש', price: 170, note: 'עוד 2 נקודות לכל פגיעה', spin: 1, pts: 2, fire: 1 }
+  { id: 'plasma', name: 'Plasma Disc', price: 130, note: 'מתחילים כל משחק עם 2 כוכבים נוספים', spin: 1, extra: 2 },
+  { id: 'shadow', name: 'Shadow Boomerang', price: 150, note: 'חוזר אליך כשהוא מפיל אויב', spin: 1, again: 1 },
+  { id: 'fireball', name: 'כדור אש', price: 170, note: 'עוד 2 נקודות לכל פגיעה', spin: 1, pts: 2, fire: 1 },
+  { id: 'magma', name: 'Magma Star', price: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 }
 ];
 
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
@@ -52,6 +65,7 @@ export function blade(id) {
   const g = new THREE.Group(), add = (...a) => g.add(mesh(...a)), gold = mat('#d9a441', { metalness: 0.4, roughness: 0.4 }), steel = mat('#d5dce4', { metalness: 0.55, roughness: 0.3 });
   const grip = (a, b, m) => add(cyl(0.032, 0.035, b - a), m, [0, 0, (a + b) / 2], [H, 0, 0]);
   const out = (pts, m, z, w = 0.02) => add(flat(pts, w), m, [w / 2, 0, z], [0, -H, 0]);
+  if (/^(staff|sun|ice|maul|crane)$/.test(id)) g.add(makeWeapon(id));
   if (id === 'flame') {
     grip(-0.2, 0.1, mat('#3a1512')); add(cyl(0.09, 0.09, 0.03), gold, [0, 0, 0.11], [H, 0, 0]); add(new THREE.SphereGeometry(0.045, 12, 8), glow('#ff5a1f'), [0, 0, -0.22]);
     out([[0, -0.06], [0.2, -0.15, 0.36, -0.05], [0.52, 0.02, 0.62, -0.09], [0.74, 0.02, 1.08, 0.04], [0.82, 0.1, 0.7, 0.07], [0.6, 0.17, 0.46, 0.08], [0.26, 0.17, 0, 0.06]], glow('#ff6a1f', 0.75), 0.12, 0.02);
@@ -71,6 +85,7 @@ export function blade(id) {
 }
 function thrower(id, base) {
   const g = new THREE.Group(), add = (...a) => g.add(mesh(...a));
+  if (/^(venom|feather|plasma|shadow|magma)$/.test(id)) { const w = makeWeapon(id); w.scale.setScalar(0.78); g.add(w); }
   if (id === 'star') add(base.geometry, base.material);
   if (id === 'kunai') { const m = mat('#4d5765', { metalness: 0.45, roughness: 0.35 }); add(new THREE.ConeGeometry(0.085, 0.3, 4), m, [0, 0, 0.15], [H, 0, 0], [1, 1, 0.45]); add(new THREE.ConeGeometry(0.085, 0.09, 4), m, [0, 0, -0.045], [-H, 0, 0], [1, 1, 0.45]); add(cyl(0.022, 0.022, 0.18), mat('#e5342b'), [0, 0, -0.16], [H, 0, 0]); add(new THREE.TorusGeometry(0.045, 0.014, 8, 18), m, [0, 0, -0.29], [H, 0, 0]); }
   if (id === 'boomerang') { add(flat([[0, 0.12], [0.1, 0.1, 0.34, -0.16], [0.36, -0.24, 0.26, -0.2], [0.08, -0.02, 0, -0.01], [-0.08, -0.02, -0.26, -0.2], [-0.36, -0.24, -0.34, -0.16], [-0.1, 0.1, 0, 0.12]], 0.03), mat('#e08a2c'), [0, 0, 0], [H, 0, 0]); for (const s of [1, -1]) add(new RoundedBoxGeometry(0.05, 0.05, 0.13, 2, 0.01), mat('#c22b2b'), [s * 0.23, -0.015, -0.1], [0, s * 0.8, 0]); }
@@ -179,7 +194,7 @@ export function wardrobe(ninja) {
   const own = [J.SwordHand, J.SwordBack, J.Sheath].flatMap(j => [...j.children]), held = {};
   const sword = id => {
     if (id !== 'katana' && !held[id]) {
-      const a = blade(id), b = blade(id), up = id === 'axe' || id === 'scythe' ? 1 : -1, v = new THREE.Vector3(-0.616, 0.788, 0).multiplyScalar(up), x = new THREE.Vector3(0, 0, 1);
+      const a = blade(id), b = blade(id), up = /^(axe|scythe|maul|sun|staff)$/.test(id) ? 1 : -1, v = new THREE.Vector3(-0.616, 0.788, 0).multiplyScalar(up), x = new THREE.Vector3(0, 0, 1);
       b.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(v, x), v)); b.position.set(up > 0 ? 0.16 : -0.2, up > 0 ? 0 : 0.5, -0.32); b.scale.setScalar(0.9);
       J.SwordHand.add(a); J.SwordBack.add(b); held[id] = [a, b];
     }
