@@ -1,9 +1,9 @@
 // Keeps the game playable offline. Our own files come from the network first, so updates show up right away;
 // the pinned library never changes, so they come from the cache first.
-const CACHE = 'ninja-v6';
+const CACHE = 'ninja-v8';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'ninja.js', 'dragon.js', 'gear.js', 'worlds.js', 'race.js', 'progress.js',
+  './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'ninja.js', 'dragon.js', 'foes.js', 'gear.js', 'worlds.js', 'race.js', 'progress.js',
   'fonts/dela-ja.woff2', 'fonts/dela-latin-ext.woff2', 'fonts/dela-latin.woff2', 'fonts/fonts.css', 'fonts/rubik-hebrew-italic.woff2', 'fonts/rubik-hebrew.woff2', 'fonts/rubik-latin-ext-italic.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/rubik-latin-italic.woff2', 'fonts/rubik-latin.woff2',
   'icons/logo-192.png', 'icons/logo-512.png', 'icons/logo-apple-180.png',
   'menu/lead-classic-fire.webp', 'menu/lead-classic-forest.webp', 'menu/lead-classic-night.webp', 'menu/lead-classic-snow.webp', 'menu/lead-dragon.webp', 'menu/lead-gold.webp', 'menu/lead-panda.webp', 'menu/lead-samurai.webp', 'menu/lead-shadow.webp', 'menu/map.webp', 'menu/race.webp', 'menu/shop.webp', 'menu/tok-classic-fire.webp', 'menu/tok-classic-forest.webp', 'menu/tok-classic-night.webp', 'menu/tok-classic-snow.webp', 'menu/tok-dragon.webp', 'menu/tok-gold.webp', 'menu/tok-panda.webp', 'menu/tok-samurai.webp', 'menu/tok-shadow.webp', 'menu/trophy.webp',

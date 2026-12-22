@@ -1,4 +1,4 @@
-// The five worlds: colours, what stands on the river banks, and the boss ninja who rules each one.
+// The five worlds: colours, the names of their enemies (models in foes.js), what stands on the river banks, and the boss ninja who rules each one.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildNinja } from './ninja.js';
@@ -6,11 +6,11 @@ import { blade } from './gear.js';
 
 // The first world takes its colours from the chosen clan
 export const WORLDS = [
-  { id: 'valley', name: 'נחל הבמבוק', boss: 'שוגון הבמבוק', fall: 'למים', bolt: ['#d8f26a', '#6fbf4f'], tones: ['#b9aea4', '#a39c98', '#c9b9a4', '#8f949c'], clay: '#d0633f', rock: '#847c7d' },
-  { id: 'neon', name: 'עיר הניאון', boss: 'רובו־נינג׳ה', fall: 'למים', bolt: ['#ffffff', '#23e0ff'], water: '#2536a0', deep: '#0c1038', foam: '#35e8ff', bank: '#343a5e', fog: '#4b349a', light: '#dcdcff', tones: ['#8c97b8', '#76809f', '#a3aeca', '#68718f'], clay: '#ff3d92', rock: '#4c5478', metal: 0.35 },
-  { id: 'ice', name: 'עיר הקרח', boss: 'גולם הקרח', fall: 'למים הקפואים', bolt: ['#ffffff', '#7fd4ff'], water: '#2f97cc', deep: '#0f4675', foam: '#ffffff', bank: '#cfe3ef', fog: '#bfe1f3', light: '#ffffff', tones: ['#93c3dc', '#7fb3d0', '#a6d0e4', '#73a5c6'], clay: '#7a6be0', rock: '#8fb7d0' },
-  { id: 'lava', name: 'עיר הלבה', boss: 'נינג׳ה המאגמה', fall: 'ללבה', bolt: ['#ffe14a', '#ff4a12'], water: '#ff7414', deep: '#a81a08', foam: '#ffe884', bank: '#3a2a2c', fog: '#7a2a20', light: '#ffd9bd', tones: ['#5d5356', '#6b5f60', '#4e474d', '#776866'], clay: '#c93a1e', rock: '#33282b' },
-  { id: 'desert', name: 'עיר הפירמידות', boss: 'המומיה', fall: 'למים', bolt: ['#eaffb0', '#58d67a'], water: '#1f9f98', deep: '#0b525c', foam: '#fff3cf', bank: '#e3b764', fog: '#f3cf8a', light: '#fff0cf', tones: ['#d6ae78', '#c49a64', '#e4c690', '#b48a5a'], clay: '#b8452a', rock: '#b98f55' }
+  { id: 'valley', name: 'נחל הבמבוק', boss: 'שוגון הבמבוק', foe: 'נינג׳ה דרקון', beast: 'דרקון האש', shot: 'כדור אש', fall: 'למים', bolt: ['#d8f26a', '#6fbf4f'], tones: ['#b9aea4', '#a39c98', '#c9b9a4', '#8f949c'], clay: '#d0633f', rock: '#847c7d' },
+  { id: 'neon', name: 'עיר הניאון', boss: 'רובו־נינג׳ה', foe: 'נינג׳ה רובוט', beast: 'פטרודקטיל מכני', shot: 'כדור פלזמה', fall: 'למים', bolt: ['#ffffff', '#23e0ff'], water: '#2536a0', deep: '#0c1038', foam: '#35e8ff', bank: '#343a5e', fog: '#4b349a', light: '#dcdcff', tones: ['#8c97b8', '#76809f', '#a3aeca', '#68718f'], clay: '#ff3d92', rock: '#4c5478', metal: 0.35 },
+  { id: 'ice', name: 'עיר הקרח', boss: 'גולם הקרח', foe: 'נינג׳ה יטי', beast: 'ממותת הקרח', shot: 'כדור שלג', fall: 'למים הקפואים', bolt: ['#ffffff', '#7fd4ff'], water: '#2f97cc', deep: '#0f4675', foam: '#ffffff', bank: '#cfe3ef', fog: '#bfe1f3', light: '#ffffff', tones: ['#93c3dc', '#7fb3d0', '#a6d0e4', '#73a5c6'], clay: '#7a6be0', rock: '#8fb7d0' },
+  { id: 'lava', name: 'עיר הלבה', boss: 'נינג׳ה המאגמה', foe: 'נינג׳ה שד', beast: 'צב הר געש', shot: 'כדור לבה', fall: 'ללבה', bolt: ['#ffe14a', '#ff4a12'], water: '#ff7414', deep: '#a81a08', foam: '#ffe884', bank: '#3a2a2c', fog: '#7a2a20', light: '#ffd9bd', tones: ['#5d5356', '#6b5f60', '#4e474d', '#776866'], clay: '#c93a1e', rock: '#33282b' },
+  { id: 'desert', name: 'עיר הפירמידות', boss: 'המומיה', foe: 'נינג׳ה תן', beast: 'עקרב ענק', shot: 'כדור ארס', fall: 'למים', bolt: ['#eaffb0', '#58d67a'], water: '#1f9f98', deep: '#0b525c', foam: '#fff3cf', bank: '#e3b764', fog: '#f3cf8a', light: '#fff0cf', tones: ['#d6ae78', '#c49a64', '#e4c690', '#b48a5a'], clay: '#b8452a', rock: '#b98f55' }
 ];
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...o }), lit = (color, k = 0.9) => std(color, { emissive: color, emissiveIntensity: k }), chunk = (color, o = {}) => std(color, { flatShading: true, ...o });

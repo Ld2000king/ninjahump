@@ -6,14 +6,14 @@ const EN = {
   'חליפות': 'Outfits', 'חרבות': 'Blades', 'כוכבים': 'Stars', 'סגור': 'Close', 'קומיקס פתיחה': 'Opening comic', 'דילוג': 'Skip',
   'המטבעות והקניות נשמרים בחשבון שלך': 'Coins and purchases are saved to your account', 'המטבעות והקניות נשמרים בדפדפן הזה': 'Coins and purchases are saved in this browser',
   'פעיל': 'Active', 'עוד {n}': '{n} more',
-  'עכשיו! הכה בחרב': 'Now! Strike with your sword', 'קפוץ לאבן בלי סימון!': 'Jump to an unmarked stone!', 'קפוץ! הוא מכוון אליך': 'Jump! It is aiming at you', 'אש בדרך! קפוץ לאבן אחרת': 'Fire incoming! Jump to another stone',
-  'לחץ כדי להכות בחרב': 'Tap to strike with your sword', 'דרקון! זרוק כוכב, הכה או עקוף אותו': 'Dragon! Throw a star, strike or go around',
+  'עכשיו! הכה בחרב': 'Now! Strike with your sword', 'קפוץ לאבן בלי סימון!': 'Jump to an unmarked stone!', 'קפוץ! הוא מכוון אליך': 'Jump! It is aiming at you', 'אש בדרך! קפוץ לאבן אחרת': 'Incoming! Jump to another stone',
+  'לחץ כדי להכות בחרב': 'Tap to strike with your sword', 'זרוק כוכב, הכה או עקוף': 'Throw a star, strike or go around',
   'ראשונים לשער מנצחים! כוכב עוצר, חרב מפילה מקרוב, מלכודת תוקעת': 'First to the gate wins! Stars stun, the sword knocks down up close, traps hold',
   'סערת להבים!': 'Blade storm!', 'הבועה הצילה אותך!': 'The bubble saved you!', 'מרוץ מול בוט': 'Race vs bot', 'מושלם!': 'Perfect!',
-  'שיא חדש: {n}': 'New record: {n}', '{boss} ניצח הפעם': '{boss} won this time', 'כדור אש פגע בך': 'A fireball hit you', 'הדרקון העיף אותך': 'The dragon sent you flying', 'פלופ! נפלת': 'Splash! You fell',
-  'הנינג׳ה רטוב, אבל גאה.': 'A wet ninja, but a proud one.', '{score} נקודות, דרקון אחד הובס. השיא שלך: {best}': '{score} points, 1 dragon beaten. Your best: {best}', '{score} נקודות, {kills} דרקונים הובסו. השיא שלך: {best}': '{score} points, {kills} dragons beaten. Your best: {best}',
+  'שיא חדש: {n}': 'New record: {n}', '{boss} ניצח הפעם': '{boss} won this time', '{shot} פגע בך': '{shot} hit you', 'נפלת מול {foe}': '{foe} got you', 'פלופ! נפלת': 'Splash! You fell',
+  'הנינג׳ה רטוב, אבל גאה.': 'A wet ninja, but a proud one.', '{score} נקודות, אויב אחד הובס. השיא שלך: {best}': '{score} points, 1 enemy beaten. Your best: {best}', '{score} נקודות, {kills} אויבים הובסו. השיא שלך: {best}': '{score} points, {kills} enemies beaten. Your best: {best}',
   'ניצחת במרוץ!': 'You won the race!', 'הבוט הגיע ראשון': 'The bot got there first', 'הגעת ראשונים לשער. קיבלת {n} מטבעות.': 'You reached the gate first. You earned {n} coins.', 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.': 'You reached stone {top} of {goal}. You earned {n} coins.',
-  'בוס מתקרב!': 'Boss ahead!', 'הבוס הובס!': 'Boss beaten!', 'הבוס מותש!': 'The boss is worn out!', 'חתוך!': 'Slashed!', 'עוד פגיעה אחת!': 'One more hit!', 'פגיעה!': 'Hit!',
+  'בוס': 'BOSS', 'הבוס מותש! לחץ עליו כדי להכות': 'Worn out! Tap the boss to strike', 'לחץ על אבן בלי סימון כדי לקפוץ אליה': 'Tap a stone with no mark to jump to it', 'הבוס הובס!': 'Boss beaten!', 'הבוס מותש!': 'The boss is worn out!', 'חתוך!': 'Slashed!', 'עוד פגיעה אחת!': 'One more hit!', 'פגיעה!': 'Hit!',
   'לבש': 'Wear', 'צייד': 'Equip', 'בשימוש': 'In use', 'שלך': 'Owned', '{name}: {note}. נטענת ב־{cd} קפיצות.': '{name}: {note}. Charges in {cd} jumps.', 'חסרים לך {n} מטבעות': 'You need {n} more coins', 'קנה ב־{n} מטבעות': 'Buy for {n} coins',
   'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.': 'Swipe toward a stone and release to jump.', 'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!': 'Swipe toward a stone and release to jump. Don’t linger: stones sink!', 'השיא שלך: {best}': 'Your best: {best}',
   'המשחק לא נטען. נסה לרענן את הדף.': 'The game did not load. Try refreshing the page.',
@@ -21,22 +21,24 @@ const EN = {
   // Menu, profile and achievements
   'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מרוץ נגד בוט': 'Race a bot', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
   'כמה רחוק תגיע? השיא שלך: {best}': 'How far can you get? Your best: {best}', 'ראשונים לאבן ה-30. ניצחונות: {n}': 'First to stone 30. Wins: {n}', 'שלום, {name}!': 'Hi, {name}!', 'ברוך הבא, נינג׳ה!': 'Welcome, ninja!',
-  'השם שלך': 'Your name', 'נינג׳ה': 'Ninja', 'צבע השבט': 'Clan colour', 'הנתונים שלי': 'My numbers', 'שיא': 'Best', 'משחקים': 'Runs', 'אבנים': 'Stones', 'מושלמות': 'Perfects', 'דרקונים': 'Dragons', 'בוסים': 'Bosses', 'מרוצים': 'Races', 'ניצחונות': 'Wins', 'מטבעות שנאספו': 'Coins earned',
+  'השם שלך': 'Your name', 'נינג׳ה': 'Ninja', 'צבע השבט': 'Clan colour', 'הנתונים שלי': 'My numbers', 'שיא': 'Best', 'משחקים': 'Runs', 'אבנים': 'Stones', 'מושלמות': 'Perfects', 'אויבים': 'Enemies', 'בוסים': 'Bosses', 'מרוצים': 'Races', 'ניצחונות': 'Wins', 'מטבעות שנאספו': 'Coins earned',
   'טירון': 'Rookie', 'לוחם': 'Warrior', 'מאסטר': 'Master', 'אגדה': 'Legend', 'השגת {n} מתוך {all}': '{n} of {all} unlocked', 'הישג: {name} (+{n} מטבעות)': 'Achievement: {name} (+{n} coins)',
   'צעדים ראשונים': 'First steps', 'דרך ארוכה': 'The long road', 'נחת על {n} אבנים': 'Land on {n} stones', 'בול במרכז': 'Dead centre', 'בצע {n} נחיתות מושלמות': 'Make {n} perfect landings', 'מטפס': 'Climber', 'אגדת הנחל': 'River legend', 'הגע לשיא של {n} נקודות': 'Reach a record of {n} points',
-  'צייד דרקונים': 'Dragon hunter', 'נצח דרקון ראשון': 'Beat your first dragon', 'אימת הדרקונים': 'Dragon bane', 'נצח {n} דרקונים': 'Beat {n} dragons', 'מפיל בוסים': 'Boss breaker', 'נצח בוס ראשון': 'Beat your first boss', 'שליט העולמות': 'Ruler of worlds', 'נצח {n} בוסים': 'Beat {n} bosses', 'מטייל': 'Traveller', 'הגע לכל {n} העולמות': 'Reach all {n} worlds',
+  'צייד הנחל': 'River hunter', 'נצח אויב ראשון': 'Beat your first enemy', 'אימת הנחל': 'Terror of the river', 'נצח {n} אויבים': 'Beat {n} enemies', 'מפיל בוסים': 'Boss breaker', 'נצח בוס ראשון': 'Beat your first boss', 'שליט העולמות': 'Ruler of worlds', 'נצח {n} בוסים': 'Beat {n} bosses', 'מטייל': 'Traveller', 'הגע לכל {n} העולמות': 'Reach all {n} worlds',
   'ניצחון ראשון': 'First win', 'נצח את הבוט במרוץ': 'Beat the bot in a race', 'אלוף המרוצים': 'Race champion', 'נצח {n} מרוצים': 'Win {n} races', 'קנייה ראשונה': 'First purchase', 'קנה פריט בחנות': 'Buy something in the shop', 'אספן': 'Collector', 'קנה {n} פריטים בחנות': 'Buy {n} things in the shop',
   'הסיפור': 'The story', 'בחר עולם': 'Pick a world', 'צא למסע': 'Set off', 'המסע בנחל': 'The river journey', 'נעול': 'Locked', 'הבוס הובס': 'Boss beaten', 'הבוס: {boss}': 'Boss: {boss}', 'ניצחונות: {n}': 'Wins: {n}',
+  // Enemies
+  'נינג׳ה דרקון': 'Dragon Ninja', 'דרקון האש': 'Fire Dragon', 'כדור אש': 'Fireball', 'נינג׳ה רובוט': 'Robot Ninja', 'פטרודקטיל מכני': 'Robot Pterodactyl', 'כדור פלזמה': 'Plasma ball', 'נינג׳ה יטי': 'Yeti Ninja', 'ממותת הקרח': 'Ice Mammoth', 'כדור שלג': 'Snowball', 'נינג׳ה שד': 'Demon Ninja', 'צב הר געש': 'Volcano Tortoise', 'כדור לבה': 'Lava ball', 'נינג׳ה תן': 'Jackal Ninja', 'עקרב ענק': 'Giant Scorpion', 'כדור ארס': 'Venom ball',
   // Race
   'הבועה חסמה!': 'The bubble blocked it!', 'למים!': 'Splash!', 'מלכודת!': 'Trap set!', 'היריב נתקע במלכודת!': 'Your rival is stuck in your trap!', 'נתקעת במלכודת!': 'You are stuck in a trap!', 'קדימה!': 'Go!', 'נפגעת!': 'You were hit!',
   // Shop
   'קלאסית': 'Classic', 'זינוק צל': 'Shadow dash', 'קופץ לבד לאבן הבאה': 'Leaps to the next stone for you', 'משתנה לפי צבע השבט': 'Follows your clan colour',
-  'סמוראי': 'Samurai', 'סערת להבים': 'Blade storm', 'מנצח את כל הדרקונים באזור': 'Beats every dragon nearby', 'קסדה, כתפיות ודגל קרב': 'Helmet, shoulder plates and a war banner',
+  'סמוראי': 'Samurai', 'סערת להבים': 'Blade storm', 'מנצח את כל האויבים באזור': 'Beats every enemy nearby', 'קסדה, כתפיות ודגל קרב': 'Helmet, shoulder plates and a war banner',
   'פנדה': 'Panda', 'בועת הצלה': 'Rescue bubble', 'מצילה אותך מהנפילה הבאה': 'Saves you from the next fall', 'אוזניים, זנב והרבה חמידות': 'Ears, a tail and lots of cuteness',
-  'צללים': 'Shadows', 'זמן איטי': 'Slow time', 'האבנים והדרקונים מאטים ל־7 שניות': 'Stones and dragons slow down for 7 seconds', 'גלימה קרועה ועיניים זוהרות': 'A torn cloak and glowing eyes',
+  'צללים': 'Shadows', 'זמן איטי': 'Slow time', 'האבנים והאויבים מאטים ל־7 שניות': 'Stones and enemies slow down for 7 seconds', 'גלימה קרועה ועיניים זוהרות': 'A torn cloak and glowing eyes',
   'דרקון': 'Dragon', 'תעופה': 'Flight', 'עף שלוש שורות קדימה ואוסף מטבעות בדרך': 'Flies three rows ahead, collecting coins', 'קרניים, כנפיים וזנב': 'Horns, wings and a tail',
   'מלך הזהב': 'Gold king', 'מגע הזהב': 'Golden touch', 'כל האבנים שלפניך מתמלאות מטבעות': 'Fills the stones ahead with coins', 'כתר, גלימה מלכותית וזהב טהור': 'A crown, a royal cape and pure gold',
-  'קטאנה': 'Katana', 'החרב הנאמנה שלך': 'Your trusty sword', 'להב אש': 'Fire blade', 'עוד מטבע על כל דרקון': 'One more coin per dragon', 'גרזן כפול': 'Double axe', 'עוד 2 נקודות לכל מכה': '2 more points per strike',
+  'קטאנה': 'Katana', 'החרב הנאמנה שלך': 'Your trusty sword', 'להב אש': 'Fire blade', 'עוד מטבע על כל אויב': 'One more coin per enemy', 'גרזן כפול': 'Double axe', 'עוד 2 נקודות לכל מכה': '2 more points per strike',
   'חרמש': 'Scythe', 'יותר זמן להגיב לפני האש': 'More time to react before the fire', 'להב ברק': 'Lightning blade', 'כל מכה מחזירה 2 כוכבים': 'Every strike returns 2 stars',
   'שוריקן': 'Shuriken', 'כוכב הנינג׳ה המקורי': 'The original ninja star', 'קונאי': 'Kunai', 'מתחילים כל משחק עם כוכב נוסף': 'Start every game with an extra star', 'בומרנג': 'Boomerang', 'כל זריקה שנייה חוזרת אליך': 'Every second throw comes back', 'כדור אש': 'Fireball', 'עוד 2 נקודות לכל פגיעה': '2 more points per hit',
   // Worlds and clans
@@ -45,12 +47,13 @@ const EN = {
 };
 const KEY = 'ninjahump.lang';
 export let lang = 'he';
-try { if (localStorage.getItem(KEY) === 'en') lang = 'en'; } catch { }
+// Where the browser blocks storage, the tab's name carries the choice across the reload
+try { const kept = localStorage.getItem(KEY); if ((kept || window.name) === (kept ? 'en' : KEY + '=en')) lang = 'en'; } catch { if (window.name === KEY + '=en') lang = 'en'; }
 
 export const T = (he, v = {}) => ((lang === 'en' && EN[he]) || he).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 
 // Reloads so that everything built from text is built again
-export const toggleLang = () => { try { localStorage.setItem(KEY, lang === 'en' ? 'he' : 'en'); } catch { } location.reload(); };
+export const toggleLang = () => { const to = lang === 'en' ? 'he' : 'en'; window.name = KEY + '=' + to; try { localStorage.setItem(KEY, to); } catch { } location.reload(); };
 
 // Catalogue entries (outfits, worlds, clans) get their names translated in place
 export function translateData(...lists) {

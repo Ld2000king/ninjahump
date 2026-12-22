@@ -6,15 +6,15 @@ import { growDragon } from './dragon.js';
 // Suit colours: suit = limbs, body = torso, hood = head. A suit without colours follows the chosen clan.
 export const SUITS = [
   { id: 'classic', name: 'קלאסית', price: 0, power: { id: 'dash', name: 'זינוק צל', note: 'קופץ לבד לאבן הבאה', cd: 8 }, note: 'משתנה לפי צבע השבט' },
-  { id: 'samurai', name: 'סמוראי', price: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל הדרקונים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
+  { id: 'samurai', name: 'סמוראי', price: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
   { id: 'panda', name: 'פנדה', price: 90, power: { id: 'bubble', name: 'בועת הצלה', note: 'מצילה אותך מהנפילה הבאה', cd: 12 }, note: 'אוזניים, זנב והרבה חמידות', suit: '#24242a', body: '#f4f2ec', hood: '#f4f2ec', dark: '#1a1a1f', accent: '#58ad46', wrap: '#24242a', skin: '#2a2a30' },
-  { id: 'shadow', name: 'צללים', price: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והדרקונים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
+  { id: 'shadow', name: 'צללים', price: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
   { id: 'dragon', name: 'דרקון', price: 200, power: { id: 'soar', name: 'תעופה', note: 'עף שלוש שורות קדימה ואוסף מטבעות בדרך', cd: 10 }, note: 'קרניים, כנפיים וזנב', suit: '#1f6e58', dark: '#0f3430', accent: '#f0a52b', wrap: '#e9d98f' },
   { id: 'gold', name: 'מלך הזהב', price: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true }
 ];
 export const SWORDS = [
   { id: 'katana', name: 'קטאנה', price: 0, note: 'החרב הנאמנה שלך', trail: '#ffffff' },
-  { id: 'flame', name: 'להב אש', price: 50, note: 'עוד מטבע על כל דרקון', trail: '#ff9a2e', coins: 1 },
+  { id: 'flame', name: 'להב אש', price: 50, note: 'עוד מטבע על כל אויב', trail: '#ff9a2e', coins: 1 },
   { id: 'axe', name: 'גרזן כפול', price: 80, note: 'עוד 2 נקודות לכל מכה', trail: '#d9e6f2', pts: 2 },
   { id: 'scythe', name: 'חרמש', price: 130, note: 'יותר זמן להגיב לפני האש', trail: '#c08bff', time: 0.4 },
   { id: 'bolt', name: 'להב ברק', price: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 }
