@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<title>נינג׳ה על הנחל</title>
-<meta name="claude:search" content="A 3D ninja game in Hebrew. Swipe to choose a river pebble and release to leap to it without falling in the water. Enemy ninjas guard some stones and must be beaten with a sword slash or a thrown shuriken, while big beasts shoot at anyone nearby: dragons, a robot pterodactyl, an ice mammoth, a volcano tortoise and a giant scorpion. Coins buy ninja outfits with special powers, blades and throwing weapons in a shop with a live 3D preview. It gets harder as the score climbs, and the river runs through five worlds, each ending in a boss ninja fight. A stone hopping, swipe-to-jump arcade game.">
+<title>Riverblade</title>
+<meta name="claude:search" content="Riverblade: a 3D ninja game in Hebrew. Swipe to choose a river pebble and release to leap to it without falling in the water. Enemy ninjas guard some stones and must be beaten with a sword slash or a thrown shuriken, while big beasts shoot at anyone nearby: dragons, a robot pterodactyl, an ice mammoth, a volcano tortoise and a giant scorpion. Coins buy ninja outfits with special powers, blades and throwing weapons in a shop with a live 3D preview. It gets harder as the score climbs, and the river runs through five worlds, each ending in a boss ninja fight. A stone hopping, swipe-to-jump arcade game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#123f52">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="נינג׳ה">
+<meta name="apple-mobile-web-app-title" content="Riverblade">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
@@ -110,7 +110,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel" data-view="home"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
+<section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
 <div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
 <button id="play" class="cell"><i><img id="lead" alt=""></i><span class="burst"><svg viewBox="0 0 152 132" aria-hidden="true"><path d="M76 4L90 22L112 8L114 30L142 26L130 48L150 62L130 78L142 102L114 100L110 124L90 110L76 129L62 110L40 124L38 100L10 104L22 80L2 64L24 50L10 26L38 30L42 8L62 22Z"/></svg><b>שחק</b></span></button>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מרוץ נגד בוט</b><small id="race-best"></small></span></button>
@@ -197,8 +197,7 @@ body,#panel button,#shop button{font-weight:700}
 #storyReplay i img{object-position:50% 34%}
 #storyReplay .tag{inset-inline:auto;left:12px}
 #panel #page #install{flex:none;margin-top:8px;min-height:44px;border:2.5px solid var(--ink);background:#fff}
-#panel[data-view=home] #ttl{position:absolute;z-index:1;inset:calc(74px + var(--sat)) 20px auto;margin:auto;pointer-events:none;font-size:clamp(25px,8.6vw,38px)}
-[dir=ltr] #panel[data-view=home] #ttl{font-size:clamp(20px,6.4vw,30px)}
+#panel[data-view=home] #ttl{position:absolute;z-index:1;inset:calc(74px + var(--sat)) 20px auto;margin:auto;pointer-events:none;font-size:clamp(27px,9.4vw,42px)}
 #panel[data-view=home] #txt{position:absolute;z-index:1;top:calc(142px + var(--sat));inset-inline-end:max(24px,calc(50% - 216px));width:fit-content;max-width:min(300px,70%);margin:0;padding:4px 11px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;pointer-events:none}
 #panel[data-view=home] #txt:empty{display:none}
 /* Boss warning */
@@ -1050,7 +1049,7 @@ try {
   const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); home(); yaw = 0; };
   // Menu screens
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
-  const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = T('נינג׳ה על הנחל'); front(); view('home'); $('panel').hidden = false; };
+  const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
   const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); $('ach-best').textContent = `${bank.done.length}/${ACHIEVEMENTS.length}`; $('txt').textContent = ''; };
@@ -1084,7 +1083,7 @@ try {
     $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'הישגים');
     if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); }
   };
-  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = T('נינג׳ה על הנחל'); front(); view('home'); };
+  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
   $('solo').onclick = () => start(racing); $('versus').onclick = ladder; $('stages').onclick = () => { home(); ladder(); }; $('menu').onclick = home;
   $('achieve').onclick = () => sheet('achieve'); $('profile').onclick = () => sheet('profile');
   $('sheet-shut').onclick = () => { $('sheet').hidden = true; $('panel').hidden = false; front(); };

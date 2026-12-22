@@ -1,6 +1,6 @@
 // English for the game. The Hebrew text in the code is the key; add a line here for every new string.
 const EN = {
-  'נינג׳ה על הנחל': 'Ninja on the River', 'שלב {n}': 'Level {n}', 'מטבעות': 'Coins', 'צליל פועל': 'Sound on', 'צליל כבוי': 'Sound off',
+  'שלב {n}': 'Level {n}', 'מטבעות': 'Coins', 'צליל פועל': 'Sound on', 'צליל כבוי': 'Sound off',
   'התקדמות במרוץ': 'Race progress', 'בוט': 'Bot', 'את/ה': 'You', 'חרב': 'Sword', 'מלכודת': 'Trap', 'כוכב': 'Star',
   'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'תחרות נגד בוט': 'Race a bot', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
   'חליפות': 'Outfits', 'חרבות': 'Blades', 'כוכבים': 'Stars', 'סגור': 'Close', 'קומיקס פתיחה': 'Opening comic', 'דילוג': 'Skip',
