@@ -76,7 +76,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="open">חנות</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
+<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -98,6 +98,40 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <section id="shop" aria-label="חנות" hidden><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
 </main>
+<style>
+#story { margin:0; padding:0; border:0; max-width:none; max-height:none; width:100%; height:100%; background:#110f19; color:#fff1cd }
+#story[open] { display:flex; flex-direction:column; padding-top:env(safe-area-inset-top,0px) }
+#story::backdrop { background:#110f19 }
+#story button { align-self:flex-start; margin-inline:12px; min-height:44px; padding:0 16px; background:none; color:#ffd06f; font:inherit; border:0; cursor:pointer }
+#story iframe { width:100%; min-height:0; flex:1; border:0 }
+</style>
+<dialog id="story" aria-label="קומיקס פתיחה">
+  <button type="button" id="storySkip">דילוג</button>
+  <iframe title="The Golden Crane — One Promise"></iframe>
+</dialog>
+<script>
+(() => {
+  const story = document.getElementById('story');
+  if (!story.showModal) return;
+  const frame = story.querySelector('iframe');
+  const replay = document.getElementById('storyReplay');
+  const seen = 'ninjahump.onePromise.seen';
+  function showStory() {
+    frame.src = './one-promise/index.html';
+    story.showModal();
+  }
+  replay.hidden = false;
+  replay.onclick = showStory;
+  document.getElementById('storySkip').onclick = () => story.close();
+  story.onclose = () => {
+    frame.removeAttribute('src');
+    try { localStorage.setItem(seen, '1'); } catch {}
+  };
+  for (const type of ['keydown','keyup']) story.addEventListener(type, e => e.stopPropagation());
+  try { if (localStorage.getItem(seen)) return; } catch {}
+  showStory();
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const $ = i => document.getElementById(i);
