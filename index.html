@@ -439,7 +439,7 @@ try {
   const { SUITS, SWORDS, STARS, SETS, SET_NOTES, wardrobe, blade } = await import('./gear.js');
   const { cleanBook, work, deal, title, payOf, bookList } = await import('./contracts.js');
   const { WORLDS, scenery, buildBoss } = await import('./worlds.js');
-  const { buildPrincess } = await import('./mage.js'), { buildSpirit } = await import('./spirit.js'), { SKILLS, LEVELS, COST, cleanSkills, spentOn } = await import('./upgrades.js');
+  const { buildPrincess } = await import('./mage.js'), { buildSpirit } = await import('./spirit.js'), { SKILLS, LEVELS, COST, cleanSkills, spentOn, levelKey } = await import('./upgrades.js');
   const { CHEST, draw: drawPrize, purse, buildChest, buildSpring } = await import('./chest.js');
   const { createRace } = await import('./race.js');
   const { STAGES, TIERS, TRICKS, pay, cleanLadder } = await import('./ladder.js');
@@ -636,7 +636,7 @@ try {
   let bank; { let d = null; try { d = JSON.parse(load('nahal-bank', 'null')); } catch { } bank = clean(d); best = bank.best = Math.max(best, bank.best); }
   // paid remembers what each item cost when it was bought. Items without a note were bought before the prices went up
   const cost = k => { const x = item(...k.split(':')); return bank.gifts.includes(k) ? 0 : bank.paid[k] ?? x?.was ?? x?.price ?? 0; };
-  const coins = () => Math.max(0, bank.earned - spentOn(bank.skills) - bank.owned.reduce((a, k) => a + cost(k), 0));
+  const coins = () => Math.max(0, bank.earned - spentOn(bank.skills, bank.paid) - bank.owned.reduce((a, k) => a + cost(k), 0));
   const skill = id => race.on ? 0 : bank.skills[id], gain = id => skill(id) * SKILLS.find(k => k.id === id).gain;
   const using = t => item(t, has(t, bank[t]) ? bank[t] : SHOP[t][0].id);
   let doc = null, busy = false, dirty = false, picked = false;
@@ -1218,7 +1218,7 @@ try {
   const middle = id => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
   const refuse = () => { const [, by, r] = middle('buy'); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); tone(200, 140, 0.18, 0.12, 'square'); };
   const train = () => {
-    const at = bank.skills[pick]; wake(); if (at >= LEVELS || coins() < COST[at]) return refuse(); bank.skills[pick]++; picked = true; store(true); goods(); $('g-' + pick).scrollIntoView({ block: 'nearest' });
+    const at = bank.skills[pick]; wake(); if (at >= LEVELS || coins() < COST[at]) return refuse(); bank.paid[levelKey(pick, at)] = COST[at]; bank.skills[pick]++; picked = true; store(true); goods(); $('g-' + pick).scrollIntoView({ block: 'nearest' });
     [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.07)); puff(0, 1.2, 0.3, 24, ['#7ff5e0', '#fff', '#ffe14a'], 3.4); const [bx, by, r] = middle('g-' + pick); buzz(30); manga.sfx(bx, r.top - 20, 'ドン!'); manga.speedLines(bx, by, r.height);
   };
   const buy = () => {

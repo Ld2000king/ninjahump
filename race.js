@@ -31,7 +31,9 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   let N, mixer, idle, jump, slashA, throwA, tick, tall = 0, star = STARS[0];
   const field = c => { if (N) N.visible = false; ({ N, mixer, idle, jump, slashA, throwA, tick } = c); }; field(racer);
   const any = l => l[Math.floor(Math.random() * l.length)];
-  const blend = (to, f = 0.1) => { for (const a of [idle, jump, slashA, throwA]) if (a !== to && a.getEffectiveWeight() > 0) a.fadeOut(f); to.reset().setEffectiveWeight(1).fadeIn(f).play(); };
+  // now: the action on show. An action that never ran still reports full weight, so weights cannot tell
+  let now = null;
+  const blend = (to, f = 0.1) => { now = to; for (const a of [idle, jump, slashA, throwA]) if (a !== to && a.getEffectiveWeight() > 0) a.fadeOut(f); to.reset().setEffectiveWeight(1).fadeIn(f).play(); };
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 4).rotateX(Math.PI), new THREE.MeshBasicMaterial({ color: LOOK.accent })); scene.add(arrow);
 
   // Stars circling a stunned head
@@ -74,9 +76,10 @@ export function createRace({ scene, stones, TOP, fx, me }) {
     const s = me.cur, p = spot(s);
     bot = { s, to: null, state: 'think', wait: 0.5, p: 0, stun: 0, yaw: 0, safe: 0, star: rnd(...L.starEvery), blade: rnd(...L.bladeEvery), swing: 0, dodgeCd: 1, hop: 0, from: new THREE.Vector3(), land: new THREE.Vector3(), vx: 0, vz: 0, throwing: 0 };
     t = 0; count = L.count + 1.5; stun = safe = botCd = bladeCd = trapCd = reloadT = 0; done = false;
-    N.visible = arrow.visible = true; N.position.set(p.x, TOP, p.z); N.rotation.set(0, 0, 0); mixer.stopAllAction(); idle.reset().play();
+    N.visible = arrow.visible = true; N.position.set(p.x, TOP, p.z); N.rotation.set(0, 0, 0); mixer.stopAllAction(); idle.reset().setEffectiveWeight(1).play(); now = idle;
     me.meet(true);
   };
+  W.weights = () => [idle, jump, slashA, throwA].map(a => a.isRunning() || a.paused ? a.getEffectiveWeight() : 0);
   W.stop = () => {
     W.on = false; N.visible = arrow.visible = gate.visible = warn.visible = myDaze.visible = botDaze.visible = false;
     for (const x of [...traps]) unplant(x); for (const q of [...shots]) clearShot(q);
@@ -148,7 +151,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
       bot.p += dt; p.x = bot.from.x + bot.vx * bot.p; p.z = bot.from.z + bot.vz * bot.p; p.y = bot.from.y - bot.p * bot.p * 5 + bot.p * 3.5;
       if (!bot.wet && p.y < 0) { bot.wet = true; ripple(p.x, p.z, 0.6); splash(p.x, p.z, 20, 4); }
       N.visible = p.y > -2.4;
-      if (bot.p >= L.fallTime) { const q = spot(bot.s); p.set(q.x, groundY(bot.s), q.z); N.visible = true; bot.safe = 1 + L.recover * 0.6; bot.yaw = 0; mixer.stopAllAction(); idle.reset().play(); puff(q.x, 1, q.z, 10, ['#c14bff', '#fff'], 2); rest(); }
+      if (bot.p >= L.fallTime) { const q = spot(bot.s); p.set(q.x, groundY(bot.s), q.z); N.visible = true; bot.safe = 1 + L.recover * 0.6; bot.yaw = 0; mixer.stopAllAction(); idle.reset().setEffectiveWeight(1).play(); now = idle; puff(q.x, 1, q.z, 10, ['#c14bff', '#fff'], 2); rest(); }
       return;
     }
     if (bot.state === 'fly') {
@@ -158,7 +161,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
       return;
     }
     const q = spot(bot.s), ease = Math.min(1, dt * 8); p.x += (q.x - p.x) * ease; p.z += (q.z - p.z) * ease; p.y = groundY(bot.s);
-    if (bot.stun > 0) { bot.stun -= dt; if (bot.stun <= 0) bot.safe = L.recover; return; }
+    if (bot.stun > 0) { bot.hop = 0; if (now !== idle) blend(idle, 0.15); bot.stun -= dt; if (bot.stun <= 0) bot.safe = L.recover; return; }
     if (bot.hop > 0) { bot.hop -= dt; const k = 1 - Math.max(0, bot.hop) / 0.5; p.y += Math.sin(Math.PI * k) * 1.1; jump.time = 0.207 + k * 0.644; if (bot.hop <= 0) { idle.reset(); blend(idle, 0.12); } return; }
     const ground = (me.state === 'aim' || me.state === 'charge') && safe <= 0;
     // Blade: a short wind-up, so there is time to jump away
@@ -177,7 +180,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
       if (L.volley) { const ahead = stones.filter(s => s.i === me.cur.i + 1).sort((a, b) => Math.hypot(a.x - me.pos.x, a.z - me.pos.z) - Math.hypot(b.x - me.pos.x, b.z - me.pos.z)); if (ahead.length > 1) aim(ahead[0].x, ahead[0].z, 0.3); }
       tone(900, 1700, 0.16, 0.07, 'triangle'); return;
     }
-    if (!bot.throwing) { if (throwA.getEffectiveWeight() > 0.9 || slashA.getEffectiveWeight() > 0.9) blend(idle, 0.2); bot.yaw = 0; }
+    if (!bot.throwing) { if (now !== idle) blend(idle, 0.2); bot.yaw = 0; }
     bot.wait -= dt;
     if (bot.wait <= 0) { if (Math.random() < L.trapOdds && bot.s.i > me.cur.i) plant(bot.s, 'bot'); leap(); }
   }

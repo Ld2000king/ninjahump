@@ -11,17 +11,17 @@ import { growSuit, palette } from './wardrobe5.js';
 // chest: the world whose treasure chests hide this suit. It cannot be bought.
 export const SUITS = [
   { id: 'classic', name: 'קלאסית', price: 0, power: { id: 'dash', name: 'זינוק צל', note: 'קופץ לבד לאבן הבאה', cd: 8 }, note: 'משתנה לפי צבע השבט' },
-  { id: 'samurai', name: 'סמוראי', price: 150, was: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
-  { id: 'panda', name: 'פנדה', price: 200, was: 90, power: { id: 'bubble', name: 'בועת הצלה', note: 'מצילה אותך מהנפילה הבאה', cd: 12 }, note: 'אוזניים, זנב והרבה חמידות', suit: '#24242a', body: '#f4f2ec', hood: '#f4f2ec', dark: '#1a1a1f', accent: '#58ad46', wrap: '#24242a', skin: '#2a2a30' },
-  { id: 'shadow', name: 'צללים', price: 300, was: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
-  { id: 'dragon', name: 'דרקון', price: 500, was: 200, power: { id: 'soar', name: 'תעופה', note: 'עף שלוש שורות קדימה ואוסף מטבעות בדרך', cd: 10 }, note: 'קרניים, כנפיים וזנב', suit: '#1f6e58', dark: '#0f3430', accent: '#f0a52b', wrap: '#e9d98f' },
-  { id: 'gold', name: 'מלך הזהב', price: 900, was: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true },
-  { id: 'ember', name: 'Ember Core', price: 650, was: 260, power: { id: 'burn', name: 'ליבה בוערת', note: '4 הנחיתות הבאות שורפות כל אויב שעל האבן', cd: 10 }, note: 'שריון בזלת, רעמת אש וכבשן על הגב', suit: '#302939', dark: '#1b1925', accent: '#cc172b', wrap: '#392f39', gold: '#995238' },
-  { id: 'scout', name: 'Bamboo Scout', price: 250, was: 110, power: { id: 'roots', name: 'שורשים', note: 'האבנים שלפניך גדלות ונעצרות. מול בוס מחזירה לב', cd: 9 }, note: 'כובע קש עם נבט ותרמיל במבוק', ...palette(0) },
-  { id: 'scarab', name: 'Sun Scarab', price: 350, was: 150, power: { id: 'magnet', name: 'מגנט שמש', note: 'מושך אליך את כל המטבעות שמסביב', cd: 6 }, note: 'קרני זהב וכנפי חרפושית', ...palette(3) },
-  { id: 'rush', name: 'Neon Rush', price: 400, was: 170, power: { id: 'rush', name: 'ריצת ניאון', note: '3 קפיצות מהירות ברצף', cd: 9 }, note: 'אוזניות, נעליים זוהרות ותיק ברק', ...palette(1), gold: '#d8ff7a' },
-  { id: 'paw', name: 'Frost Paw', price: 450, was: 190, power: { id: 'pounce', name: 'זינוק נמר', note: 'מזנק על האויב הקרוב ומפיל אותו', cd: 7 }, note: 'נמר שלג עם אוזניים וזנב', ...palette(2) },
-  { id: 'crane', name: 'Golden Crane', price: 550, was: 230, power: { id: 'glide', name: 'כנפי עגור', note: '5 הקפיצות הבאות תמיד נוחתות על אבן. מול בוס חוסמת פגיעה', cd: 10 }, note: 'עגור אוריגמי מזהב', ...palette(4) },
+  { id: 'samurai', name: 'סמוראי', price: 300, was: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
+  { id: 'panda', name: 'פנדה', price: 400, was: 90, power: { id: 'bubble', name: 'בועת הצלה', note: 'מצילה אותך מהנפילה הבאה', cd: 12 }, note: 'אוזניים, זנב והרבה חמידות', suit: '#24242a', body: '#f4f2ec', hood: '#f4f2ec', dark: '#1a1a1f', accent: '#58ad46', wrap: '#24242a', skin: '#2a2a30' },
+  { id: 'shadow', name: 'צללים', price: 650, was: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
+  { id: 'dragon', name: 'דרקון', price: 1250, was: 200, power: { id: 'soar', name: 'תעופה', note: 'עף שלוש שורות קדימה ואוסף מטבעות בדרך', cd: 10 }, note: 'קרניים, כנפיים וזנב', suit: '#1f6e58', dark: '#0f3430', accent: '#f0a52b', wrap: '#e9d98f' },
+  { id: 'gold', name: 'מלך הזהב', price: 2500, was: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true },
+  { id: 'ember', name: 'Ember Core', price: 1700, was: 260, power: { id: 'burn', name: 'ליבה בוערת', note: '4 הנחיתות הבאות שורפות כל אויב שעל האבן', cd: 10 }, note: 'שריון בזלת, רעמת אש וכבשן על הגב', suit: '#302939', dark: '#1b1925', accent: '#cc172b', wrap: '#392f39', gold: '#995238' },
+  { id: 'scout', name: 'Bamboo Scout', price: 500, was: 110, power: { id: 'roots', name: 'שורשים', note: 'האבנים שלפניך גדלות ונעצרות. מול בוס מחזירה לב', cd: 9 }, note: 'כובע קש עם נבט ותרמיל במבוק', ...palette(0) },
+  { id: 'scarab', name: 'Sun Scarab', price: 800, was: 150, power: { id: 'magnet', name: 'מגנט שמש', note: 'מושך אליך את כל המטבעות שמסביב', cd: 6 }, note: 'קרני זהב וכנפי חרפושית', ...palette(3) },
+  { id: 'rush', name: 'Neon Rush', price: 950, was: 170, power: { id: 'rush', name: 'ריצת ניאון', note: '3 קפיצות מהירות ברצף', cd: 9 }, note: 'אוזניות, נעליים זוהרות ותיק ברק', ...palette(1), gold: '#d8ff7a' },
+  { id: 'paw', name: 'Frost Paw', price: 1100, was: 190, power: { id: 'pounce', name: 'זינוק נמר', note: 'מזנק על האויב הקרוב ומפיל אותו', cd: 7 }, note: 'נמר שלג עם אוזניים וזנב', ...palette(2) },
+  { id: 'crane', name: 'Golden Crane', price: 1400, was: 230, power: { id: 'glide', name: 'כנפי עגור', note: '5 הקפיצות הבאות תמיד נוחתות על אבן. מול בוס חוסמת פגיעה', cd: 10 }, note: 'עגור אוריגמי מזהב', ...palette(4) },
   { id: 'guard', name: 'שומר הבמבוק', price: 0, chest: 'valley', power: { id: 'ward', name: 'חומת במבוק', note: 'חוסמת את המכה או הירייה הבאה', cd: 9 }, note: 'כובע קש ושריון במבוק', suit: '#4c7f3b', dark: '#22361d', accent: '#e0b64a', wrap: '#d8cb92' },
   { id: 'cyber', name: 'סייבר', price: 0, chest: 'neon', power: { id: 'laser', name: 'קרן לייזר', note: 'מפילה את כל האויבים בקו ישר', cd: 9 }, note: 'אוזניות, משקף וסילון גב', suit: '#e6ecfb', body: '#2b2f5a', hood: '#e6ecfb', dark: '#20244a', accent: '#ff3d92', wrap: '#8f9cc8', skin: '#1b2146', white: '#9ff6ff', glow: '#d11a6c' },
   { id: 'frost', name: 'נינג׳ת הכפור', price: 0, chest: 'ice', power: { id: 'freeze', name: 'הקפאה', note: 'אויבים קופאים ואבנים לא שוקעות 5 שניות', cd: 10 }, note: 'כתר קרח וצווארון פרווה', suit: '#7cc6ea', body: '#4d97cc', hood: '#d6f1fd', dark: '#2b628f', accent: '#ffffff', wrap: '#eaf8ff' },
@@ -32,26 +32,26 @@ export const SUITS = [
 // juice: jumps off the suit's charge. boss: extra damage to a boss
 export const SWORDS = [
   { id: 'katana', name: 'קטאנה', price: 0, note: 'החרב הנאמנה שלך', trail: '#ffffff' },
-  { id: 'flame', name: 'להב אש', price: 120, was: 50, note: 'עוד מטבע על כל אויב', trail: '#ff9a2e', coins: 1 },
-  { id: 'staff', name: 'Bamboo Staff', price: 150, was: 60, note: 'קצת יותר זמן להגיב בדו־קרב', trail: '#9acc4e', time: 0.3 },
-  { id: 'axe', name: 'גרזן כפול', price: 200, was: 80, note: 'עוד 2 נקודות לכל מכה', trail: '#d9e6f2', pts: 2 },
-  { id: 'sun', name: 'Sunbreaker', price: 270, was: 110, note: 'עוד 2 מטבעות על כל אויב', trail: '#ffc62e', coins: 2 },
-  { id: 'scythe', name: 'חרמש', price: 320, was: 130, note: 'יותר זמן להגיב לפני האש', trail: '#c08bff', time: 0.4 },
-  { id: 'ice', name: 'Frostbite', price: 380, was: 150, note: 'אחרי מכה, האבן שלך לא שוקעת 4 שניות', trail: '#8fe9ff', steady: 4 },
-  { id: 'maul', name: 'Dragon Maul', price: 450, was: 180, note: 'נזק כפול לבוס', trail: '#ff6a2e', boss: 2 },
-  { id: 'crane', name: 'Crane Legacy', price: 500, was: 200, note: 'כל מכה מקרבת את טעינת החליפה בקפיצה אחת', trail: '#ffe9b0', juice: 1 },
-  { id: 'bolt', name: 'להב ברק', price: 600, was: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 }
+  { id: 'flame', name: 'להב אש', price: 250, was: 50, note: 'עוד מטבע על כל אויב', trail: '#ff9a2e', coins: 1 },
+  { id: 'staff', name: 'Bamboo Staff', price: 320, was: 60, note: 'קצת יותר זמן להגיב בדו־קרב', trail: '#9acc4e', time: 0.3 },
+  { id: 'axe', name: 'גרזן כפול', price: 420, was: 80, note: 'עוד 2 נקודות לכל מכה', trail: '#d9e6f2', pts: 2 },
+  { id: 'sun', name: 'Sunbreaker', price: 560, was: 110, note: 'עוד 2 מטבעות על כל אויב', trail: '#ffc62e', coins: 2 },
+  { id: 'scythe', name: 'חרמש', price: 700, was: 130, note: 'יותר זמן להגיב לפני האש', trail: '#c08bff', time: 0.4 },
+  { id: 'ice', name: 'Frostbite', price: 850, was: 150, note: 'אחרי מכה, האבן שלך לא שוקעת 4 שניות', trail: '#8fe9ff', steady: 4 },
+  { id: 'maul', name: 'Dragon Maul', price: 1000, was: 180, note: 'נזק כפול לבוס', trail: '#ff6a2e', boss: 2 },
+  { id: 'crane', name: 'Crane Legacy', price: 1200, was: 200, note: 'כל מכה מקרבת את טעינת החליפה בקפיצה אחת', trail: '#ffe9b0', juice: 1 },
+  { id: 'bolt', name: 'להב ברק', price: 1500, was: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 }
 ];
 export const STARS = [
   { id: 'star', name: 'שוריקן', price: 0, note: 'כוכב הנינג׳ה המקורי', spin: 1 },
-  { id: 'kunai', name: 'קונאי', price: 90, was: 40, note: 'מתחילים כל משחק עם כוכב נוסף', extra: 1 },
-  { id: 'venom', name: 'Venom Kunai', price: 150, was: 70, note: 'פי 3 נזק לבוס', boss: 2 },
-  { id: 'feather', name: 'Golden Feather', price: 200, was: 90, note: 'עוד מטבע על כל פגיעה', coins: 1 },
-  { id: 'boomerang', name: 'בומרנג', price: 240, was: 100, note: 'כל זריקה שנייה חוזרת אליך', spin: 1, back: 1 },
-  { id: 'plasma', name: 'Plasma Disc', price: 320, was: 130, note: 'מתחילים כל משחק עם 2 כוכבים נוספים', spin: 1, extra: 2 },
-  { id: 'shadow', name: 'Shadow Boomerang', price: 380, was: 150, note: 'חוזר אליך כשהוא מפיל אויב', spin: 1, again: 1 },
-  { id: 'fireball', name: 'כדור אש', price: 430, was: 170, note: 'עוד 2 נקודות לכל פגיעה', spin: 1, pts: 2, fire: 1 },
-  { id: 'magma', name: 'Magma Star', price: 500, was: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 }
+  { id: 'kunai', name: 'קונאי', price: 200, was: 40, note: 'מתחילים כל משחק עם כוכב נוסף', extra: 1 },
+  { id: 'venom', name: 'Venom Kunai', price: 320, was: 70, note: 'פי 3 נזק לבוס', boss: 2 },
+  { id: 'feather', name: 'Golden Feather', price: 420, was: 90, note: 'עוד מטבע על כל פגיעה', coins: 1 },
+  { id: 'boomerang', name: 'בומרנג', price: 520, was: 100, note: 'כל זריקה שנייה חוזרת אליך', spin: 1, back: 1 },
+  { id: 'plasma', name: 'Plasma Disc', price: 700, was: 130, note: 'מתחילים כל משחק עם 2 כוכבים נוספים', spin: 1, extra: 2 },
+  { id: 'shadow', name: 'Shadow Boomerang', price: 850, was: 150, note: 'חוזר אליך כשהוא מפיל אויב', spin: 1, again: 1 },
+  { id: 'fireball', name: 'כדור אש', price: 1000, was: 170, note: 'עוד 2 נקודות לכל פגיעה', spin: 1, pts: 2, fire: 1 },
+  { id: 'magma', name: 'Magma Star', price: 1200, was: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 }
 ];
 
 // Sets: an outfit and the weapon made for it, and what the two give together
