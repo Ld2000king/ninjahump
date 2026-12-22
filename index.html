@@ -602,7 +602,6 @@ try {
     e.w = w; e.fx = SHOTS[id]; e.root.visible = false; scene.add(e.root); list.push(e); foes.push(e); return true;
   };
   const cast = w => { while (hire(w)); return casts[w]; };
-  setInterval(() => { if (document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   const hushBalls = () => { for (const e of foes) if (e.drake) { e.ball.f = 1; e.ball.g.visible = e.ball.r.visible = false; } };
   const starIn = ninja.joints.Shuriken.children[0], star = new THREE.Group(); starIn.visible = false; star.visible = false; star.scale.setScalar(1.15); scene.add(star);
   // Old square-hole coins, lying in wait over the middle of a stone or flying to the ninja
@@ -1340,6 +1339,8 @@ try {
     }
     renderer.render(scene, cam);
   };
+  // Start preloading enemies only after the async imports and game state initialization.
+  setInterval(() => { if (document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
   renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
