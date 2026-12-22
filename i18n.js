@@ -62,7 +62,7 @@ const EN = {
   'קלאסית': 'Classic', 'זינוק צל': 'Shadow dash', 'קופץ לבד לאבן הבאה': 'Leaps to the next stone for you', 'משתנה לפי צבע השבט': 'Follows your clan colour',
   'סמוראי': 'Samurai', 'סערת להבים': 'Blade storm', 'מנצח את כל האויבים באזור': 'Beats every enemy nearby', 'קסדה, כתפיות ודגל קרב': 'Helmet, shoulder plates and a war banner',
   'פנדה': 'Panda', 'בועת הצלה': 'Rescue bubble', 'מצילה אותך מהנפילה הבאה': 'Saves you from the next fall', 'אוזניים, זנב והרבה חמידות': 'Ears, a tail and lots of cuteness',
-  'צללים': 'Shadows', 'זמן איטי': 'Slow time', 'האבנים והאויבים מאטים ל־7 שניות': 'Stones and enemies slow down for 7 seconds', 'גלימה קרועה ועיניים זוהרות': 'A torn cloak and glowing eyes',
+  'רוח הלילה': 'Night Spirit', 'זמן איטי': 'Slow time', 'האבנים והאויבים מאטים ל־7 שניות': 'Stones and enemies slow down for 7 seconds', 'עיניים זוהרות ואור ירח סביב הגוף': 'Glowing eyes and moonlight all around',
   'דרקון': 'Dragon', 'תעופה': 'Flight', 'עף שלוש שורות קדימה ואוסף מטבעות בדרך': 'Flies three rows ahead, collecting coins', 'קרניים, כנפיים וזנב': 'Horns, wings and a tail',
   'מלך הזהב': 'Gold king', 'מגע הזהב': 'Golden touch', 'כל האבנים שלפניך מתמלאות מטבעות': 'Fills the stones ahead with coins', 'כתר, גלימה מלכותית וזהב טהור': 'A crown, a royal cape and pure gold',
   'קטאנה': 'Katana', 'החרב הנאמנה שלך': 'Your trusty sword', 'להב אש': 'Fire blade', 'עוד מטבע על כל אויב': 'One more coin per enemy', 'גרזן כפול': 'Double axe', 'עוד 2 נקודות לכל מכה': '2 more points per strike',

@@ -13,7 +13,7 @@ export const SUITS = [
   { id: 'classic', name: 'קלאסית', price: 0, power: { id: 'dash', name: 'זינוק צל', note: 'קופץ לבד לאבן הבאה', cd: 8 }, note: 'משתנה לפי צבע השבט' },
   { id: 'samurai', name: 'סמוראי', price: 300, was: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
   { id: 'panda', name: 'פנדה', price: 400, was: 90, power: { id: 'bubble', name: 'בועת הצלה', note: 'מצילה אותך מהנפילה הבאה', cd: 12 }, note: 'אוזניים, זנב והרבה חמידות', suit: '#24242a', body: '#f4f2ec', hood: '#f4f2ec', dark: '#1a1a1f', accent: '#58ad46', wrap: '#24242a', skin: '#2a2a30' },
-  { id: 'shadow', name: 'צללים', price: 650, was: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'גלימה קרועה ועיניים זוהרות', suit: '#2b1c4d', dark: '#130c26', accent: '#1fd6e8', wrap: '#4a3a78', skin: '#1a1033', white: '#8ffaff', glow: '#0fb7d0' },
+  { id: 'shadow', name: 'רוח הלילה', price: 650, was: 130, power: { id: 'slow', name: 'זמן איטי', note: 'האבנים והאויבים מאטים ל־7 שניות', cd: 9 }, note: 'עיניים זוהרות ואור ירח סביב הגוף', suit: '#2a2f6e', dark: '#12112e', accent: '#e8324a', wrap: '#8f94c9', skin: '#171331', eyes: '#4fe9ff', night: true },
   { id: 'dragon', name: 'דרקון', price: 1250, was: 200, power: { id: 'soar', name: 'תעופה', note: 'עף שלוש שורות קדימה ואוסף מטבעות בדרך', cd: 10 }, note: 'קרניים, כנפיים וזנב', suit: '#1f6e58', dark: '#0f3430', accent: '#f0a52b', wrap: '#e9d98f' },
   { id: 'gold', name: 'מלך הזהב', price: 2500, was: 320, power: { id: 'midas', name: 'מגע הזהב', note: 'כל האבנים שלפניך מתמלאות מטבעות', cd: 11 }, note: 'כתר, גלימה מלכותית וזהב טהור', suit: '#f2b51f', dark: '#8a4a10', accent: '#c21f3a', wrap: '#fff0c4', shine: true },
   { id: 'ember', name: 'Ember Core', price: 1700, was: 260, power: { id: 'burn', name: 'ליבה בוערת', note: '4 הנחיתות הבאות שורפות כל אויב שעל האבן', cd: 10 }, note: 'שריון בזלת, רעמת אש וכבשן על הגב', suit: '#302939', dark: '#1b1925', accent: '#cc172b', wrap: '#392f39', gold: '#995238' },
@@ -23,7 +23,7 @@ export const SUITS = [
   { id: 'paw', name: 'Frost Paw', price: 1100, was: 190, power: { id: 'pounce', name: 'זינוק נמר', note: 'מזנק על האויב הקרוב ומפיל אותו', cd: 7 }, note: 'נמר שלג עם אוזניים וזנב', ...palette(2) },
   { id: 'crane', name: 'Golden Crane', price: 1400, was: 230, power: { id: 'glide', name: 'כנפי עגור', note: '5 הקפיצות הבאות תמיד נוחתות על אבן. מול בוס חוסמת פגיעה', cd: 10 }, note: 'עגור אוריגמי מזהב', ...palette(4) },
   { id: 'guard', name: 'שומר הבמבוק', price: 0, chest: 'valley', power: { id: 'ward', name: 'חומת במבוק', note: 'חוסמת את המכה או הירייה הבאה', cd: 9 }, note: 'כובע קש ושריון במבוק', suit: '#4c7f3b', dark: '#22361d', accent: '#e0b64a', wrap: '#d8cb92' },
-  { id: 'cyber', name: 'סייבר', price: 0, chest: 'neon', power: { id: 'laser', name: 'קרן לייזר', note: 'מפילה את כל האויבים בקו ישר', cd: 9 }, note: 'אוזניות, משקף וסילון גב', suit: '#e6ecfb', body: '#2b2f5a', hood: '#e6ecfb', dark: '#20244a', accent: '#ff3d92', wrap: '#8f9cc8', skin: '#1b2146', white: '#9ff6ff', glow: '#d11a6c' },
+  { id: 'cyber', name: 'סייבר', price: 0, chest: 'neon', power: { id: 'laser', name: 'קרן לייזר', note: 'מפילה את כל האויבים בקו ישר', cd: 9 }, note: 'אוזניות, משקף וסילון גב', suit: '#e6ecfb', body: '#2b2f5a', hood: '#e6ecfb', dark: '#20244a', accent: '#ff3d92', wrap: '#8f9cc8', skin: '#1b2146', white: '#9ff6ff', glow: '#d11a6c', eyes: '#35e0ff' },
   { id: 'frost', name: 'נינג׳ת הכפור', price: 0, chest: 'ice', power: { id: 'freeze', name: 'הקפאה', note: 'אויבים קופאים ואבנים לא שוקעות 5 שניות', cd: 10 }, note: 'כתר קרח וצווארון פרווה', suit: '#7cc6ea', body: '#4d97cc', hood: '#d6f1fd', dark: '#2b628f', accent: '#ffffff', wrap: '#eaf8ff' },
   { id: 'phoenix', name: 'עוף החול', price: 0, chest: 'lava', power: { id: 'rebirth', name: 'קימה לתחייה', note: 'מצילה אותך פעם אחת בכל משחק', cd: 0, auto: true }, note: 'כנפי אש וזנב נוצות', suit: '#d23a1a', body: '#f0701f', hood: '#b3241a', dark: '#5a1414', accent: '#ffcf3d', wrap: '#ffd98a' },
   { id: 'pharaoh', name: 'פרעה', price: 0, chest: 'desert', power: { id: 'luck', name: 'ברכת פרעה', note: 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה', cd: 10 }, note: 'כיסוי ראש מפוספס וצווארון זהב', suit: '#f3ead2', body: '#f3ead2', hood: '#f0b92c', dark: '#1d3f86', accent: '#2a63b8', wrap: '#f2b834' }
@@ -103,13 +103,13 @@ function thrower(id, base) {
 }
 
 export function wardrobe(ninja) {
-  const J = ninja.joints, M = ninja.materials, body = M.suit.clone(), hood = M.suit.clone(), base = {};
+  const J = ninja.joints, M = ninja.materials, dup = m => ninja.toon ? ninja.toon(m) : m.clone(), body = dup(M.suit), hood = dup(M.suit), base = {};
   for (const k in M) base[k] = M[k].color.clone();
   J.Chest.getObjectByName('Chest_suit').material = J.Hips.getObjectByName('Hips_suit').material = body; J.Head.getObjectByName('Head_suit').material = hood;
   const extras = {}, live = {}, fit = {};
-  const cape = (put, color, trim, torn) => {
+  const cape = (put, color, trim) => {
     const s = new THREE.Shape(); s.moveTo(-0.24, 0); s.lineTo(0.24, 0); s.quadraticCurveTo(0.34, -0.5, 0.4, -0.86);
-    if (torn) for (const [x, y] of [[0.28, -0.74], [0.2, -0.94], [0.08, -0.78], [-0.02, -0.98], [-0.14, -0.78], [-0.24, -0.92], [-0.3, -0.74], [-0.4, -0.88]]) s.lineTo(x, y); else s.quadraticCurveTo(0, -0.98, -0.4, -0.86);
+    s.quadraticCurveTo(0, -0.98, -0.4, -0.86);
     s.quadraticCurveTo(-0.34, -0.5, -0.24, 0);
     const pivot = new THREE.Group(); pivot.position.set(0, 0.4, -0.25); pivot.add(mesh(new THREE.ShapeGeometry(s, 10), mat(color, { side: THREE.DoubleSide, roughness: 0.85 })));
     if (trim) for (let i = 0; i < 9; i++) pivot.add(mesh(new THREE.SphereGeometry(0.06, 10, 8), mat(trim), [-0.38 + i * 0.095, -0.88 - Math.sin(i / 8 * Math.PI) * 0.06, 0]));
@@ -129,13 +129,12 @@ export function wardrobe(ninja) {
       put('Hips', mesh(new THREE.SphereGeometry(0.12, 16, 12), w, [0, 0.02, -0.27]));
       put('Head', mesh(cyl(0.022, 0.022, 0.2), mat('#6fbf4f'), [0.42, 0.62, -0.2], [0.3, 0, -0.7])); put('Head', mesh(new THREE.SphereGeometry(0.09, 10, 6), mat('#4c9a3a'), [0.53, 0.72, -0.23], [0, 0, 0.6], [1, 0.25, 0.45]));
     },
-    shadow(put) { return cape(put, '#1a1136', null, true); },
     dragon(put) { const d = growDragon(ninja, { scale: '#38b58a', belly: '#e9d98f', wing: '#e2632b' }, false); d.parts.forEach(o => put(null, o)); return t => d.pose(t, 0); },
     gold(put) {
       const gold = mat('#ffc62e', { metalness: 0.35, roughness: 0.3, emissive: '#7a4300', emissiveIntensity: 0.35, side: THREE.DoubleSide });
       put('Head', mesh(new THREE.CylinderGeometry(0.29, 0.25, 0.15, 24, 1, true), gold, [0, 0.9, 0]));
       for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, x = Math.sin(a) * 0.28, z = Math.cos(a) * 0.28; put('Head', mesh(new THREE.ConeGeometry(0.075, 0.2, 8), gold, [x, 1.04, z])); put('Head', mesh(new THREE.SphereGeometry(0.036, 10, 8), glow(i % 2 ? '#e5253f' : '#2f8df0', 0.4), [x, 1.16, z])); }
-      return cape(put, '#a3142e', '#fff6e0', false);
+      return cape(put, '#a3142e', '#fff6e0');
     },
     ember(put) { const e = growEmber(ninja); e.parts.forEach(o => put(null, o)); fit.ember = e.wear; },
     ...Object.fromEntries(['scout', 'rush', 'paw', 'scarab', 'crane'].map((id, i) => [id, put => { const e = growSuit(i, ninja); e.parts.forEach(o => put(null, o)); fit[id] = e.wear; }])),
@@ -166,7 +165,7 @@ export function wardrobe(ninja) {
       for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; put('Chest', mesh(new THREE.IcosahedronGeometry(0.1, 1), fur, [Math.sin(a) * 0.27, 0.41 + (k % 2) * 0.02, Math.cos(a) * 0.22])); }
       for (const [S, s] of [['L', 1], ['R', -1]]) { for (let k = 0; k < 3; k++) put('Arm' + S, mesh(shard(0.075, 0.34 - k * 0.05), k % 2 ? pale : ice, [s * (0.07 + k * 0.07), 0.17 - k * 0.07, 0], [0, 0, s * (-0.2 - k * 0.45)])); for (let k = 0; k < 6; k++) { const a = k * 1.047; put('Fore' + S, mesh(new THREE.IcosahedronGeometry(0.05, 1), fur, [Math.sin(a) * 0.08, -0.22, Math.cos(a) * 0.08])); put('Shin' + S, mesh(new THREE.IcosahedronGeometry(0.06, 1), fur, [Math.sin(a) * 0.1, -0.06, Math.cos(a) * 0.1])); } }
       for (let k = 0; k < 3; k++) star.add(mesh(new RoundedBoxGeometry(0.03, 0.24, 0.025, 2, 0.008), pale, [0, 0, 0], [0, 0, k * Math.PI / 3])); star.position.set(0, 0.17, 0.25); put('Chest', star);
-      const c = cape(put, '#bfe8fb', '#ffffff', false); return t => { c(t); star.rotation.z = t * 0.6; };
+      const c = cape(put, '#bfe8fb', '#ffffff'); return t => { c(t); star.rotation.z = t * 0.6; };
     },
     phoenix(put) {
       const tones = ['#b3201a', '#f0561c', '#ffb02e', '#ffe05a'].map((c, i) => mat(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: 0.12 + i * 0.12 })), feather = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.11, 0.3, 0, 0.72); s.quadraticCurveTo(-0.11, 0.3, 0, 0); return new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false, curveSegments: 8 }); })();
@@ -184,20 +183,21 @@ export function wardrobe(ninja) {
       [[0.4, 0.33, gold], [0.36, 0.36, blue], [0.32, 0.345, gold]].forEach(([y, r, m]) => put('Chest', mesh(cyl(r, r + 0.02, 0.045, 28), m, [0, y, 0.005], undefined, [1, 1, 0.84]))); put('Chest', mesh(new THREE.OctahedronGeometry(0.06), red, [0, 0.3, 0.29], undefined, [1, 1.2, 0.5]));
       put('Hips', mesh(new RoundedBoxGeometry(0.19, 0.36, 0.03, 2, 0.01), gold, [0, -0.15, 0.25], [-0.1, 0, 0])); put('Hips', mesh(new RoundedBoxGeometry(0.09, 0.32, 0.03, 2, 0.01), blue, [0, -0.15, 0.262], [-0.1, 0, 0]));
       for (const [S, s] of [['L', 1], ['R', -1]]) { put('Arm' + S, mesh(new THREE.SphereGeometry(0.17, 16, 10, 0, Math.PI * 2, 0, H), gold, [s * 0.03, 0, 0], [0, 0, s * -0.35])); put('Fore' + S, mesh(cyl(0.098, 0.092, 0.1, 18), gold, [0, -0.17, 0])); put('Shin' + S, mesh(cyl(0.122, 0.112, 0.08, 18), gold, [0, -0.12, 0])); }
-      return cape(put, '#1f4f9e', '#ffc62e', false);
+      return cape(put, '#1f4f9e', '#ffc62e');
     }
   };
   const suit = (id, clan) => {
     const d = SUITS.find(s => s.id === id) || SUITS[0], c = d.suit ? d : clan;
     for (const k in fit) fit[k](false); // the scarf goes home before another outfit is built or worn
-    if (make[d.id] && !extras[d.id]) { const parts = extras[d.id] = []; live[d.id] = make[d.id]((j, o) => { if (j) J[j].add(o); parts.push(o); }); }
+    if (make[d.id] && !extras[d.id]) { const parts = extras[d.id] = []; live[d.id] = make[d.id]((j, o) => { if (j) J[j].add(o); parts.push(o); }); if (ninja.dress) parts.push(...ninja.dress(parts)); }
     for (const k in extras) for (const o of extras[k]) o.visible = k === d.id;
-    fit[d.id]?.(true);
+    fit[d.id]?.(true); ninja.flat?.(ninja.root); // costumes repaint some of the ninja's own parts
     M.suit.color.set(c.suit); body.color.set(c.body || c.suit); hood.color.set(c.hood || c.suit); M.dark.color.set(c.dark); M.accent.color.set(c.accent);
     for (const k of ['wrap', 'skin', 'white', 'gold']) c[k] ? M[k].color.set(c[k]) : M[k].color.copy(base[k]);
     for (const m of [M.accent, M.white]) { m.emissive.set(d.glow || '#000'); m.emissiveIntensity = 0.8; }
     for (const m of [M.suit, body, hood]) { m.metalness = d.shine ? 0.35 : 0; m.roughness = d.shine ? 0.3 : 0.75; m.emissive.set(d.shine ? '#6b3a00' : '#000'); m.emissiveIntensity = 0.45; }
-    W.tick = live[d.id] || (() => { });
+    ninja.dye?.(c, body, hood, !d.suit);
+    const own = live[d.id]; W.tick = t => { own?.(t); ninja.drape?.(t); };
   };
   // A bought blade replaces the katana both in the hand and on the back
   const own = [J.SwordHand, J.SwordBack, J.Sheath].flatMap(j => [...j.children]), held = {};
@@ -205,11 +205,11 @@ export function wardrobe(ninja) {
     if (id !== 'katana' && !held[id]) {
       const a = blade(id), b = blade(id), up = /^(axe|scythe|maul|sun|staff)$/.test(id) ? 1 : -1, v = new THREE.Vector3(-0.616, 0.788, 0).multiplyScalar(up), x = new THREE.Vector3(0, 0, 1);
       b.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(v, x), v)); b.position.set(up > 0 ? 0.16 : -0.2, up > 0 ? 0 : 0.5, -0.32); b.scale.setScalar(0.9);
-      J.SwordHand.add(a); J.SwordBack.add(b); held[id] = [a, b];
+      J.SwordHand.add(a); J.SwordBack.add(b); held[id] = [a, b]; ninja.dress?.(held[id]);
     }
     own.forEach(o => o.visible = id === 'katana'); for (const k in held) held[k].forEach(o => o.visible = k === id);
   };
   const showBlade = id => { if (id !== 'katana') return blade(id); const g = new THREE.Group(); J.SwordHand.children.slice(0, own.length).filter(o => own.includes(o)).forEach(o => { const c = o.clone(); c.visible = true; g.add(c); }); return g; };
-  const W = { suit, sword, showBlade, thrower, tick: () => { } };
+  const W = { suit, sword, showBlade, thrower, tick: t => ninja.drape?.(t) };
   return W;
 }

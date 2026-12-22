@@ -434,7 +434,8 @@ try {
   const { STATS, ACHIEVEMENTS, cleanStats, cleanDone, rank, achievementList, statList } = await import('./progress.js');
   setupPwa({ T, button: $('install'), message: $('txt') });
   const THREE = await import('three');
-  const { buildNinja, CLANS } = await import('./ninja.js');
+  const { CLANS } = await import('./ninja.js');
+  const { buildHero } = await import('./hero.js');
   const { buildFoe, buildBeast, NINJA_KINDS, SHOTS } = await import('./foes.js');
   const { SUITS, SWORDS, STARS, SETS, SET_NOTES, wardrobe, blade } = await import('./gear.js');
   const { cleanBook, work, deal, title, payOf, bookList } = await import('./contracts.js');
@@ -565,7 +566,7 @@ try {
   deco.forEach(plant);
 
   // Ninja, landing marker, shadow on the water, splash
-  const ninja = buildNinja(CLANS[0]), N = ninja.root; N.scale.setScalar(0.8); scene.add(N);
+  const ninja = buildHero(CLANS[0]), N = ninja.root; N.scale.setScalar(0.8); scene.add(N);
   const mixer = new THREE.AnimationMixer(N), act = n => mixer.clipAction(ninja.clips.find(c => c.name === n)), idle = act('Idle'), jump = act('Jump'), slashA = act('Attack'), throwA = act('Throw'), acts = [idle, jump, slashA, throwA];
   jump.setLoop(THREE.LoopOnce); jump.clampWhenFinished = true;
   for (const a of [slashA, throwA]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } slashA.timeScale = 1.7; throwA.timeScale = 1.45;

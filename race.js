@@ -1,6 +1,6 @@
 // Race against a bot: first to the gate wins, and each side can get in the other's way.
 import * as THREE from 'three';
-import { buildNinja } from './ninja.js';
+import { buildHero } from './hero.js';
 import { buildBoss, WORLDS } from './worlds.js';
 import { wardrobe, SUITS, SWORDS, STARS } from './gear.js';
 import { STAGES, TRICKS, rival } from './ladder.js';
@@ -27,7 +27,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
     const mixer = new THREE.AnimationMixer(D.root), act = n => mixer.clipAction(D.clips.find(c => c.name === n)), c = { N: D.root, mixer, tick, idle: act('Idle'), jump: act('Jump'), slashA: act('Attack'), throwA: act('Throw') };
     for (const a of [c.jump, c.slashA, c.throwA]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } c.slashA.timeScale = 1.7; c.throwA.timeScale = 1.45; D.root.scale.setScalar(scale); D.root.visible = false; scene.add(D.root); return c;
   };
-  const ninja = buildNinja(LOOK), closet = wardrobe(ninja), base = ninja.joints.Shuriken.children[0], racer = cast(ninja, 0.8, t => closet.tick(t)), bosses = {}; base.visible = false;
+  const ninja = buildHero(LOOK), closet = wardrobe(ninja), base = ninja.joints.Shuriken.children[0], racer = cast(ninja, 0.8, t => closet.tick(t)), bosses = {}; base.visible = false;
   let N, mixer, idle, jump, slashA, throwA, tick, tall = 0, star = STARS[0];
   const field = c => { if (N) N.visible = false; ({ N, mixer, idle, jump, slashA, throwA, tick } = c); }; field(racer);
   const any = l => l[Math.floor(Math.random() * l.length)];
