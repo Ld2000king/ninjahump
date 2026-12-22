@@ -26,6 +26,7 @@ const EN = {
   'צעדים ראשונים': 'First steps', 'דרך ארוכה': 'The long road', 'נחת על {n} אבנים': 'Land on {n} stones', 'בול במרכז': 'Dead centre', 'בצע {n} נחיתות מושלמות': 'Make {n} perfect landings', 'מטפס': 'Climber', 'אגדת הנחל': 'River legend', 'הגע לשיא של {n} נקודות': 'Reach a record of {n} points',
   'צייד דרקונים': 'Dragon hunter', 'נצח דרקון ראשון': 'Beat your first dragon', 'אימת הדרקונים': 'Dragon bane', 'נצח {n} דרקונים': 'Beat {n} dragons', 'מפיל בוסים': 'Boss breaker', 'נצח בוס ראשון': 'Beat your first boss', 'שליט העולמות': 'Ruler of worlds', 'נצח {n} בוסים': 'Beat {n} bosses', 'מטייל': 'Traveller', 'הגע לכל {n} העולמות': 'Reach all {n} worlds',
   'ניצחון ראשון': 'First win', 'נצח את הבוט במרוץ': 'Beat the bot in a race', 'אלוף המרוצים': 'Race champion', 'נצח {n} מרוצים': 'Win {n} races', 'קנייה ראשונה': 'First purchase', 'קנה פריט בחנות': 'Buy something in the shop', 'אספן': 'Collector', 'קנה {n} פריטים בחנות': 'Buy {n} things in the shop',
+  'הסיפור': 'The story', 'בחר עולם': 'Pick a world', 'צא למסע': 'Set off', 'המסע בנחל': 'The river journey', 'נעול': 'Locked', 'הבוס הובס': 'Boss beaten', 'הבוס: {boss}': 'Boss: {boss}', 'ניצחונות: {n}': 'Wins: {n}',
   // Race
   'הבועה חסמה!': 'The bubble blocked it!', 'למים!': 'Splash!', 'מלכודת!': 'Trap set!', 'היריב נתקע במלכודת!': 'Your rival is stuck in your trap!', 'נתקעת במלכודת!': 'You are stuck in a trap!', 'קדימה!': 'Go!', 'נפגעת!': 'You were hit!',
   // Shop

@@ -1,7 +1,7 @@
 // Achievements and lifetime numbers, and the two screens that show them.
 import { T } from './i18n.js';
 
-export const STATS = ['games', 'stones', 'perfects', 'dragons', 'bosses', 'worlds', 'races', 'wins'];
+export const STATS = ['games', 'stones', 'perfects', 'dragons', 'bosses', 'worlds', 'races', 'wins', 'beaten'];
 // key: a lifetime number, or best (record score) / items (shop purchases)
 export const ACHIEVEMENTS = [
   { id: 'steps', icon: '足', name: 'צעדים ראשונים', note: 'נחת על {n} אבנים', key: 'stones', goal: 10, reward: 5 },

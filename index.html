@@ -110,7 +110,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel" data-view="home"><img id="logo" src="icons/logo-512.png" alt="" width="132" height="132"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="play" data-v="home">שחק</button><button id="solo" class="mode" data-v="modes"><b>משחק אינסופי</b><small id="solo-best"></small></button><button id="versus" class="mode" data-v="modes"><b>מרוץ נגד בוט</b><small id="race-best"></small></button><button id="again" data-v="result">עוד פעם</button><button id="achieve" data-v="home">הישגים</button><button id="profile" data-v="home">פרופיל</button><button id="open" data-v="home result">חנות</button><button id="storyReplay" data-v="home" hidden>קומיקס</button><button id="menu" data-v="result">תפריט</button><button id="back" class="ghost" data-v="modes">חזרה</button><button id="install" class="ghost" data-v="home" hidden>התקנה למסך הבית</button></div></section>
+<section id="panel" data-view="home"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="menu" data-v="result">תפריט</button></div>
+<div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
+<button id="play" class="cell"><i><img id="lead" alt=""></i><span class="burst"><svg viewBox="0 0 152 132" aria-hidden="true"><path d="M76 4L90 22L112 8L114 30L142 26L130 48L150 62L130 78L142 102L114 100L110 124L90 110L76 129L62 110L40 124L38 100L10 104L22 80L2 64L24 50L10 26L38 30L42 8L62 22Z"/></svg><b>שחק</b></span></button>
+<button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מרוץ נגד בוט</b><small id="race-best"></small></span></button>
+<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b>הישגים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
+<button id="storyReplay" class="cell" hidden><i><img src="one-promise/05.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button>
+<button id="install" hidden>התקנה למסך הבית</button></div>
+<div id="atlas"><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="2560"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
+<div id="go"><button id="back">חזרה</button><button id="solo"><b>צא למסע</b><small id="solo-best"></small></button></div></div></section>
 <section id="sheet" hidden aria-labelledby="sheet-title"><header><b id="sheet-title"></b><button id="sheet-shut">סגור</button></header>
 <div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><h2>הנתונים שלי</h2><div id="stats"></div></div>
 <div id="s-achieve"><p id="got"></p><ul id="ach"></ul></div></section>
@@ -140,8 +148,79 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body,#panel button,#shop button{font-weight:700}
 #score,#pop,h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent)}
 #pop{rotate:-5deg}
-#logo{display:block;width:min(132px,19vh);height:auto;margin-bottom:12px;border:3px solid #fff;border-radius:24%;outline:3px solid var(--ink);box-shadow:5px 6px 0 #0006}
-#panel:not([data-view=home]) #logo{display:none}
+/* Main menu: a comic page whose panels are the buttons */
+#page,#atlas{display:none}
+#panel[data-view=home],#panel[data-view=modes]{inset:0;padding:0;background:var(--paper);pointer-events:auto}
+#panel[data-view=home]{background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
+#panel[data-view=home] #row,#panel[data-view=modes] #row,#panel[data-view=modes] #txt{display:none}
+.menu #hud{z-index:4}
+.menu #purse,.menu #hud button{background:var(--ink)}
+#panel[data-view=home] #page{position:absolute;inset:0;margin:auto;max-width:480px;display:flex;flex-direction:column;padding:calc(10px + var(--sat)) 12px calc(12px + var(--sab));color:var(--ink)}
+#panel #page button{border-radius:0;background:none;color:inherit;padding:0}
+#panel #page #profile{flex:none;align-self:flex-start;display:flex;align-items:center;gap:8px;max-width:calc(100% - 210px);height:44px;min-height:44px;margin-bottom:9px;font-size:16px}
+#profile img{flex:none;border:2.5px solid var(--ink);border-radius:11px;box-sizing:border-box}
+#chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel #page .cell{position:relative;display:block;flex:1 1 0;min-height:0;width:100%;background:var(--ink);clip-path:var(--cut);transition:scale .12s}
+.cell:active{scale:.98}
+.cell i{position:absolute;inset:4px;clip-path:var(--cut);overflow:hidden}
+.cell i img{display:block;width:100%;height:100%;object-fit:cover}
+#page button:focus-visible{outline:0}
+#page .cell:focus-visible{background:var(--accent)}
+#page #profile:focus-visible,#page #install:focus-visible{outline:3px solid var(--accent)}
+.tag{position:absolute;inset-inline-start:12px;bottom:12px;display:grid;gap:1px;justify-items:start;padding:4px 11px;border:3px solid var(--ink);background:#ffe45c;font-size:16px;line-height:1.25;text-align:start}
+.tag small{font-size:13px;font-weight:500}
+.tag small:empty{display:none}
+#panel #page #play{flex-grow:3.35;--cut:polygon(0 0,100% 0,100% 94%,0 100%)}
+#play i{background:radial-gradient(#e5342b40 2.4px,#0000 3px) 0 0/15px 15px,repeating-conic-gradient(from 4deg at 50% 62%,#ffd23d 0 9deg,#ff9a2e 0 18deg)}
+#panel #page #lead{position:absolute;left:0;bottom:3%;height:calc(97% - 54px);object-fit:contain;object-position:42% 100%}
+[dir=ltr] #achieve .tag{font-size:13px;padding:4px 8px}
+[dir=ltr] #achieve .tag small{font-size:12px}
+.burst{position:absolute;right:3%;bottom:8%;width:min(152px,40%);aspect-ratio:152/132;display:grid;place-items:center;animation:burst 1.6s ease-in-out infinite}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--accent);stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.burst b{position:relative;rotate:-6deg;color:#fff;font:italic 900 34px/1 'Dela Gothic One',Rubik,sans-serif}
+@keyframes burst{50%{scale:1.05}}
+#panel #page #versus{flex-grow:1.25;margin-top:-10px;--cut:polygon(0 17%,100% 0,100% 100%,0 89%)}
+#versus i img{object-position:50% 20%}
+#versus .tag{bottom:22%;inset-inline:auto;left:12px}
+#duo{flex:1.25 1 0;min-height:0;display:flex;direction:ltr;margin-top:-6px}
+#panel #page #achieve{flex-grow:3;--cut:polygon(0 0,100% 9%,89% 100%,0 100%)}
+#panel #page #open2{flex-grow:4;margin-left:-9px;--cut:polygon(9% 4%,100% 9%,100% 100%,0 100%)}
+#achieve i{background:#4aa6de}
+#achieve i img{object-position:50% 12%}
+#achieve .tag,#open2 .tag{direction:rtl;background:#fff}
+[dir=ltr] #duo .tag{direction:ltr}
+#achieve .tag{inset-inline:auto;left:10px}
+#open2 .tag{inset-inline:auto;right:10px}
+#panel #page #storyReplay{margin-top:7px;--cut:polygon(0 0,100% 0,100% 100%,0 100%)}
+#panel #page #storyReplay[hidden],#page #install[hidden]{display:none}
+#storyReplay i img{object-position:50% 34%}
+#storyReplay .tag{inset-inline:auto;left:12px}
+#panel #page #install{flex:none;margin-top:8px;min-height:44px;border:2.5px solid var(--ink);background:#fff}
+#panel[data-view=home] #ttl{position:absolute;z-index:1;inset:calc(74px + var(--sat)) 20px auto;margin:auto;pointer-events:none;font-size:clamp(25px,8.6vw,38px)}
+[dir=ltr] #panel[data-view=home] #ttl{font-size:clamp(20px,6.4vw,30px)}
+#panel[data-view=home] #txt{position:absolute;z-index:1;top:calc(142px + var(--sat));inset-inline-end:max(24px,calc(50% - 216px));width:fit-content;max-width:min(300px,70%);margin:0;padding:4px 11px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;pointer-events:none}
+#panel[data-view=home] #txt:empty{display:none}
+/* World map */
+#panel[data-view=modes] #atlas{position:absolute;inset:0;margin:auto;max-width:480px;display:flex;flex-direction:column;color:#fff;background:var(--ink)}
+#panel[data-view=modes]{background:var(--ink)}
+#panel[data-view=modes] #ttl{position:absolute;z-index:1;inset:calc(62px + var(--sat)) 0 auto;margin:auto;pointer-events:none;font-size:clamp(20px,6.6vw,28px)}
+#trip{flex:1;min-height:0;margin-top:calc(108px + var(--sat));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+#land{position:relative;direction:ltr}
+#land>img:first-child{display:block;width:100%;height:auto}
+#stops button{position:absolute;left:0;width:100%;min-height:0;border-radius:0;background:none;padding:0;color:#fff;-webkit-tap-highlight-color:transparent}
+#stops button[aria-disabled=true]{background:#17152ea8;cursor:default}
+#stops button:focus-visible{outline:4px solid #ffe14a;outline-offset:-6px}
+#stops span{position:absolute;width:35%;display:grid;gap:1px;padding:7px 9px;border:3px solid var(--ink);border-radius:10px;background:var(--ink);font-size:16px;line-height:1.25;box-shadow:3px 3px 0 #0005}
+#stops small{font-size:13px;font-weight:500}
+#stops .won span{background:#0f6b45}
+#stops [aria-pressed=true] span{background:#ffe14a;color:var(--ink)}
+#token{position:absolute;width:23%;translate:-50% -88%;pointer-events:none;transition:left .35s,top .35s;filter:drop-shadow(0 3px 0 #0004)}
+#go{flex:none;display:flex;gap:10px;padding:12px 14px calc(16px + var(--sab));background:var(--ink)}
+#panel #go button{min-height:62px;border-radius:14px;color:#fff}
+#panel #go #back{flex:0 0 84px;background:none;box-shadow:inset 0 0 0 2px #ffffff88}
+#panel #go #solo{flex:1;display:grid;place-content:center;gap:2px;background:var(--accent);box-shadow:0 5px 0 #96170f}
+#solo b{font:italic 900 24px/1.1 'Dela Gothic One',Rubik,sans-serif}
+#solo small{font-size:13px}
 #sheet{position:absolute;inset:calc(64px + var(--sat)) 0 0;z-index:5;margin:auto;max-width:560px;overflow-y:auto;touch-action:pan-y;padding:12px 14px calc(16px + var(--sab));border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
 #sheet[hidden],#sheet>div[hidden]{display:none}
 #sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -430,6 +509,8 @@ try {
   const load = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
   const calmMotion = matchMedia('(prefers-reduced-motion:reduce)').matches; let hold = 0, quake = 0, zoom = 1;
   let world = 0, worldAt = 0, bossAt = 0, beaten = false, won = 0, arena = null, gone = null, lostTo = '';
+  // World the next run starts from, picked on the map
+  let from = 0;
   let best = +load('nahal-best', 0) || 0, state = 'aim', streak = 0, cur, target, power = 0, F = null, rec = 1, overAt = 0, yaw = 0, time = 0, ammo = G.stars, kills = 0, buffered = false, S = null, shot = null, burnt = false;
   // Wallet: only growing numbers are stored, so merging two devices never loses a purchase. Coins = earned - price of what is owned.
   const SHOP = { suit: SUITS, sword: SWORDS, star: STARS }, item = (t, id) => SHOP[t].find(x => x.id === id), has = (t, id) => { const x = item(t, id); return !!x && (!x.price || bank.owned.includes(t + ':' + id)); };
@@ -500,7 +581,7 @@ try {
   let seen = 0, wasHot = false, unthrow = 0;
   const arms = () => {
     $('lang').hidden = $('panel').hidden || $('panel').dataset.view !== 'home';
-    const inMenu = !$('sheet').hidden || !$('panel').hidden && $('panel').dataset.view !== 'result', bare = inMenu || state === 'shop';
+    main.classList.toggle('menu', !$('panel').hidden && $('panel').dataset.view !== 'result'); const inMenu = !$('sheet').hidden || !$('panel').hidden && $('panel').dataset.view !== 'result', bare = inMenu || state === 'shop';
     $('score').style.visibility = $('lvl').style.visibility = bare ? 'hidden' : ''; $('mute').style.visibility = state === 'shop' ? 'hidden' : ''; $('ammo').textContent = ammo; const racing = race.on; main.classList.toggle('race', racing); $('trap').hidden = !racing; $('vs').hidden = !racing || !$('panel').hidden;
     if (racing) { $('vs-me').style.left = Math.min(1, cur.i / race.goal) * 100 + '%'; $('vs-bot').style.left = Math.min(1, race.bot.s.i / race.goal) * 100 + '%'; } $('arms').hidden = !$('panel').hidden || state === 'shop';
     $('sword').setAttribute('aria-disabled', !(canStrike() || state === 'duel' || state === 'fly' && F.hit && !!alive(target) && !buffered)); $('star').setAttribute('aria-disabled', !(state === 'aim' && !shot && ammo > 0 && (racing ? race.canStar() : foeAhead())));
@@ -539,9 +620,9 @@ try {
   const reset = () => {
     foes.forEach(free); for (const b of balls) { b.f = 1; b.g.visible = b.r.visible = false; } dragonAt = G.firstDragon; drakeAt = G.firstDrake; ammo = G.stars + (starDef.extra || 0); throws = 0; kills = 0; trail.visible = false; for (const f of flyers) { f.t = 1; f.m.visible = false; } buffered = burnt = false; S = shot = null; star.visible = claw.visible = false; hold = quake = 0;
     while (stones.length) { drop(stones.pop()); }
-    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); enter(0, true); shield = false; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
+    score = streak = top = slow = row = rowZ = face = won = 0; if (arena) arena.root.visible = false; if (gone) gone.root.visible = false; arena = gone = null; bossRock.visible = false; hush(); enter(race.on ? 0 : from, true); shield = false; drag = aim = target = null; juice = Math.floor(suitDef.power.cd / 2); $('score').textContent = 0; $('lvl').textContent = T('שלב {n}', { n: 1 }); cur = addStone(0, 0, 0.95, 0); last = [cur]; if (race.on) dragonAt = drakeAt = Infinity; while (row < G.ahead) nextRow();
     for (const s of stones) s.born = 1;
-    for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w <= 0; }
+    for (const o of deco) { o.position.z = o.userData.z0; o.visible = o.userData.w < 0 || o.userData.w === world; }
     N.position.set(0, TOP, 0); N.visible = true; mixer.stopAllAction(); idle.reset().play(); state = 'aim'; rec = 1; goal(); eye.copy(look);
     unthrow = 0; $('again').textContent = T(race.on ? 'מרוץ חוזר' : 'עוד פעם');
     if (race.on) { race.start(); track(); $('lvl').textContent = T('מרוץ מול בוט'); } else race.stop();
@@ -591,8 +672,9 @@ try {
   let melt = 0;
   const dress = now => { const w = WORLDS[world], L = { ...LOOK[CLANS[clanAt].id], ...w }; for (const t of TINT) { const v = t.i === undefined ? L[t.k] : L[t.k][t.i]; if (v) { t.to.set(v); if (now) t.c.copy(t.to); } } for (const m of tones) m.metalness = w.metal || 0; melt = now ? 0 : 1.6; document.documentElement.style.setProperty('--deep', L.deep); };
   const enter = (w, now) => {
-    world = w; if (w + 1 > bank.stats.worlds) count('worlds', w + 1 - bank.stats.worlds); worldAt = score + G.worldEvery; bossAt = score + Math.round(rnd(G.bossFrom, G.bossTo)); beaten = false; dress(now); if (now) return;
-    if (w && !deco.some(o => o.userData.w === w)) { const k = scenery(WORLDS[w].id); for (let i = 0; i < 16; i++) { const o = k[(i >> 1) % 8 ^ (i & 1 ? 3 : 0)](i); o.position.set((i % 2 ? 1 : -1) * (4.05 + i * 53 % 10 / 10), 0.33, 0); o.rotation.y = i * 0.7 % 0.9 - 0.4; o.userData = { w, z0: 0 }; o.visible = false; plant(o); deco.push(o); } }
+    world = w; if (w + 1 > bank.stats.worlds) count('worlds', w + 1 - bank.stats.worlds); worldAt = score + G.worldEvery; bossAt = score + Math.round(rnd(G.bossFrom, G.bossTo)); beaten = false; dress(now);
+    if (w && !deco.some(o => o.userData.w === w)) { const k = scenery(WORLDS[w].id); for (let i = 0; i < 16; i++) { const o = k[(i >> 1) % 8 ^ (i & 1 ? 3 : 0)](i); o.position.set((i % 2 ? 1 : -1) * (4.05 + i * 53 % 10 / 10), 0.33, 0); o.rotation.y = i * 0.7 % 0.9 - 0.4; o.userData = { w, z0: i * 2 - 8 }; o.visible = false; plant(o); deco.push(o); } }
+    if (now) return;
     const z = N.position.z + 9; let i = 0; for (const o of deco) if (o.userData.w >= 0) { if (o.userData.w === w) { o.visible = true; o.position.z = z + i++ * SPAN / 16; } else if (o.position.z > z - 1) o.visible = false; }
     pop(WORLDS[w].name); [294, 392, 494, 587].forEach((f, k) => tone(f, f, 0.4, 0.07, 'triangle', k * 0.1));
   };
@@ -617,7 +699,7 @@ try {
   const hurtBoss = n => {
     if (!fighting()) return; const p = arena.root.position; arena.hp -= n; arena.hurt = 0.25; hold = 0.06; quake = 0.2; puff(p.x, 1.6, p.z, 14, ['#fff', ...arena.w.bolt], 3); tone(700, 90, 0.25, 0.2, 'square');
     if (arena.hp > 0) return pop('\u200e-' + n);
-    const k = arena, last5 = arena.ring; hush(); gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; count('bosses'); bossRock.visible = false; quake = 0.5;
+    const k = arena, last5 = arena.ring; hush(); gone = { root: k.root, b: k.b, v: new THREE.Vector3(rnd(-1, 1), 8, 4.5) }; arena = null; beaten = true; won++; bank.stats.beaten = Math.max(bank.stats.beaten, world + 1); count('bosses'); bossRock.visible = false; quake = 0.5;
     const c = addStone(0, k.Z, 1.3, ++row); c.born = 1; c.coin = 0; c.c.visible = false; c.drift = 0; c.sinks = false; last = [c]; rowZ = k.Z + 0.5; for (const s of last5) s.arena = false;
     puff(p.x, 1.6, p.z, 30, ['#fff', '#ffe14a', ...k.w.bolt], 5); add(G.bossPts); collect(G.bossCoins, p.x, 1.8, p.z); ammo = Math.max(ammo, G.starsMax); store(true); while (row < cur.i + G.ahead) nextRow();
     pop(T('הבוס הובס!') + ' \u200e+' + G.bossPts); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.1));
@@ -772,9 +854,18 @@ try {
   const shutShop = () => { showG.clear(); $('shop').hidden = true; wear(); home(); yaw = 0; };
   // Menu screens
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
-  const greet = () => bank.name ? T('שלום, {name}!', { name: bank.name }) : T('ברוך הבא, נינג׳ה!');
-  const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = greet(); view('home'); $('panel').hidden = false; };
-  const modes = () => { $('ttl').textContent = T('בחר מצב משחק'); $('txt').textContent = ''; $('solo-best').textContent = T('כמה רחוק תגיע? השיא שלך: {best}', { best }); $('race-best').textContent = T('ראשונים לאבן ה-30. ניצחונות: {n}', { n: bank.stats.wins }); view('modes'); };
+  const home = () => { $('pop').classList.remove('on'); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = T('נינג׳ה על הנחל'); front(); view('home'); $('panel').hidden = false; };
+  // The menu shows the ninja in the outfit it is wearing
+  const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
+  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('ניצחונות: {n}', { n: bank.stats.wins }); $('ach-best').textContent = `${bank.done.length}/${ACHIEVEMENTS.length}`; $('txt').textContent = ''; };
+  // Boss and starting stone of each world, in percent of the map picture
+  const STOPS = [[40, 75, 57.5, 79.8], [60.4, 59.8, 42.2, 64.6], [40.8, 44.5, 56.9, 49.3], [60, 29.2, 42.5, 34], [40.8, 13.9, 56.9, 18.7]], opened = () => Math.max(1, bank.stats.worlds), conquered = () => Math.max(bank.stats.beaten, bank.stats.worlds - 1);
+  const mapped = () => {
+    $('stops').innerHTML = WORLDS.map((w, i) => { const open = i < opened(), won = i < conquered(), [bx, by] = STOPS[i], y = i === 4 ? 0 : 70.8 - i * 15.25, h = i === 4 ? 25.05 : i ? 15.25 : 29.2; return `<button id="w-${w.id}" data-w="${i}" class="${won ? 'won' : ''}" aria-pressed="${i === from}" aria-disabled="${!open}" style="top:${y}%;height:${h}%"><span style="top:${(by - 2.6 - y) / h * 100}%;${bx > 50 ? 'left:2.5%;text-align:left' : 'right:2.5%;text-align:right'}">${w.name}<small>${!open ? T('נעול') : won ? '✓ ' + T('הבוס הובס') : T('הבוס: {boss}', { boss: w.boss })}</small></span></button>`; }).join('');
+    $('token').src = `menu/tok-${portrait()}.webp`; $('token').style.left = STOPS[from][2] + '%'; $('token').style.top = STOPS[from][3] + '%';
+  };
+  const modes = () => { from = Math.min(from, opened() - 1); $('ttl').textContent = T('המסע בנחל'); $('txt').textContent = ''; $('solo-best').textContent = T('השיא שלך: {best}', { best }); mapped(); view('modes'); const t = $('trip'); t.scrollTop = $('land').clientHeight * STOPS[from][3] / 100 - t.clientHeight * 0.66; };
+  $('stops').onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; from = +b.dataset.w; mapped(); $('w-' + WORLDS[from].id).focus({ preventScroll: true }); };
   const start = versus => { wake(); race.on = versus; again(); };
   const profile = () => {
     if (!thumbs) { snap(); wear(); } $('face').src = thumbs['suit:' + using('suit').id];
@@ -786,10 +877,10 @@ try {
     $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'הישגים');
     if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); }
   };
-  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = T('נינג׳ה על הנחל'); $('txt').textContent = greet(); view('home'); };
+  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = T('נינג׳ה על הנחל'); front(); view('home'); };
   $('solo').onclick = () => start(false); $('versus').onclick = () => start(true); $('menu').onclick = home;
   $('achieve').onclick = () => sheet('achieve'); $('profile').onclick = () => sheet('profile');
-  $('sheet-shut').onclick = () => { $('sheet').hidden = true; $('panel').hidden = false; $('txt').textContent = greet(); };
+  $('sheet-shut').onclick = () => { $('sheet').hidden = true; $('panel').hidden = false; front(); };
   $('pname-in').onchange = e => { bank.name = e.target.value.trim().slice(0, 16); store(true); };
   $('pname-in').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   const middle = id => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
@@ -799,7 +890,7 @@ try {
     bank[tab] = pick; picked = true; achieve(); store(true); wear(); goods();
     const [bx, by, r] = middle('buy'); buzz(30); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
-  $('open').onclick = openShop; $('shut').onclick = shutShop; $('buy').onclick = buy;
+  $('open').onclick = $('open2').onclick = openShop; $('shut').onclick = shutShop; $('buy').onclick = buy;
   $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
   $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); const [, y, r] = middle('g-' + id); manga.puff(r.right - 8, r.top + 8, 14); manga.ticks(r.left + 10, r.top + 4); } };
 
@@ -823,7 +914,7 @@ try {
   const size = () => { const w = main.clientWidth, h = main.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const ro = new ResizeObserver(size); ro.observe(main); size();
   clan(Math.min(3, Math.max(0, +load('nahal-clan', 0) || 0))); reset();
-  $('txt').textContent = greet(); view('home'); achieve();
+  front(); view('home'); achieve();
   store(false); kept();
   // Bring in what this viewer saved on other devices; the game is playable meanwhile
   (async () => {
@@ -831,12 +922,12 @@ try {
       const [db, user] = await Promise.all([self.claude?.use?.('db'), self.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
       const d = db.doc('data/users/' + id + '/nahal'), s = await d.get(); if (s.metadata?.fromCache) return;
       if (s.exists) { const c = clean(s.data()); bank.earned = Math.max(bank.earned, c.earned); best = bank.best = Math.max(best, bank.best, c.best); bank.owned = [...new Set([...bank.owned, ...c.owned])]; for (const k of STATS) bank.stats[k] = Math.max(bank.stats[k], c.stats[k]); bank.done = cleanDone([...bank.done, ...c.done]); bank.name ||= c.name; if (!picked) for (const t of ['suit', 'sword', 'star']) if (has(t, c[t])) bank[t] = c[t]; if (state !== 'shop') { wear(); if (!$('panel').hidden) ammo = G.stars + (starDef.extra || 0); } else goods(); }
-      doc = d; store(dirty); kept(); achieve();
+      doc = d; store(dirty); kept(); achieve(); if (!$('panel').hidden && $('panel').dataset.view === 'home') front();
     } catch (e) { console.warn(e); }
   })();
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
-  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if (sideways.matches) return; step(dt); renderer.render(scene, cam); });
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') renderer.render(scene, cam); });
 self.game = { race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return balls.map(b => b.f); } };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>
