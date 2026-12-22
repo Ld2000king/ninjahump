@@ -1,6 +1,6 @@
 // Keeps the game playable offline. Our own files come from the network first, so updates show up right away;
 // the pinned library never changes, so they come from the cache first.
-const CACHE = 'ninja-v1';
+const CACHE = 'ninja-v2';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'ninja.js', 'dragon.js', 'gear.js', 'worlds.js', 'race.js',
