@@ -116,5 +116,5 @@ export function buildBoss(id) {
   for (const a of [hit, cast]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } hit.timeScale = 1.5; cast.timeScale = 1.5; rest.play(); m.addEventListener('finished', () => { hit.stop(); cast.stop(); rest.reset().play(); });
   const play = a => { rest.stop(); hit.stop(); cast.stop(); a.reset().play(); a.time = 0.1; };
   D.root.name = 'Boss_' + id; D.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  return { root: D.root, m, swing: () => play(hit), cast: () => play(cast), pose: (t, tired) => { tick.forEach(f => f(t)); daze.visible = tired; daze.rotation.y = t * 4; } };
+  return { root: D.root, clips: D.clips, m, swing: () => play(hit), cast: () => play(cast), pose: (t, tired) => { tick.forEach(f => f(t)); daze.visible = tired; daze.rotation.y = t * 4; } };
 }

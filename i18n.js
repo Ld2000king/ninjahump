@@ -46,6 +46,10 @@ const EN = {
   'פרעה': 'Pharaoh', 'ברכת פרעה': 'Pharaoh’s blessing', 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה': 'The next chest is always good. Against a boss or the bot it blocks a hit', 'כיסוי ראש מפוספס וצווארון זהב': 'A striped headdress and a gold collar',
   // Enemies
   'נינג׳ה דרקון': 'Dragon Ninja', 'דרקון האש': 'Fire Dragon', 'כדור אש': 'Fireball', 'נינג׳ה רובוט': 'Robot Ninja', 'פטרודקטיל מכני': 'Robot Pterodactyl', 'כדור פלזמה': 'Plasma ball', 'נינג׳ה יטי': 'Yeti Ninja', 'ממותת הקרח': 'Ice Mammoth', 'כדור שלג': 'Snowball', 'נינג׳ה שד': 'Demon Ninja', 'צב הר געש': 'Volcano Tortoise', 'כדור לבה': 'Lava ball', 'נינג׳ה תן': 'Jackal Ninja', 'עקרב ענק': 'Giant Scorpion', 'כדור ארס': 'Venom ball',
+  // Race stages
+  'קל': 'Easy', 'רגיל': 'Normal', 'קשה': 'Hard', 'רמת קושי': 'Difficulty', 'מסע המרוצים': 'The race trail', 'מפת השלבים': 'Stage map', 'למרוץ': 'Race!', 'שלב {n} מתוך {all}': 'Stage {n} of {all}', 'יריב בחליפה אקראית. ראשונים לאבן {n}': 'A rival in a random outfit. First to stone {n}',
+  'ניצחת בשלב {n}!': 'Stage {n} won!', 'ניצחת את כל המסלול!': 'You beat the whole trail!', '{name} הגיע ראשון': '{name} got there first', 'לשלב הבא': 'Next stage', 'התחמק!': 'Dodged!',
+  'קופץ לפעמים שתי שורות בבת אחת': 'Sometimes leaps two rows at once', 'יורה על האבן שלך וגם על הבאה': 'Fires at your stone and the next one too', 'משאיר מלכודת על כל אבן שהוא עוזב': 'Leaves a trap on every stone behind it', 'זורק כוכבים כמעט בלי הפסקה': 'Throws stars almost without a break', 'מתחמק כמעט מכל דבר': 'Dodges almost everything',
   // Race
   'הבועה חסמה!': 'The bubble blocked it!', 'למים!': 'Splash!', 'מלכודת!': 'Trap set!', 'היריב נתקע במלכודת!': 'Your rival is stuck in your trap!', 'נתקעת במלכודת!': 'You are stuck in a trap!', 'קדימה!': 'Go!', 'נפגעת!': 'You were hit!',
   // Shop
