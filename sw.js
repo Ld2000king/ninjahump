@@ -1,0 +1,22 @@
+// Keeps the game playable offline. Our own files come from the network first, so updates show up right away;
+// the pinned library never changes, so they come from the cache first.
+const CACHE = 'ninja-v1';
+const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+const FILES = [
+  './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'ninja.js', 'dragon.js', 'gear.js', 'worlds.js', 'race.js',
+  'fonts/dela-ja.woff2', 'fonts/dela-latin-ext.woff2', 'fonts/dela-latin.woff2', 'fonts/fonts.css', 'fonts/rubik-hebrew-italic.woff2', 'fonts/rubik-hebrew.woff2', 'fonts/rubik-latin-ext-italic.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/rubik-latin-italic.woff2', 'fonts/rubik-latin.woff2',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'one-promise/index.html', 'one-promise/BebasNeue.ttf', 'one-promise/DMSans.ttf', ...Array.from({ length: 10 }, (_, i) => `one-promise/${String(i + 1).padStart(2, '0')}.webp`),
+  CDN + 'build/three.module.js', CDN + 'examples/jsm/utils/BufferGeometryUtils.js', CDN + 'examples/jsm/geometries/RoundedBoxGeometry.js'
+];
+
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ninja-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+
+const keep = async (req, res) => { if (res.ok) (await caches.open(CACHE)).put(req, res.clone()); return res; };
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  if (url.origin === location.origin) e.respondWith(fetch(req).then(r => keep(req, r)).catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error()));
+  else if (url.hostname === 'cdn.jsdelivr.net') e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => keep(req, r))));
+});

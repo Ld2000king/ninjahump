@@ -17,6 +17,7 @@ const EN = {
   'לבש': 'Wear', 'צייד': 'Equip', 'בשימוש': 'In use', 'שלך': 'Owned', '{name}: {note}. נטענת ב־{cd} קפיצות.': '{name}: {note}. Charges in {cd} jumps.', 'חסרים לך {n} מטבעות': 'You need {n} more coins', 'קנה ב־{n} מטבעות': 'Buy for {n} coins',
   'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ.': 'Swipe toward a stone and release to jump.', 'החלק אצבע לעבר האבן שבחרת ושחרר כדי לקפוץ. אל תתעכב: האבנים שוקעות!': 'Swipe toward a stone and release to jump. Don’t linger: stones sink!', 'השיא שלך: {best}': 'Your best: {best}',
   'המשחק לא נטען. נסה לרענן את הדף.': 'The game did not load. Try refreshing the page.',
+  'סובב את הטלפון לאורך': 'Turn your phone upright', 'התקנה למסך הבית': 'Add to home screen', 'להתקנה: לחץ על כפתור השיתוף של הדפדפן ואז ״הוסף למסך הבית״.': 'To install: tap your browser’s share button, then “Add to Home Screen”.',
   // Race
   'הבועה חסמה!': 'The bubble blocked it!', 'למים!': 'Splash!', 'מלכודת!': 'Trap set!', 'היריב נתקע במלכודת!': 'Your rival is stuck in your trap!', 'נתקעת במלכודת!': 'You are stuck in a trap!', 'קדימה!': 'Go!', 'נפגעת!': 'You were hit!',
   // Shop

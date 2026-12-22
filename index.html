@@ -2,8 +2,16 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>נינג׳ה על הנחל</title>
 <meta name="claude:search" content="A 3D ninja game in Hebrew. Swipe to choose a river pebble and release to leap to it without falling in the water. Horned dragon ninjas guard some stones and must be beaten with a sword slash or a thrown shuriken, while big fire dragons spit fireballs at anyone nearby. Coins buy ninja outfits with special powers, blades and throwing weapons in a shop with a live 3D preview. It gets harder as the score climbs, and the river runs through five worlds, each ending in a boss ninja fight. A stone hopping, swipe-to-jump arcade game.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:ital,wght@0,500;0,700;1,900&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#123f52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="נינג׳ה">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +61,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 </style>
-<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false">צליל פועל</button><button id="lang">English</button></div></div>
+<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false" aria-label="צליל פועל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15 8.5q3 3.500 0 7M17.500 6q5 6 0 12"/><path class="off" d="M15 9l6 6M21 9l-6 6"/></svg></button><button id="lang">EN</button></div></div>
 <div id="vs" hidden aria-label="התקדמות במרוץ"><i id="vs-bot">בוט</i><i id="vs-me">את/ה</i></div><div id="slow"></div><div id="ouch"></div><div id="boss" hidden><b id="bname"></b><div><span id="bhp"></span></div></div><div id="react" hidden><span></span></div><p id="pop"></p><p id="tip" role="status"></p>
 <style>
 #tip{position:absolute;inset:112px 16px auto;margin:0 auto;width:fit-content;max-width:330px;padding:8px 14px;border-radius:12px;background:#000a;text-align:center;pointer-events:none;z-index:2}
@@ -97,7 +105,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button><button id="versus">תחרות נגד בוט</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
+<section id="panel"><h1 id="ttl">נינג׳ה על הנחל</h1><p id="txt" role="status">טוען…</p><div id="row"><button id="again" hidden>עוד פעם</button><button id="storyReplay" hidden>קומיקס</button><button id="open">חנות</button><button id="versus">תחרות נגד בוט</button><button id="install" hidden>התקנה למסך הבית</button></div><div id="clans" role="group" aria-label="צבעי שבט"></div></section>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -160,12 +168,37 @@ h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;h
 <section id="shop" aria-label="חנות" hidden><div id="shophead"><i aria-hidden="true">忍具屋</i><b>חנות</b></div><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
 </main>
 <style>
+/* Phones: keep clear of the notch and home bar, no pull-to-refresh or double-tap zoom */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html,body{overscroll-behavior:none;position:fixed;inset:0;width:100%}
+button{touch-action:manipulation}
+#hud{top:calc(10px + var(--sat));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+#side{display:flex;flex-direction:row-reverse;gap:8px;align-items:center}
+#hud #mute,#hud #lang{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:14px}
+#hud #lang[hidden]{display:none}
+#mute svg{width:24px;height:24px;fill:currentColor}
+#mute path.on,#mute path.off{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#mute .off,#mute[aria-pressed=true] .on{display:none}
+#mute[aria-pressed=true] .off{display:inline}
+#boss{top:calc(62px + var(--sat))}
+.fight #tip{top:calc(150px + var(--sat))}
+#react{top:calc(176px + var(--sat))}
+#tip{top:calc(112px + var(--sat))}
+#vs{top:calc(118px + var(--sat))}
+.race #tip{top:calc(156px + var(--sat))}
+#panel{padding-bottom:calc(20px + var(--sab));max-height:100%}
+#turn{display:none}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#turn{display:grid;place-content:center;justify-items:center;gap:14px;position:fixed;inset:0;z-index:10001;background:#123f52;color:#fff;font:italic 900 24px/1.3 'Dela Gothic One',Rubik,sans-serif;text-align:center;padding:24px}#turn i{width:54px;height:92px;border:4px solid #fff;border-radius:12px;animation:turn 1.8s ease-in-out infinite}}
+@keyframes turn{0%,20%{rotate:-90deg}60%,100%{rotate:0deg}}
+#row #install{flex-basis:100%;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88;font-size:16px;min-height:44px}
+#row #install[hidden]{display:none}
 #story { margin:0; padding:0; border:0; max-width:none; max-height:none; width:100%; height:100%; background:#110f19; color:#fff1cd }
 #story[open] { display:flex; flex-direction:column; padding-top:env(safe-area-inset-top,0px) }
 #story::backdrop { background:#110f19 }
 #story button { align-self:flex-start; margin-inline:12px; min-height:44px; padding:0 16px; background:none; color:#ffd06f; font:inherit; border:0; cursor:pointer }
 #story iframe { width:100%; min-height:0; flex:1; border:0 }
 </style>
+<div id="turn" role="alert"><i aria-hidden="true"></i><span>סובב את הטלפון לאורך</span></div>
 <dialog id="story" aria-label="קומיקס פתיחה">
   <button type="button" id="storySkip">דילוג</button>
   <iframe title="The Golden Crane — One Promise"></iframe>
@@ -198,8 +231,10 @@ h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;h
 const $ = i => document.getElementById(i);
 try {
   const { T, lang, toggleLang, translateData, translatePage } = await import('./i18n.js');
-  translatePage(); $('lang').textContent = lang === 'en' ? 'עברית' : 'English'; $('lang').onclick = toggleLang;
+  translatePage(); $('lang').textContent = lang === 'en' ? 'עב' : 'EN'; $('lang').setAttribute('aria-label', lang === 'en' ? 'עברית' : 'English'); $('lang').onclick = toggleLang;
   const manga = await import('./manga.js');
+  const { setupPwa, buzz } = await import('./pwa.js');
+  setupPwa({ T, button: $('install'), message: $('txt') });
   const THREE = await import('three');
   const { buildNinja, CLANS } = await import('./ninja.js');
   const { buildDragon, buildDrake, BREEDS } = await import('./dragon.js');
@@ -343,7 +378,7 @@ try {
   let ac, muted = false;
   const tone = (f, g, t = 0.15, v = 0.12, type = 'sine', at = 0) => { if (muted || !ac) return; const o = ac.createOscillator(), a = ac.createGain(), s = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, s); o.frequency.exponentialRampToValueAtTime(g, s + t); a.gain.setValueAtTime(v, s); a.gain.exponentialRampToValueAtTime(0.001, s + t); o.connect(a).connect(ac.destination); o.start(s); o.stop(s + t); };
   const wake = () => { try { ac ??= new (self.AudioContext || self.webkitAudioContext)(); ac.resume(); } catch { } };
-  $('mute').onclick = () => { muted = !muted; $('mute').textContent = T(muted ? 'צליל כבוי' : 'צליל פועל'); $('mute').setAttribute('aria-pressed', muted); };
+  $('mute').onclick = () => { muted = !muted; $('mute').setAttribute('aria-label', T(muted ? 'צליל כבוי' : 'צליל פועל')); $('mute').setAttribute('aria-pressed', muted); };
 
   // Game state
   const load = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
@@ -475,7 +510,7 @@ try {
   const land = () => {
     cur = target; target.held = false; cur.dip = 1; target = null; const adv = Math.max(0, cur.i - top), perfect = !F.auto && adv > 0 && F.off < G.perfect; top = Math.max(top, cur.i); if (race.on) score = top; if (perfect) streak++; else if (!F.auto) streak = 0; const pts = adv + (perfect ? Math.min(streak, 3) : 0); juice++; if (F.kind === 'dash') puff(cur.x, 1, cur.z, 14, ['#2b1c4d', '#7a3cf0', '#fff'], 2);
     if (race.on) track(); else add(pts); ripple(cur.x, cur.z, cur.r); if (cur.coin && (cur.sure || F.off < G.coinReach)) { collect(cur.coin, cur.x, TOP + 0.4, cur.z); cur.coin = 0; cur.c.visible = false; }
-    if (perfect) { pop(race.on ? T('מושלם!') : T('מושלם!') + ' \u200e+' + pts); [0, 1, 2].forEach(i => tone(520 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 530 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 0.22, 0.08, 'sine', i * 0.05)); splash(cur.x, cur.z, 12, 2.6); } else tone(190, 90, 0.12, 0.16, 'triangle');
+    if (perfect) { buzz(15); pop(race.on ? T('מושלם!') : T('מושלם!') + ' \u200e+' + pts); [0, 1, 2].forEach(i => tone(520 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 530 * (1 + streak * 0.08) * [1, 1.25, 1.5][i], 0.22, 0.08, 'sine', i * 0.05)); splash(cur.x, cur.z, 12, 2.6); } else tone(190, 90, 0.12, 0.16, 'triangle');
     state = 'aim'; rec = 0; face = 0; journey();
     if (alive(cur)) { state = 'duel'; face = Math.atan2(cur.e.ax, cur.e.az); S = { t: 0, T: quick(G.duel) + (using('sword').time || 0) }; if (buffered) slash(); }
     if (cur.arena && arena && !arena.on) startFight();
@@ -488,7 +523,7 @@ try {
   };
   const again = () => { $('pop').classList.remove('on'); reset(); $('panel').hidden = true; };
   const finishRace = win => {
-    cancel(); state = 'over'; overAt = time; marker.visible = false; const n = win ? R.winCoins : R.loseCoins; collect(n, N.position.x, N.position.y + 1, N.position.z); store(true);
+    buzz(win ? [40, 60, 40, 60, 120] : 120); cancel(); state = 'over'; overAt = time; marker.visible = false; const n = win ? R.winCoins : R.loseCoins; collect(n, N.position.x, N.position.y + 1, N.position.z); store(true);
     $('ttl').textContent = T(win ? 'ניצחת במרוץ!' : 'הבוט הגיע ראשון'); $('txt').textContent = T(win ? 'הגעת ראשונים לשער. קיבלת {n} מטבעות.' : 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.', { n, top, goal: race.goal }); $('again').hidden = false; $('panel').hidden = false;
     (win ? [523, 659, 784, 1047] : [392, 330, 262]).forEach((f, i) => tone(f, f, 0.3, 0.1, 'triangle', i * 0.12));
   };
@@ -563,7 +598,7 @@ try {
   const canStrike = () => state === 'aim' && fighting() && arena.mode === 'open' && !shot;
   // Any blow throws the ninja: a short freeze on impact, then a spinning arc into the river
   const knock = (dx, dz, why) => {
-    burnt = why; if (arena) lostTo = arena.w.boss; hold = 0.1; quake = 0.35; $('ouch').classList.remove('on'); void $('ouch').offsetWidth; $('ouch').classList.add('on');
+    buzz(90); burnt = why; if (arena) lostTo = arena.w.boss; hold = 0.1; quake = 0.35; $('ouch').classList.remove('on'); void $('ouch').offsetWidth; $('ouch').classList.add('on');
     puff(N.position.x, 1.1, N.position.z, 12, ['#ffffff', '#ffe14a', '#ff5a1f'], 3.2); tone(180, 40, 0.3, 0.32, 'square'); tone(900, 120, 0.18, 0.14, 'sawtooth'); trail.visible = false;
     fall(); if (state !== 'fall') return; const l = Math.hypot(dx, dz) || 1; blend(jump, 0.05); jump.paused = true; jump.time = 0.83;
     F.vx = dx / l * 3.3 || 0.01; F.vz = dz / l * 3.3; F.base = N.position.clone(); F.turn = 0;
@@ -686,7 +721,7 @@ try {
     const x = item(tab, pick); if (using(tab).id === pick) return; wake();
     if (!has(tab, pick)) { if (coins() < x.price) { const [bx, by, r] = middle('buy'); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); return tone(200, 140, 0.18, 0.12, 'square'); } bank.owned.push(tab + ':' + pick); [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 0.1, 'triangle', i * 0.08)); puff(0, 1.2, 0.3, 20, ['#ffc62e', '#fff', '#ff5a3c'], 3.2); }
     bank[tab] = pick; picked = true; store(true); wear(); goods();
-    const [bx, by, r] = middle('buy'); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
+    const [bx, by, r] = middle('buy'); buzz(30); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
   $('open').onclick = openShop; $('versus').onclick = () => { wake(); $('pop').classList.remove('on'); if (race.on) { race.on = false; shutShop(); } else { race.on = true; again(); } }; $('shut').onclick = shutShop; $('buy').onclick = buy;
   $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; tryOn(using(t).id); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
@@ -724,7 +759,8 @@ try {
     } catch (e) { console.warn(e); }
   })();
   const clock = new THREE.Clock();
-  renderer.setAnimationLoop(() => { step(Math.min(clock.getDelta(), 0.05)); renderer.render(scene, cam); });
+  const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if (sideways.matches) return; step(dt); renderer.render(scene, cam); });
 self.game = { race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: () => renderer.render(scene, cam), dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return balls.map(b => b.f); } };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>
