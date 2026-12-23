@@ -448,9 +448,9 @@ button{touch-action:manipulation}
 #story iframe { width:100%; min-height:0; flex:1; border:0 }
 </style>
 <div id="turn" role="alert"><i aria-hidden="true"></i><span>סובב את הטלפון לאורך</span></div>
-<dialog id="story" aria-label="קומיקס פתיחה">
+<dialog id="story" aria-label="Riverblade Comics">
   <button type="button" id="storySkip">דילוג</button>
-  <iframe title="The Golden Crane — One Promise"></iframe>
+  <iframe title="Riverblade — Two Beats"></iframe>
 </dialog>
 <script>
 (() => {
@@ -458,21 +458,37 @@ button{touch-action:manipulation}
   if (!story.showModal) return;
   const frame = story.querySelector('iframe');
   const replay = document.getElementById('storyReplay');
-  const seen = 'ninjahump.onePromise.seen';
-  function showStory() {
-    frame.src = './one-promise/index.html';
+  const seen = 'riverblade.series1.intro', key = 'riverblade.series1.earned';
+  const read = (k, fallback) => { try { return localStorage.getItem(k) || fallback; } catch { return fallback; } };
+  const write = (k, v) => { try { localStorage.setItem(k,v); } catch {} };
+  const lang = read('ninjahump.lang','he') === 'en' ? 'en' : 'he';
+  const earned = new Set([0]);
+  try { for (const i of JSON.parse(read(key,'[]'))) if (Number.isInteger(i) && i>=1 && i<=10) earned.add(i); } catch {}
+  const label = () => { replay.querySelector('b').textContent = (lang==='he' ? 'אוסף הקומיקס' : 'Comics') + ' · ' + (earned.size-1) + '/10'; };
+  let intro = false;
+  function showStory(chapter) {
+    intro = chapter===0;
+    frame.src = './one-promise/index.html?chapter='+chapter+'&lang='+lang+'&unlocked='+[...earned].join(',');
     story.showModal();
+    document.getElementById('storySkip').textContent = lang==='he' ? 'סגירה' : 'Close';
   }
-  replay.hidden = false;
-  replay.onclick = showStory;
+  replay.hidden = false; label();
+  replay.onclick = () => showStory('collection');
+  window.collectEpisode = chapter => {
+    if (earned.has(chapter)) return;
+    earned.add(chapter); write(key,JSON.stringify([...earned])); label();
+    showStory(chapter);
+  };
+  addEventListener('message', event => {
+    if (event.origin===location.origin && event.source===frame.contentWindow && event.data==='riverblade:close') story.close();
+  });
   document.getElementById('storySkip').onclick = () => story.close();
   story.onclose = () => {
     frame.removeAttribute('src');
-    try { localStorage.setItem(seen, '1'); } catch {}
+    if (intro) write(seen,'1');
   };
   for (const type of ['keydown','keyup']) story.addEventListener(type, e => e.stopPropagation());
-  try { if (localStorage.getItem(seen)) return; } catch {}
-  showStory();
+  if (!read(seen,'')) showStory(0);
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -936,7 +952,7 @@ try {
     if (perfect) { buzz(15); pop(race.on ? T('מושלם!') : T('מושלם!') + ' \u200e+' + pts); sfx('perfect', streak); splash(cur.x, cur.z, 12, 2.6); } else sfx('land');
     state = 'aim'; rec = 0; face = 0; journey(); skid = null;
     if (cur.ice && !race.on) { const dx = F.x - F.x0, dz = F.z - F.z0, l = Math.hypot(dx, dz) || 1; iceSeen++; job('ice', 1); if (setOn !== 'grip') { skid = { x: dx / l, z: dz / l, left: Math.min(RULES.skid, cur.r * 0.72) }; sfx('skid'); } }
-    if (lady?.s === cur && lady.root.visible) { lady.s = null; const q = lady.root.position; collect(G.rescue, q.x, 1.6, q.z); pop(T('הנסיכה ניצלה!') + ' \u200e+' + G.rescue); for (let k = 0; k < 4; k++) puff(q.x + rnd(-1.4, 1.4), 1.6 + k * 0.4, q.z + rnd(-0.6, 0.8), 12, ['#ff5a8a', '#ffb3cf', '#ffe14a', '#fff'], 4); store(true); sfx('princess'); }
+    if (lady?.s === cur && lady.root.visible) { lady.s = null; const q = lady.root.position; collect(G.rescue, q.x, 1.6, q.z); pop(T('הנסיכה ניצלה!') + ' \u200e+' + G.rescue); for (let k = 0; k < 4; k++) puff(q.x + rnd(-1.4, 1.4), 1.6 + k * 0.4, q.z + rnd(-0.6, 0.8), 12, ['#ff5a8a', '#ffb3cf', '#ffe14a', '#fff'], 4); store(true); sfx('princess'); if (!race.on) window.collectEpisode?.(10); }
     if (cur.vent) { ventSeen++; job('vent', 1); }
     if (!race.on) { job('reach', top); if (perfect) job('row', streak); }
     // The blast set: a perfect landing takes the nearest enemy with it
@@ -1049,6 +1065,7 @@ try {
     if (k.w.id === 'shadow') { if (!lady) { lady = buildPrincess(); lady.m = new THREE.AnimationMixer(lady.root); lady.m.clipAction(lady.clips.find(q => q.name === 'Idle')).play(); lady.root.scale.setScalar(0.92); scene.add(lady.root); } lady.root.position.set(0.55, TOP, k.Z + 0.35); lady.root.rotation.y = Math.PI + 0.35; lady.root.visible = true; lady.s = c; lady.mood?.('happy'); puff(0.55, 1.2, k.Z + 0.35, 24, ['#ff9ac4', '#fff', '#ffe14a'], 3); }
     puff(p.x, 1.6, p.z, 30, ['#fff', '#ffe14a', ...k.w.bolt], 5); add(G.bossPts); collect(G.bossCoins, p.x, 1.8, p.z); ammo = Math.max(ammo, G.starsMax); store(true); while (row < cur.i + G.ahead) nextRow();
     pop(T('הבוס הובס!') + ' \u200e+' + G.bossPts); sfx('beaten');
+    if (!race.on) window.collectEpisode?.(WORLDS.indexOf(k.w)+1);
   };
   const strike = (n, w) => { const p = arena.root.position, dx = N.position.x - p.x, dz = N.position.z - p.z, l = Math.hypot(dx, dz) || 1; S = { t: 0, n, w, x0: N.position.x, z0: N.position.z, x1: p.x + dx / l * 1.15, z1: p.z + dz / l * 1.15 }; state = 'strike'; rec = 1; face = Math.atan2(-dx, -dz); blend(jump, 0.05); jump.paused = true; sfx('dash'); };
   const bossTurn = (wdt, dt) => {
@@ -1448,10 +1465,10 @@ try {
     renderer.render(scene, cam);
   };
   // Start preloading enemies only after the async imports and game state initialization.
-  setInterval(() => { if (document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
+  setInterval(() => { if ($('story').open || document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
-  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; if (!paused) step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if ($('story').open) return; listen(); if (sideways.matches) return; if (!paused) step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
 self.game = { audio, guide, get gifts() { return { twin, moon, hunt, crust: arena?.ring.map(s => s.block || 0) }; }, wear: (t, id) => { if (!has(t, id)) bank.owned.push(t + ':' + id); bank[t] = id; wear(); }, raceAt: (s, t) => { stage = s; tier = t; start(true); },
     tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: drawFrame, dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
