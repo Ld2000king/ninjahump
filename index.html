@@ -125,7 +125,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
 <button id="play" class="cell"><i><img id="lead" alt=""></i><span class="burst"><svg viewBox="0 0 152 132" aria-hidden="true"><path d="M76 4L90 22L112 8L114 30L142 26L130 48L150 62L130 78L142 102L114 100L110 124L90 110L76 129L62 110L40 124L38 100L10 104L22 80L2 64L24 50L10 26L38 30L42 8L62 22Z"/></svg><b>שחק</b></span></button>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מירוץ נינג׳ות</b><small id="race-best"></small></span></button>
-<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b>חוזים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
+<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
 <button id="storyReplay" class="cell" hidden><i><img src="one-promise/05.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button>
 <button id="install" hidden>התקנה למסך הבית</button></div>
 <div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="4120"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
@@ -1361,7 +1361,7 @@ try {
   const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
-  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); $('ach-best').textContent = T('הישגים') + ` ${bank.done.length}/${ACHIEVEMENTS.length}`; $('txt').textContent = ''; };
+  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } $('txt').textContent = ''; };
   // Boss and starting stone of each world, in percent of the map picture
   // The map picture is LAND pixels high: the last world on top (634), then 390 for each world, and the first one to the bottom. A stop: the boss's stone and the small stone, in percent
   const LAND = 4120, END = WORLDS.length - 1, topOf = i => i === END ? 0 : 634 + (END - 1 - i) * 390, pc = v => v / LAND * 100, STOPS = WORLDS.map((w, i) => [i % 2 ? 60 : 40, pc(i === END ? 357 : topOf(i) + 118), i % 2 ? 42.4 : 57.5, pc(i === END ? 478 : topOf(i) + 240)]), opened = () => Math.min(WORLDS.length, Math.max(1, bank.stats.worlds, bank.stats.beaten + 1)), conquered = () => Math.max(bank.stats.beaten, bank.stats.worlds - 1);
@@ -1394,7 +1394,7 @@ try {
   $('jobs').onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const i = +b.dataset.swap; bank.book.list[i] = deal(bank.book, bank.stats.worlds, bank.book.list[i].id); bank.book.swap = played(); store(true); jobs(); sfx('swap'); };
   const sheet = which => {
     $('sheet').hidden = false; $('panel').hidden = true; $('sheet').scrollTop = 0;
-    $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : 'חוזים והישגים');
+    $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : lang === 'en' ? 'חוזים והישגים' : 'הישגים');
     if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); jobs(); }
   };
   $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };

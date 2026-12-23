@@ -1,6 +1,6 @@
 // Keeps the game playable offline. Our own files come from the network first, so updates show up right away;
 // the pinned library never changes, so they come from the cache first.
-const CACHE = 'ninja-v24-stage';
+const CACHE = 'ninja-v25-awards';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'audio.js', 'music.js', 'ninja.js', 'hero.js', 'ink.js', 'enhancedGraphics.js', 'dragon.js', 'foes.js', 'cities.js', 'guide.js', 'stage.js', 'gear.js', 'worlds.js', 'mage.js', 'spirit.js', 'upgrades.js', 'chest.js', 'ember.js', 'wardrobe5.js', 'weapons.js', 'race.js', 'ladder.js', 'ceremony.js', 'contracts.js', 'progress.js',
