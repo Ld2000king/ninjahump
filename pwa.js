@@ -1,10 +1,13 @@
 // Installing to the home screen, offline play, and keeping the phone awake during a game.
+// The iPhone app (ios/) listens here. On the website this is empty
+const app = self.webkit?.messageHandlers?.riverblade;
+
 export function setupPwa({ T, button, message }) {
   const standalone = matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   let prompt = null;
   // iPhone has no install dialog, so the button explains how to do it by hand
-  button.hidden = standalone || !ios;
+  button.hidden = !!app || standalone || !ios;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; button.hidden = false; });
   addEventListener('appinstalled', () => { button.hidden = true; });
   button.onclick = async () => {
@@ -29,4 +32,4 @@ export function goOffline(idle) {
   setTimeout(() => sw.register('./sw.js').then(r => r?.update()).catch(e => console.warn(e)), 2500);
 }
 
-export const buzz = pattern => { try { navigator.vibrate?.(pattern); } catch { } };
+export const buzz = pattern => { try { if (app) app.postMessage({ buzz: pattern }); else navigator.vibrate?.(pattern); } catch { } };
