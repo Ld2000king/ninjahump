@@ -17,10 +17,10 @@ const LOOK = {
   shadow: { sky: ['#08061c', '#1f1450', '#4b2a9a', '#a05ae8'], sun: '#e8d8ff', ridge: ['#33206e', '#20144a', '#100a2a'], light: '#e4dcff', rim: '#a65cff', mote: ['#c58aff', '#4fe9ff', '#ffffff'], stone: '#453b70', gold: '#b98aff' }
 };
 // Suits that are bought belong to a city as well
-const HOME = { classic: 'valley', samurai: 'maple', panda: 'valley', shadow: 'shadow', dragon: 'lava', gold: 'desert', ember: 'lava', scout: 'valley', scarab: 'desert', rush: 'neon', paw: 'snow', crane: 'maple' };
+const HOME = { jade: 'valley', lionheart: 'desert', eclipse: 'shadow', classic: 'valley', samurai: 'maple', panda: 'valley', shadow: 'shadow', dragon: 'lava', gold: 'desert', ember: 'lava', scout: 'valley', scarab: 'desert', rush: 'neon', paw: 'snow', crane: 'maple' };
 export const homeOf = suit => suit.chest || HOME[suit.id] || 'valley';
-// One to five stars, by how hard the suit is to get. They say nothing about its strength
-export const TIER = [, 'רגיל', 'מיוחד', 'נדיר', 'אפי', 'אגדי'], tierOf = s => s.chest ? 4 : !s.price ? 1 : s.price <= 500 ? 2 : s.price <= 1100 ? 3 : s.price <= 1500 ? 4 : 5;
+// One to six stars, by how hard the suit is to get. They say nothing about its strength
+export const TIER = [, 'רגיל', 'מיוחד', 'נדיר', 'אפי', 'אגדי', 'מיסטיק'], tierOf = s => s.mystic ? 6 : s.chest ? 4 : !s.price ? 1 : s.price <= 500 ? 2 : s.price <= 1100 ? 3 : s.price <= 1500 ? 4 : 5;
 
 // Stances, added on top of the idle clip. hand: the sword is drawn
 const legs = { LegL: [-0.1, 0.15, 0.4], LegR: [-0.05, -0.15, -0.4], ShinL: [0.16, 0, -0.26], ShinR: [0.12, 0, 0.26], FootL: [-0.05, 0.3, -0.1], FootR: [-0.05, -0.3, 0.1] }, hip = { ArmL: [0.2, 0, 0.75], ForeL: [-0.3, 0, -1.35] }, open = { ArmL: [0.05, 0, 0.78], ForeL: [-0.45, 0, 0.15] };
@@ -30,7 +30,7 @@ const STANCE = {
   high: { hand: true, ...legs, ...open, ArmL: [0.3, 0, 1.05], ArmR: [-0.3, 0, -1.8], ForeR: [-0.1, 0, -0.5], HandR: [0, -1.3, 0.35], Head: [-0.06, -0.1, -0.06] },
   calm: { ...legs, ...hip, ArmR: [0.2, 0, -0.75], ForeR: [-0.3, 0, 1.35], Head: [0.03, 0.08, 0.03] }
 };
-const STAND = { samurai: 'high', panda: 'cocky', shadow: 'cocky', dragon: 'high', gold: 'calm', ember: 'proud', scout: 'cocky', scarab: 'high', rush: 'cocky', paw: 'high', crane: 'proud', guard: 'calm', cyber: 'cocky', frost: 'proud', phoenix: 'high', pharaoh: 'calm', kitsune: 'proud', rabbit: 'cocky', owl: 'proud' };
+const STAND = { jade: 'proud', lionheart: 'high', eclipse: 'cocky', samurai: 'high', panda: 'cocky', shadow: 'cocky', dragon: 'high', gold: 'calm', ember: 'proud', scout: 'cocky', scarab: 'high', rush: 'cocky', paw: 'high', crane: 'proud', guard: 'calm', cyber: 'cocky', frost: 'proud', phoenix: 'high', pharaoh: 'calm', kitsune: 'proud', rabbit: 'cocky', owl: 'proud' };
 
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 const picture = (w, h, f) => { const o = document.createElement('canvas'); o.width = w; o.height = h; f(o.getContext('2d')); const t = new THREE.CanvasTexture(o); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };

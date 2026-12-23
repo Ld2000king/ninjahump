@@ -278,6 +278,8 @@ main:has(#shop:not([hidden])) #hud{z-index:6}
 #suit-stars{display:flex;gap:3px;margin:7px 0}
 #suit-stars svg{width:24px;fill:#ffd23a;stroke:var(--ink);stroke-width:2.4}#suit-stars .off{fill:#17152e88}
 #suit-id b{display:inline-block;margin-inline-end:6px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:900}
+#suit-id #suit-tier[data-n="6"]{background:linear-gradient(110deg,#49217d,#113468);color:#affff4;border:1px solid #70f5e9}
+#suit-id:has(#suit-tier[data-n="6"]) #suit-stars svg{fill:#70f5e9}
 #suit-tier[data-n]{background:#5d6378;color:#fff}#suit-tier[data-n="2"]{background:#1f8a4c}#suit-tier[data-n="3"]{background:#1f6fd0}#suit-tier[data-n="4"]{background:#8a3ff0}#suit-tier[data-n="5"]{background:#ffc62e;color:var(--ink)}
 #kit{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:9px;color:#fff;text-align:center;font-size:13px;font-weight:700;line-height:1.2}
 #shop #kit button{padding:0;background:none;color:#fff}
@@ -1332,7 +1334,7 @@ try {
   const card = () => {
     const full = tab === 'suit', x = item('suit', full ? pick : using('suit').id), n = tierOf(x), w = WORLDS.find(w => w.id === homeOf(x)); $('shop').classList.toggle('hero', full); dojo.show(x, full); $('shop').style.setProperty('--glow', dojo.rim);
     if (full) {
-      $('suit-name').textContent = x.name; $('suit-stars').innerHTML = [1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך 5', { n })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
+      $('suit-name').textContent = x.name; $('suit-stars').innerHTML = Array.from({ length: TIER.length - 1 }, (_, i) => i + 1).map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך {all}', { n, all: TIER.length - 1 })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
       const svg = id => $(id).querySelector('svg').outerHTML; $('kit').innerHTML = `<button data-to="sword"><i>${svg('sword')}</i>${T('חרב')}</button><span><i><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[x.power.id]}"/></svg>${x.power.auto ? '' : `<em aria-hidden="true">${quicker(x.power.cd || 0)}</em>`}</i>${T(x.power.name)}</span><button data-to="star"><i>${svg('star')}</i>${T('כוכב')}</button><button data-to="skill"><i>${svg('dragon')}</i>${T('דרקון')}</button>`;
     }
     framed();

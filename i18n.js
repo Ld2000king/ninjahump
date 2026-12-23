@@ -46,7 +46,9 @@ const EN = {
   'מניפת הטנגו': 'Tengu Fan', 'כל מכה מעיפה גם את האויב הבא בתור': 'Every strike also blows away the next enemy', 'עף ברוח!': 'Blown away!', 'טופר הדוב': 'Bear Claw', 'עוד נזק לבוס וקצת יותר זמן להגיב בדו־קרב': 'More damage to bosses and a little more time in a duel', 'סהר הלילה': 'Night Crescent', 'מתחילים עם כוכב נוסף, ועוד מטבע על כל פגיעה': 'Start with an extra star, and one more coin per hit',
   'קל כמו עלה: כמעט לא עוצר לחשוב בין קפיצה לקפיצה': 'Light as a leaf: hardly stops to think between jumps', 'מכה מקרוב שוב ושוב. אל תישאר לידו!': 'Strikes up close again and again. Do not stay near!', 'פרווה עבה: מתאושש מכל פגיעה במהירות': 'Thick fur: recovers quickly from every hit',
   // The stage of the shop
-  'מיוחד': 'Special', 'נדיר': 'Rare', 'אפי': 'Epic', 'אגדי': 'Legendary', '{n} כוכבים מתוך 5': '{n} stars out of 5',
+  'מיוחד': 'Special', 'נדיר': 'Rare', 'אפי': 'Epic', 'אגדי': 'Legendary', '{n} כוכבים מתוך {all}': '{n} stars out of {all}',
+  'מיסטיק': 'Mystic', 'שומר הירקן': 'Jade Guardian', 'לב האריה': 'Lionheart', 'ליקוי חמה': 'Eclipse',
+  'שריון ירקן וחגורת אש': 'Jade shell and flame sash', 'קסדת אריה וגלימת ארגמן': 'Lion helm and crimson cape', 'קרני אופל ועיניים סגולות': 'Dark horns and violet eyes',
   // Kyu's lesson
   'קיו': 'Kyu', 'המשך': 'Next', 'דילוג על ההדרכה': 'Skip the lesson', 'יוצאים לדרך!': 'Let’s go!', 'שיעור עם קיו': 'A lesson with Kyu', 'ללמוד שוב את כללי המשחק': 'Learn the rules again', 'יפה!': 'Nice!', 'מעולה!': 'Great!', 'ככה עושים את זה!': 'That’s the way!', 'וואו!': 'Wow!',
   'היי! אני קיו, הנינג׳ה הכי קטן בנחל. בוא, אלמד אותך את הכללים!': 'Hi! I’m Kyu, the smallest ninja on the river. Come, I’ll teach you the rules!',
