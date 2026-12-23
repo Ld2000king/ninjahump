@@ -12,6 +12,40 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Riverblade">
 <link rel="stylesheet" href="fonts/fonts.css">
+<!-- Every module of the first screen is asked for at once. Left to the imports below they would come one after the other -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./i18n.js">
+<link rel="modulepreload" href="./manga.js">
+<link rel="modulepreload" href="./pwa.js">
+<link rel="modulepreload" href="./progress.js">
+<link rel="modulepreload" href="./ninja.js">
+<link rel="modulepreload" href="./hero.js">
+<link rel="modulepreload" href="./ink.js">
+<link rel="modulepreload" href="./foes.js">
+<link rel="modulepreload" href="./cities.js">
+<link rel="modulepreload" href="./dragon.js">
+<link rel="modulepreload" href="./gear.js">
+<link rel="modulepreload" href="./mystic.js">
+<link rel="modulepreload" href="./ember.js">
+<link rel="modulepreload" href="./weapons.js">
+<link rel="modulepreload" href="./wardrobe5.js">
+<link rel="modulepreload" href="./contracts.js">
+<link rel="modulepreload" href="./worlds.js">
+<link rel="modulepreload" href="./mage.js">
+<link rel="modulepreload" href="./spirit.js">
+<link rel="modulepreload" href="./upgrades.js">
+<link rel="modulepreload" href="./chest.js">
+<link rel="modulepreload" href="./race.js">
+<link rel="modulepreload" href="./ladder.js">
+<link rel="modulepreload" href="./audio.js">
+<link rel="modulepreload" href="./music.js">
+<link rel="modulepreload" href="./stage.js">
+<link rel="modulepreload" href="./duel.js">
+<link rel="modulepreload" href="./ceremony.js">
+<link rel="modulepreload" href="./guide.js">
 <style>
 :root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
 *{box-sizing:border-box;min-width:0}
@@ -121,13 +155,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #clans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 #clans i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
 </style>
-<section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status">טוען…</p><ul id="deals" class="plaques" aria-label="חוזי נינג׳ה"></ul><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
+<section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status"></p><ul id="deals" class="plaques" aria-label="חוזי נינג׳ה"></ul><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
 <div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
-<button id="play"><i><img id="lead" alt=""><canvas id="duel" aria-hidden="true"></canvas></i><span id="foe"><small></small><b></b><span id="road" aria-hidden="true"></span></span><span id="charge"><b>צא לקרב</b></span></button>
+<button id="play"><i><img id="lead" alt="" src="menu/home.webp"><canvas id="duel" aria-hidden="true"></canvas></i><span id="foe"><small></small><b></b><span id="road" aria-hidden="true"></span></span><span id="charge" class="wait"><b>טוען…</b></span></button>
+<script>
+// Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
+// The old copy is deleted only once the new one is complete. One reload per version at most
+self.VERSION = 'ninja-v27-fast';
+self.renew = async () => { try {
+  const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
+  sessionStorage.setItem('renewed', now[0]); location.reload();
+} catch { } };
+// Until the game is ready the page shows the picture of the last visit
+try { const p = localStorage.getItem('nahal-poster'); if (p) document.getElementById('lead').src = p; if (localStorage.getItem('ninjahump.lang') === 'en') document.querySelector('#charge b').textContent = 'Loading'; } catch { }
+</script>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מירוץ נינג׳ות</b><small id="race-best"></small></span></button>
 <div id="duo"><div><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="storyReplay" class="cell" hidden><i><img src="one-promise/08.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button></div><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
 <button id="install" hidden>התקנה למסך הבית</button></div>
-<div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="4120"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
+<div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img loading="lazy" src="menu/map.webp" alt="" width="780" height="4120"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
 <p id="trick" role="status"></p><div id="go"><button id="back">חזרה</button><button id="solo"><b id="solo-go">צא למסע</b><small id="solo-best"></small></button></div></div></section>
 <section id="sheet" hidden aria-labelledby="sheet-title"><header><b id="sheet-title"></b><button id="sheet-shut">סגור</button></header>
 <div id="s-profile"><div id="who"><img id="face" alt=""><div><label for="pname-in">השם שלך</label><input id="pname-in" maxlength="16" autocomplete="off" enterkeyhint="done"><span id="rank"></span></div></div><h2>צבע השבט</h2><div id="clans" role="group" aria-label="צבעי שבט"></div><button id="quality" role="switch" aria-checked="false"><span><b></b><small></small></span><i aria-hidden="true"></i></button><button id="lesson"><img src="menu/guide-hi.webp" alt=""><span><b>שיעור עם קיו</b><small>ללמוד שוב את כללי המשחק</small></span></button><h2>הנתונים שלי</h2><div id="stats"></div></div>
@@ -186,7 +231,7 @@ body,#panel button,#shop button{font-weight:700}
 #play:active{scale:.985}
 #play>i{position:absolute;inset:0 12px 34px;overflow:hidden;border:4px solid var(--ink);background:repeating-conic-gradient(from 4deg at 50% 62%,#5a3fb0 0 9deg,#3b2a86 0 18deg)}
 #play>i:after{content:"";position:absolute;inset:0;background:linear-gradient(#17152e8c,#17152e00 30%)}
-#lead{position:absolute;inset:18% 0 0;width:100%;height:82%;object-fit:contain}
+#lead{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #duel{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #duel.on{opacity:1}
 #foe{position:absolute;z-index:1;right:22px;bottom:92px;display:grid;justify-items:start;padding:5px 12px 8px;border:3px solid var(--ink);background:#ffe14a;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:13px;line-height:1.25;text-align:start}
@@ -197,6 +242,9 @@ body,#panel button,#shop button{font-weight:700}
 #charge{position:absolute;inset:auto 0 0;height:84px;display:grid;place-items:center;background:var(--ink);clip-path:polygon(0 15%,100% 0,100% 85%,0 100%)}
 #charge:before{content:"";position:absolute;inset:0;clip-path:polygon(0 20%,100% 5%,100% 80%,0 95%);background:repeating-linear-gradient(100deg,#0000 0 26px,#ffffff20 26px 38px),var(--accent)}
 #charge b{position:relative;rotate:-2deg;color:#fff;font:italic 900 clamp(32px,10.6vw,43px)/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;animation:burst 1.6s ease-in-out infinite}
+#foe:has(b:empty){display:none}
+#charge.wait:after{content:"";position:absolute;left:0;bottom:16%;width:34%;height:7px;background:#ffe14a;animation:wait 1.1s ease-in-out infinite alternate}
+@keyframes wait{to{left:66%}}
 #page #play:focus-visible>i{border-color:var(--accent)}#page #play:focus-visible #charge{background:#fff}
 @keyframes burst{50%{scale:1.05}}
 #panel #page #versus{flex-grow:1.1;margin-top:-7px;--cut:polygon(0 13%,100% 0,100% 100%,0 92%)}
@@ -539,14 +587,14 @@ button{touch-action:manipulation}
   if (!read(seen,'')) showStory(0);
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const $ = i => document.getElementById(i);
+for (const l of document.querySelectorAll('link[rel=modulepreload]')) import(l.href).catch(() => {}); // for browsers that do not know modulepreload
 try {
   const { T, lang, toggleLang, translateData, translatePage } = await import('./i18n.js');
   translatePage(); $('lang').textContent = lang === 'en' ? 'עב' : 'EN'; $('lang').setAttribute('aria-label', lang === 'en' ? 'עברית' : 'English'); $('lang').onclick = toggleLang;
   const manga = await import('./manga.js');
-  const { setupPwa, buzz } = await import('./pwa.js');
+  const { setupPwa, goOffline, buzz } = await import('./pwa.js');
   const { SAVE, NEW_WORLDS, movedWorlds, movedStages, STATS, ACHIEVEMENTS, cleanStats, cleanDone, rank, achievementList, statList } = await import('./progress.js');
   setupPwa({ T, button: $('install'), message: $('txt') });
   const THREE = await import('three');
@@ -703,7 +751,8 @@ try {
     }
     e.w = w; e.fx = SHOTS[id]; e.root.visible = false; scene.add(e.root); list.push(e); foes.push(e); return true;
   };
-  const cast = w => { while (hire(w)); return casts[w]; };
+  let booting = true; // the home page has no use for enemies: they are built bit by bit once it is up
+  const cast = w => { while (!booting && hire(w)); return casts[w]; };
   const hushBalls = () => { for (const e of foes) if (e.drake) { e.ball.f = 1; e.ball.g.visible = e.ball.r.visible = false; } };
   const starIn = ninja.joints.Shuriken.children[0], star = new THREE.Group(); starIn.visible = false; star.visible = false; star.scale.setScalar(1.15); scene.add(star);
   // Old square-hole coins, lying in wait over the middle of a stone or flying to the ninja
@@ -1332,11 +1381,17 @@ try {
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
   const nextBoss = () => WORLDS.findIndex((w, i) => i >= conquered() || bank.fresh.includes(w.id)), atHome = () => (!$('panel').hidden || !$('sheet').hidden) && $('panel').dataset.view === 'home';
+  // A small picture of the scene, for the next time the game opens
+  let kind = '', since = 0;
+  const keepPoster = (id, dt) => {
+    const now = [id, bank.suit, bank.sword, clanAt].join(); if (now === kind) return; if ((since += dt) < 1) return; kind = now; since = 0;
+    const from = $('duel'), c = document.createElement('canvas'), k = Math.min(1, 560 / from.width); c.width = from.width * k; c.height = from.height * k; c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); save('nahal-poster', c.toDataURL('image/jpeg', 0.8));
+  };
   // Thirty pictures a second are enough here, and spare the battery
   let rest = 0;
   const poster = step => {
     if (!$('sheet').hidden || (rest += step) < 0.03) return; const dt = rest; rest = 0; const i = nextBoss(), id = i < 0 ? '' : WORLDS[i].id;
-    try { if (!duel.on || duel.id !== id) { duel.open(id, homeOf(suitDef)); duel.id = id; } if (duel.draw($('duel'), dt, time)) $('duel').classList.add('on'); } catch (e) { console.warn(e); duel.close(); poster.off = true; }
+    try { if (!duel.on || duel.id !== id) { duel.open(id, homeOf(suitDef)); duel.id = id; } if (duel.draw($('duel'), dt, time)) { $('duel').classList.add('on'); keepPoster(id, dt); } } catch (e) { console.warn(e); duel.close(); poster.off = true; }
   };
   const snap = () => {
     duel.close();
@@ -1381,12 +1436,11 @@ try {
   const openShop = () => { $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); kept(); tryOn(LOOKS_AT(tab)); };
   const shutShop = () => { showG.clear(); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
   // Menu screens
-  let leaving = 0;
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
-  const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
+  const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; from = Math.max(0, nextBoss()); reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
-  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } { const at = nextBoss(); $('foe').querySelector('small').textContent = at < 0 ? T('כל הבוסים הובסו!') : WORLDS[at].name; $('foe').querySelector('b').textContent = at < 0 ? T('אלופי הנחל') : WORLDS[at].boss; $('road').innerHTML = WORLDS.map((w, i) => `<i${i < conquered() && !bank.fresh.includes(w.id) ? ' class="on"' : ''}></i>`).join(''); } $('txt').textContent = ''; };
+  const front = () => { $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } { const at = nextBoss(); $('foe').querySelector('small').textContent = at < 0 ? T('כל הבוסים הובסו!') : WORLDS[at].name; $('foe').querySelector('b').textContent = at < 0 ? T('אלופי הנחל') : WORLDS[at].boss; $('road').innerHTML = WORLDS.map((w, i) => `<i${i < conquered() && !bank.fresh.includes(w.id) ? ' class="on"' : ''}></i>`).join(''); } $('txt').textContent = ''; };
   // Boss and starting stone of each world, in percent of the map picture
   // The map picture is LAND pixels high: the last world on top (634), then 390 for each world, and the first one to the bottom. A stop: the boss's stone and the small stone, in percent
   const LAND = 4120, END = WORLDS.length - 1, topOf = i => i === END ? 0 : 634 + (END - 1 - i) * 390, pc = v => v / LAND * 100, STOPS = WORLDS.map((w, i) => [i % 2 ? 60 : 40, pc(i === END ? 357 : topOf(i) + 118), i % 2 ? 42.4 : 57.5, pc(i === END ? 478 : topOf(i) + 240)]), opened = () => Math.min(WORLDS.length, Math.max(1, bank.stats.worlds, bank.stats.beaten + 1)), conquered = () => Math.max(bank.stats.beaten, bank.stats.worlds - 1);
@@ -1422,10 +1476,7 @@ try {
     $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : lang === 'en' ? 'חוזים והישגים' : 'הישגים');
     if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); jobs(); }
   };
-  $('play').onclick = () => {
-    wake(); const at = nextBoss(); if (at >= 0) from = at; if (!duel.on || calmMotion || at < 0) return modes(); if (leaving) return;
-    duel.strike(); sfx('slash'); buzz(20); const [x, y, r] = middle('charge'); manga.speedLines(x, y, r.height); leaving = setTimeout(() => { leaving = 0; if ($('sheet').hidden && !$('panel').hidden && $('panel').dataset.view === 'home') modes(); }, 330);
-  }; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
+  $('play').onclick = () => { const at = nextBoss(); if (at >= 0) from = at; modes(); }; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
   $('solo').onclick = () => start(racing); $('versus').onclick = ladder; $('stages').onclick = () => { home(); ladder(); }; $('menu').onclick = home;
   // The sound and graphics switches move into the pause window while it is open
   const SWITCHES = ['mute', 'tune', 'hd'].map($), halt = () => {
@@ -1545,10 +1596,12 @@ try {
   };
   // Start preloading enemies only after the async imports and game state initialization.
   setInterval(() => { if ($('story').open || document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
+  booting = false; $('charge').classList.remove('wait'); $('charge').querySelector('b').textContent = T('צא לקרב'); $('land').querySelector('img').loading = 'eager';
+  goOffline(() => !$('panel').hidden && $('panel').dataset.view === 'home' && !$('story').open);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
   renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if ($('story').open) return; listen(); if (sideways.matches) return; if (!paused) step(dt); if (atHome() && !poster.off) poster(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
 self.game = { audio, guide, get gifts() { return { twin, moon, hunt, crust: arena?.ring.map(s => s.block || 0) }; }, wear: (t, id) => { if (!has(t, id)) bank.owned.push(t + ':' + id); bank[t] = id; wear(); }, raceAt: (s, t) => { stage = s; tier = t; start(true); },
     tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: drawFrame, dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
-} catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
+} catch (e) { console.error(e); renew(); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }
 </script></body></html>

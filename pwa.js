@@ -12,13 +12,21 @@ export function setupPwa({ T, button, message }) {
     prompt.prompt(); await prompt.userChoice; prompt = null; button.hidden = true;
   };
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(e => console.warn(e));
-  }
-
   let lock = null;
   const awake = async () => { try { if (!lock && navigator.wakeLock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } } catch { } };
   addEventListener('pointerup', awake);
+}
+
+// Saves the game on the device once it is up, so that this does not compete with the first load.
+// idle: is it fine to load the page again? A new version shows up at once, unless the player already touched something
+export function goOffline(idle) {
+  const sw = navigator.serviceWorker; if (!sw) return; let touched = false;
+  for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => { touched = true; }, { once: true, capture: true });
+  const show = () => { if (!touched && idle()) self.renew(); }; show();
+  // The new worker takes over first and clears the old copy a moment later
+  sw.addEventListener('controllerchange', () => { show(); sw.controller?.addEventListener('statechange', show); });
+  // Registering the same file again does not look for a new version, so ask for it
+  setTimeout(() => sw.register('./sw.js').then(r => r?.update()).catch(e => console.warn(e)), 2500);
 }
 
 export const buzz = pattern => { try { navigator.vibrate?.(pattern); } catch { } };
