@@ -61,7 +61,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 </style>
-<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="mute" aria-pressed="false" aria-label="צליל פועל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15 8.5q3 3.500 0 7M17.500 6q5 6 0 12"/><path class="off" d="M15 9l6 6M21 9l-6 6"/></svg></button><button id="tune" aria-pressed="false" aria-label="מוזיקה פועלת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13a3.500 3 0 1 1-2-2.700V6.500L11 7.800V18a3.500 3 0 1 1-2-2.700Z"/><path class="off" d="M3 3l18 18"/></svg></button><button id="hd" aria-pressed="false" hidden>HD</button><button id="lang">EN</button></div></div>
+<div id="hud"><div><div id="score" aria-live="polite">0</div><div id="lvl">שלב 1</div></div><div id="side"><div id="purse" aria-label="מטבעות"><i class="coin"></i><span id="coins">0</span></div><button id="pause" aria-label="עצירה" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button><button id="mute" aria-pressed="false" aria-label="צליל פועל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15 8.5q3 3.500 0 7M17.500 6q5 6 0 12"/><path class="off" d="M15 9l6 6M21 9l-6 6"/></svg></button><button id="tune" aria-pressed="false" aria-label="מוזיקה פועלת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13a3.500 3 0 1 1-2-2.700V6.500L11 7.800V18a3.500 3 0 1 1-2-2.700Z"/><path class="off" d="M3 3l18 18"/></svg></button><button id="hd" aria-pressed="false" hidden>HD</button><button id="lang">EN</button></div></div>
 <div id="vs" hidden aria-label="התקדמות במרוץ"><i id="vs-bot">בוט</i><i id="vs-me">את/ה</i></div><div id="slow"></div><div id="ouch"></div><div id="boss" hidden><b id="bname"></b><div><span id="bhp"></span></div><p id="hearts"></p></div><div id="intro" hidden><div><i id="ikind">בוס</i><b id="iname"></b><small id="inote"></small></div></div><div id="react" hidden><span></span></div><p id="pop"></p><p id="tip" role="status"></p>
 <style>
 #tip{position:absolute;inset:112px 16px auto;margin:0 auto;width:fit-content;max-width:330px;padding:8px 14px;border-radius:12px;background:#000a;text-align:center;pointer-events:none;z-index:2}
@@ -364,6 +364,7 @@ h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;h
 .ja-sfx{display:block;font:italic 900 56px/1 'Dela Gothic One',sans-serif;color:var(--ink);-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
 </style>
 <section id="shop" aria-label="חנות" hidden><div id="shophead"><i aria-hidden="true">忍具屋</i><b>חנות</b></div><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="t-skill" data-t="skill">שדרוגים</button><button id="shut">סגור</button></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></section>
+<dialog id="halt" aria-labelledby="halt-t"><h2 id="halt-t">המשחק נעצר</h2><div id="halt-set"></div><h3>חוזי נינג׳ה</h3><ul id="halt-jobs" class="plaques"></ul><button id="resume">המשך לשחק</button><button id="quit">תפריט ראשי</button><small>היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.</small></dialog>
 </main>
 <style>
 /* Phones: keep clear of the notch and home bar, no pull-to-refresh or double-tap zoom */
@@ -381,7 +382,24 @@ button{touch-action:manipulation}
 #quality i:before{display:block;content:"";width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box}
 #quality[aria-checked=true] i{background:#ffe14a}
 #quality[aria-checked=true] i:before{transform:translateX(22px);background:var(--ink)}
-#hud #hd[hidden],#hud #lang[hidden]{display:none}
+#hud #hd[hidden],#hud #lang[hidden],#hud #pause[hidden]{display:none}
+#hud #pause{width:44px;height:44px;padding:0;display:grid;place-items:center}
+#pause svg{width:26px;height:26px;fill:currentColor}
+/* While playing the top row keeps only the coins and the pause button; the switches wait in the pause window */
+.playing #side>#mute,.playing #side>#tune,.playing #side>#hd{display:none}
+#halt{width:min(340px,calc(100% - 28px));max-height:calc(100% - 28px - var(--sat) - var(--sab));margin:auto;padding:16px 16px 14px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:3px solid var(--ink);border-radius:16px;background:#fdf3dc;color:var(--ink);box-shadow:6px 6px 0 var(--accent);text-align:center}
+#halt::backdrop{background:#0b1422b3}
+#halt h2{margin:0 0 10px;font:italic 900 28px/1.2 'Dela Gothic One',Rubik,sans-serif}
+#halt h3{margin:14px 0 8px;font-size:17px;text-align:start}
+#halt li{text-align:start}
+#halt button{font:inherit;cursor:pointer;touch-action:manipulation}
+#halt>button{display:block;width:100%;min-height:50px;margin-top:12px;border:2.5px solid var(--ink);border-radius:12px;background:#ffe14a;color:var(--ink);font-weight:900;font-size:18px;box-shadow:3px 3px 0 var(--ink)}
+#halt>#resume{margin-top:16px;background:var(--accent);color:#fff;font-size:21px}
+#halt>small{display:block;margin-top:12px;font-size:13px;line-height:1.35}
+#halt-set{display:flex;justify-content:center;gap:10px}
+#halt-set button{width:48px;height:48px;display:grid;place-items:center;padding:0;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:bold 15px Arial}
+#halt-set #hd[aria-pressed=true]{background:#ffe14a}
+#halt button:focus-visible{outline:3px solid #0d8f86}
 #mute svg,#tune svg{width:24px;height:24px;fill:currentColor}
 #mute path.on,#mute path.off,#tune path.off{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #mute .off,#tune .off,#mute[aria-pressed=true] .on{display:none}
@@ -731,8 +749,11 @@ try {
     if (state !== 'aim' || shot || ammo < 1) return; const e = foeAhead(); if (!e) return; wake(); face = Math.atan2(e.stone.x - N.position.x, e.stone.z - N.position.z);
     if (!(starDef.back && ++throws % 2 === 0)) ammo--; rec = 1; shot = { t: 0, e, from: null }; blend(throwA, 0.06); throwA.time = 0.1;
   };
+  // Pausing: any time a run, a race or a boss fight is on the screen
+  let paused = false; const playing = () => $('panel').hidden && $('sheet').hidden && state !== 'shop';
   let seen = 0, wasHot = false, unthrow = 0;
   const arms = () => {
+    { const on = playing(); $('pause').hidden = !on; main.classList.toggle('playing', on); }
     $('lang').hidden = $('panel').hidden || $('panel').dataset.view !== 'home';
     main.classList.toggle('menu', !$('panel').hidden && $('panel').dataset.view !== 'result'); const inMenu = !$('sheet').hidden || !$('panel').hidden && $('panel').dataset.view !== 'result', bare = inMenu || state === 'shop';
     $('hd').hidden = bare;
@@ -1238,6 +1259,15 @@ try {
   };
   $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
   $('solo').onclick = () => start(racing); $('versus').onclick = ladder; $('stages').onclick = () => { home(); ladder(); }; $('menu').onclick = home;
+  // The sound and graphics switches move into the pause window while it is open
+  const SWITCHES = ['mute', 'tune', 'hd'].map($), halt = () => {
+    if (paused || !playing()) return; paused = true; cancel(); $('halt-jobs').innerHTML = bookList(bank.book); $('halt-set').append(...SWITCHES); $('halt').showModal(); $('halt').scrollTop = 0; $('resume').focus({ preventScroll: true });
+  };
+  $('halt').onclose = () => { $('pause').after(...SWITCHES); paused = false; };
+  $('pause').onclick = halt; $('resume').onclick = () => $('halt').close();
+  // Leaving in the middle keeps a new best score, the coins and the steps in the contracts
+  $('quit').onclick = () => { if (!race.on && score > best) { best = bank.best = score; save('nahal-best', best); } store(true); $('halt').close(); home(); };
+  $('halt').addEventListener('keydown', e => { e.stopPropagation(); if (e.code === 'KeyP') $('halt').close(); });
   $('achieve').onclick = () => sheet('achieve'); $('profile').onclick = () => sheet('profile');
   $('sheet-shut').onclick = () => { $('sheet').hidden = true; $('panel').hidden = false; front(); };
   $('pname-in').onchange = e => { bank.name = e.target.value.trim().slice(0, 16); store(true); };
@@ -1274,7 +1304,7 @@ try {
   addEventListener('contextmenu', e => e.preventDefault());
   // Keyboard: arrows pick a stone in the next row, holding Space sets the distance
   let keyAt = 0; const keyStones = () => stones.filter(s => s.i === cur.i + 1).sort((a, b) => b.x - a.x);
-  addEventListener('keydown', e => { if (e.target.closest('input')) return; if (fighting() && $('panel').hidden) { const i = arena.ring.indexOf(under()), to = { ArrowRight: i % 3 > 0 ? i - 1 : -1, ArrowLeft: i % 3 < 2 ? i + 1 : -1, ArrowUp: i < 3 ? i + 3 : -1, ArrowDown: i > 2 ? i - 3 : -1 }[e.code]; if (to >= 0) return ask({ s: arena.ring[to] }); if (e.code === 'Space') { e.preventDefault(); return e.repeat ? 0 : ask({ boss: true }); } }
+  addEventListener('keydown', e => { if (e.target.closest('input')) return; if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && playing()) { e.preventDefault(); return halt(); } if (fighting() && $('panel').hidden) { const i = arena.ring.indexOf(under()), to = { ArrowRight: i % 3 > 0 ? i - 1 : -1, ArrowLeft: i % 3 < 2 ? i + 1 : -1, ArrowUp: i < 3 ? i + 3 : -1, ArrowDown: i > 2 ? i - 3 : -1 }[e.code]; if (to >= 0) return ask({ s: arena.ring[to] }); if (e.code === 'Space') { e.preventDefault(); return e.repeat ? 0 : ask({ boss: true }); } }
     if (e.code === 'KeyX') return sword(); if (e.code === 'KeyC') return throwStar(); if (e.code === 'KeyV') return usePower(); if (e.code === 'KeyD') return useDragon(); if (e.code === 'KeyB') { if (state === 'aim') race.trap(); return; } if (/^Arrow(Left|Right)$/.test(e.code)) { const o = keyStones(); if (o.length) keyAt = (keyAt + (e.code === 'ArrowLeft' ? o.length - 1 : 1)) % o.length; if (o[keyAt]) face = Math.atan2(o[keyAt].x - N.position.x, o[keyAt].z - N.position.z); return; } if (e.code !== 'Space' || e.target.closest('button')) return; e.preventDefault(); if (e.repeat) return; if (state === 'over' && time - overAt > 0.3) again(); else { const o = keyStones(); press({ key: o[keyAt] || o[0] }); keyAt = 0; } });
   addEventListener('keyup', e => { if (e.code === 'Space') release(); });
   const size = () => { const w = main.clientWidth, h = main.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
@@ -1291,13 +1321,14 @@ try {
       doc = d; store(dirty); kept(); achieve(); if (!$('panel').hidden && $('panel').dataset.view === 'home') front();
     } catch (e) { console.warn(e); }
   })();
+  // While paused the music goes on, muffled, and the river is silent
   // The music and the river follow the screen: menus, shop, the world being crossed, a race or a boss
   const listen = () => {
     const at = $('panel').hidden ? '' : $('panel').dataset.view, w = WORLDS[world].id;
     if (state === 'shop') return audio.scene({ song: 'shop' });
     if (!$('sheet').hidden || at && at !== 'result') return audio.scene({ song: 'menu' });
     if (state === 'over') return audio.scene({ song: time - overAt > 3 ? 'menu' : null, river: w });
-    audio.scene({ song: race.on ? STAGES[race.stage].boss ? 'boss:' + w : 'race' : arena?.on ? 'boss:' + w : arena ? null : w, river: w, slow: slow > 0 });
+    audio.scene({ song: race.on ? STAGES[race.stage].boss ? 'boss:' + w : 'race' : arena?.on ? 'boss:' + w : arena ? null : w, river: paused ? null : w, slow: paused || slow > 0 });
   };
   // Graphics is a per-device preference, independent of progress and cloud saves.
   const hd = $('hd'), quality = $('quality'), pref = 'nahal-enhanced';
@@ -1343,7 +1374,7 @@ try {
   setInterval(() => { if (document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
-  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); listen(); if (sideways.matches) return; if (!paused) step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
 self.game = { audio, raceAt: (s, t) => { stage = s; tier = t; start(true); },
     tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: drawFrame, dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }

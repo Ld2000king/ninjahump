@@ -19,7 +19,7 @@ const EN = {
   'המשחק לא נטען. נסה לרענן את הדף.': 'The game did not load. Try refreshing the page.',
   'סובב את הטלפון לאורך': 'Turn your phone upright', 'התקנה למסך הבית': 'Add to home screen', 'להתקנה: לחץ על כפתור השיתוף של הדפדפן ואז ״הוסף למסך הבית״.': 'To install: tap your browser’s share button, then “Add to Home Screen”.',
   // Menu, profile and achievements
-  'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מרוץ נגד בוט': 'Race a bot', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
+  'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מרוץ נגד בוט': 'Race a bot', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'עצירה': 'Pause', 'המשחק נעצר': 'Paused', 'המשך לשחק': 'Keep playing', 'תפריט ראשי': 'Main menu', 'היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.': 'Leaving ends this run. Your coins and contract progress are kept.', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
   'כמה רחוק תגיע? השיא שלך: {best}': 'How far can you get? Your best: {best}', 'ראשונים לאבן ה-30. ניצחונות: {n}': 'First to stone 30. Wins: {n}', 'שלום, {name}!': 'Hi, {name}!', 'ברוך הבא, נינג׳ה!': 'Welcome, ninja!',
   'השם שלך': 'Your name', 'נינג׳ה': 'Ninja', 'צבע השבט': 'Clan colour', 'הנתונים שלי': 'My numbers', 'שיא': 'Best', 'משחקים': 'Runs', 'אבנים': 'Stones', 'מושלמות': 'Perfects', 'אויבים': 'Enemies', 'בוסים': 'Bosses', 'מרוצים': 'Races', 'ניצחונות': 'Wins', 'מטבעות שנאספו': 'Coins earned',
   'טירון': 'Rookie', 'לוחם': 'Warrior', 'מאסטר': 'Master', 'אגדה': 'Legend', 'השגת {n} מתוך {all}': '{n} of {all} unlocked', 'הישג: {name} (+{n} מטבעות)': 'Achievement: {name} (+{n} coins)',
