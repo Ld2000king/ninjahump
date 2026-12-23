@@ -3,9 +3,9 @@ import { song } from './music.js';
 
 const hz = m => 440 * 2 ** ((m - 69) / 12), rnd = (a, b) => a + Math.random() * (b - a);
 // Each boss gets the boss tune in a different key; the sorcerer is also faster
-const BOSS_KEY = { valley: 0, neon: 2, ice: -3, lava: -5, desert: -2, shadow: 3 }, BOSS_PACE = { shadow: 1.08 };
+const BOSS_KEY = { valley: 0, maple: 4, night: -1, snow: 1, neon: 2, ice: -3, lava: -5, desert: -2, shadow: 3 }, BOSS_PACE = { shadow: 1.08 };
 // The river under each world: [filter, frequency, volume]
-const RIVER = { valley: ['bandpass', 700, 0.1], neon: ['bandpass', 520, 0.07], ice: ['bandpass', 1500, 0.05], lava: ['lowpass', 170, 0.3], desert: ['bandpass', 620, 0.08], shadow: ['bandpass', 300, 0.13] };
+const RIVER = { valley: ['bandpass', 700, 0.1], maple: ['bandpass', 760, 0.1], night: ['bandpass', 460, 0.08], snow: ['bandpass', 1250, 0.07], neon: ['bandpass', 520, 0.07], ice: ['bandpass', 1500, 0.05], lava: ['lowpass', 170, 0.3], desert: ['bandpass', 620, 0.08], shadow: ['bandpass', 300, 0.13] };
 const MUSIC = 0.5, FX = 0.85, AHEAD = 0.35;
 
 // ctx is only passed in when a tune is rendered to a file

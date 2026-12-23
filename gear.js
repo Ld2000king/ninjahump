@@ -5,10 +5,11 @@ import { growDragon } from './dragon.js';
 import { growEmber } from './ember.js';
 import { makeWeapon } from './weapons.js';
 import { growSuit, palette } from './wardrobe5.js';
+import { CITY_SUITS, hasBlade, makeBlade, moonStar } from './cities.js';
 
 // Suit colours: suit = limbs, body = torso, hood = head. A suit without colours follows the chosen clan.
 // was: the price before the rise, for wallets that bought it then.
-// chest: the world whose treasure chests hide this suit. It cannot be bought.
+// chest: the world whose treasure chests hide this suit or weapon. It cannot be bought.
 export const SUITS = [
   { id: 'classic', name: 'קלאסית', price: 0, power: { id: 'dash', name: 'זינוק צל', note: 'קופץ לבד לאבן הבאה', cd: 8 }, note: 'משתנה לפי צבע השבט' },
   { id: 'samurai', name: 'סמוראי', price: 300, was: 60, power: { id: 'storm', name: 'סערת להבים', note: 'מנצח את כל האויבים באזור', cd: 10 }, note: 'קסדה, כתפיות ודגל קרב', suit: '#7d1a1f', dark: '#241a1c', accent: '#e2ab35', wrap: '#2c2224' },
@@ -26,7 +27,10 @@ export const SUITS = [
   { id: 'cyber', name: 'סייבר', price: 0, chest: 'neon', power: { id: 'laser', name: 'קרן לייזר', note: 'מפילה את כל האויבים בקו ישר', cd: 9 }, note: 'אוזניות, משקף וסילון גב', suit: '#e6ecfb', body: '#2b2f5a', hood: '#e6ecfb', dark: '#20244a', accent: '#ff3d92', wrap: '#8f9cc8', skin: '#1b2146', white: '#9ff6ff', glow: '#d11a6c', eyes: '#35e0ff' },
   { id: 'frost', name: 'נינג׳ת הכפור', price: 0, chest: 'ice', power: { id: 'freeze', name: 'הקפאה', note: 'אויבים קופאים ואבנים לא שוקעות 5 שניות', cd: 10 }, note: 'כתר קרח וצווארון פרווה', suit: '#7cc6ea', body: '#4d97cc', hood: '#d6f1fd', dark: '#2b628f', accent: '#ffffff', wrap: '#eaf8ff' },
   { id: 'phoenix', name: 'עוף החול', price: 0, chest: 'lava', power: { id: 'rebirth', name: 'קימה לתחייה', note: 'מצילה אותך פעם אחת בכל משחק', cd: 0, auto: true }, note: 'כנפי אש וזנב נוצות', suit: '#d23a1a', body: '#f0701f', hood: '#b3241a', dark: '#5a1414', accent: '#ffcf3d', wrap: '#ffd98a' },
-  { id: 'pharaoh', name: 'פרעה', price: 0, chest: 'desert', power: { id: 'luck', name: 'ברכת פרעה', note: 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה', cd: 10 }, note: 'כיסוי ראש מפוספס וצווארון זהב', suit: '#f3ead2', body: '#f3ead2', hood: '#f0b92c', dark: '#1d3f86', accent: '#2a63b8', wrap: '#f2b834' }
+  { id: 'pharaoh', name: 'פרעה', price: 0, chest: 'desert', power: { id: 'luck', name: 'ברכת פרעה', note: 'התיבה הבאה תמיד טובה. מול בוס ובמרוץ חוסמת פגיעה', cd: 10 }, note: 'כיסוי ראש מפוספס וצווארון זהב', suit: '#f3ead2', body: '#f3ead2', hood: '#f0b92c', dark: '#1d3f86', accent: '#2a63b8', wrap: '#f2b834' },
+  { id: 'kitsune', name: 'שועל השלכת', price: 0, chest: 'maple', power: { id: 'decoy', name: 'כפיל עלים', note: 'כפיל סופג במקומך את הנפילה או המכה הבאה', cd: 12 }, note: 'מסכת פסטיבל וחמישה זנבות', suit: '#e8702a', body: '#fff3e0', hood: '#e8702a', dark: '#5a2416', accent: '#d8321f', wrap: '#fff3e0' },
+  { id: 'rabbit', name: 'ארנב הירח', price: 0, chest: 'night', power: { id: 'moon', name: 'אור ירח', note: 'נקודות כפולות ל־10 שניות. מול בוס ובמרוץ מאט את הזמן', cd: 11 }, note: 'אוזניים ארוכות וסהר זוהר על הגב', suit: '#ece7fb', body: '#3a3f92', hood: '#f7f4ff', dark: '#2a2c66', accent: '#ffd23d', wrap: '#c8c3ea' },
+  { id: 'owl', name: 'ינשוף השלג', price: 0, chest: 'snow', power: { id: 'hunt', name: 'ינשוף צייד', note: 'ינשוף מפיל את שלושת האויבים הקרובים', cd: 10 }, note: 'כנפי נוצות ופני ינשוף על הברדס', suit: '#e9f1f8', body: '#c6d8e8', hood: '#ffffff', dark: '#45618a', accent: '#2f7fd1', wrap: '#b4c8da' }
 ];
 // Bonuses. coins, pts, ammo: extra per strike. time: seconds to react. steady: seconds the stone stops sinking.
 // juice: jumps off the suit's charge. boss: extra damage to a boss
@@ -40,7 +44,9 @@ export const SWORDS = [
   { id: 'ice', name: 'Frostbite', price: 850, was: 150, note: 'אחרי מכה, האבן שלך לא שוקעת 4 שניות', trail: '#8fe9ff', steady: 4 },
   { id: 'maul', name: 'Dragon Maul', price: 1000, was: 180, note: 'נזק כפול לבוס', trail: '#ff6a2e', boss: 2 },
   { id: 'crane', name: 'Crane Legacy', price: 1200, was: 200, note: 'כל מכה מקרבת את טעינת החליפה בקפיצה אחת', trail: '#ffe9b0', juice: 1 },
-  { id: 'bolt', name: 'להב ברק', price: 1500, was: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 }
+  { id: 'bolt', name: 'להב ברק', price: 1500, was: 220, note: 'כל מכה מחזירה 2 כוכבים', trail: '#7ff0ff', ammo: 1 },
+  { id: 'fan', name: 'מניפת הטנגו', price: 0, chest: 'maple', note: 'כל מכה מעיפה גם את האויב הבא בתור', trail: '#ffb02c', gust: 1 },
+  { id: 'claw', name: 'טופר הדוב', price: 0, chest: 'snow', note: 'עוד נזק לבוס וקצת יותר זמן להגיב בדו־קרב', trail: '#a8e4ff', boss: 1, time: 0.3 }
 ];
 export const STARS = [
   { id: 'star', name: 'שוריקן', price: 0, note: 'כוכב הנינג׳ה המקורי', spin: 1 },
@@ -51,14 +57,16 @@ export const STARS = [
   { id: 'plasma', name: 'Plasma Disc', price: 700, was: 130, note: 'מתחילים כל משחק עם 2 כוכבים נוספים', spin: 1, extra: 2 },
   { id: 'shadow', name: 'Shadow Boomerang', price: 850, was: 150, note: 'חוזר אליך כשהוא מפיל אויב', spin: 1, again: 1 },
   { id: 'fireball', name: 'כדור אש', price: 1000, was: 170, note: 'עוד 2 נקודות לכל פגיעה', spin: 1, pts: 2, fire: 1 },
-  { id: 'magma', name: 'Magma Star', price: 1200, was: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 }
+  { id: 'magma', name: 'Magma Star', price: 1200, was: 190, note: 'עוד 3 נקודות לכל פגיעה', spin: 1, pts: 3 },
+  { id: 'crescent', name: 'סהר הלילה', price: 0, chest: 'night', note: 'מתחילים עם כוכב נוסף, ועוד מטבע על כל פגיעה', spin: 1, extra: 1, coins: 1 }
 ];
 
 // Sets: an outfit and the weapon made for it, and what the two give together
 export const SETS = {
   samurai: ['sword', 'axe', 'boss'], panda: ['star', 'boomerang', 'stars'], shadow: ['star', 'shadow', 'stars'], dragon: ['sword', 'maul', 'boss'], gold: ['star', 'feather', 'coins'], ember: ['star', 'magma', 'blast'],
   scout: ['sword', 'staff', 'charge'], scarab: ['sword', 'sun', 'coins'], rush: ['star', 'plasma', 'charge'], paw: ['sword', 'ice', 'grip'], crane: ['sword', 'crane', 'charge'],
-  guard: ['star', 'venom', 'boss'], cyber: ['sword', 'bolt', 'charge'], frost: ['sword', 'ice', 'grip'], phoenix: ['star', 'fireball', 'blast'], pharaoh: ['sword', 'scythe', 'coins']
+  guard: ['star', 'venom', 'boss'], cyber: ['sword', 'bolt', 'charge'], frost: ['sword', 'ice', 'grip'], phoenix: ['star', 'fireball', 'blast'], pharaoh: ['sword', 'scythe', 'coins'],
+  kitsune: ['sword', 'fan', 'blast'], rabbit: ['star', 'crescent', 'stars'], owl: ['sword', 'claw', 'boss']
 };
 export const SET_NOTES = { boss: 'עוד נזק לבוס בכל פגיעה', stars: 'כל אויב שנופל מחזיר כוכב', coins: 'עוד 2 מטבעות על כל אויב', blast: 'נחיתה מושלמת מפוצצת את האויב הקרוב', charge: 'היכולת נטענת מהר יותר ב־2 קפיצות', grip: 'לא מחליקים על קרח' };
 
@@ -74,7 +82,7 @@ export function blade(id) {
   const g = new THREE.Group(), add = (...a) => g.add(mesh(...a)), gold = mat('#d9a441', { metalness: 0.4, roughness: 0.4 }), steel = mat('#d5dce4', { metalness: 0.55, roughness: 0.3 });
   const grip = (a, b, m) => add(cyl(0.032, 0.035, b - a), m, [0, 0, (a + b) / 2], [H, 0, 0]);
   const out = (pts, m, z, w = 0.02) => add(flat(pts, w), m, [w / 2, 0, z], [0, -H, 0]);
-  if (/^(staff|sun|ice|maul|crane)$/.test(id)) g.add(makeWeapon(id));
+  if (/^(staff|sun|ice|maul|crane)$/.test(id)) g.add(makeWeapon(id)); if (hasBlade(id)) g.add(makeBlade(id));
   if (id === 'flame') {
     grip(-0.2, 0.1, mat('#3a1512')); add(cyl(0.09, 0.09, 0.03), gold, [0, 0, 0.11], [H, 0, 0]); add(new THREE.SphereGeometry(0.045, 12, 8), glow('#ff5a1f'), [0, 0, -0.22]);
     out([[0, -0.06], [0.2, -0.15, 0.36, -0.05], [0.52, 0.02, 0.62, -0.09], [0.74, 0.02, 1.08, 0.04], [0.82, 0.1, 0.7, 0.07], [0.6, 0.17, 0.46, 0.08], [0.26, 0.17, 0, 0.06]], glow('#ff6a1f', 0.75), 0.12, 0.02);
@@ -95,6 +103,7 @@ export function blade(id) {
 function thrower(id, base) {
   const g = new THREE.Group(), add = (...a) => g.add(mesh(...a));
   if (/^(venom|feather|plasma|shadow|magma)$/.test(id)) { const w = makeWeapon(id); w.scale.setScalar(0.78); g.add(w); }
+  if (id === 'crescent') g.add(moonStar());
   if (id === 'star') add(base.geometry, base.material);
   if (id === 'kunai') { const m = mat('#4d5765', { metalness: 0.45, roughness: 0.35 }); add(new THREE.ConeGeometry(0.085, 0.3, 4), m, [0, 0, 0.15], [H, 0, 0], [1, 1, 0.45]); add(new THREE.ConeGeometry(0.085, 0.09, 4), m, [0, 0, -0.045], [-H, 0, 0], [1, 1, 0.45]); add(cyl(0.022, 0.022, 0.18), mat('#e5342b'), [0, 0, -0.16], [H, 0, 0]); add(new THREE.TorusGeometry(0.045, 0.014, 8, 18), m, [0, 0, -0.29], [H, 0, 0]); }
   if (id === 'boomerang') { add(flat([[0, 0.12], [0.1, 0.1, 0.34, -0.16], [0.36, -0.24, 0.26, -0.2], [0.08, -0.02, 0, -0.01], [-0.08, -0.02, -0.26, -0.2], [-0.36, -0.24, -0.34, -0.16], [-0.1, 0.1, 0, 0.12]], 0.03), mat('#e08a2c'), [0, 0, 0], [H, 0, 0]); for (const s of [1, -1]) add(new RoundedBoxGeometry(0.05, 0.05, 0.13, 2, 0.01), mat('#c22b2b'), [s * 0.23, -0.015, -0.1], [0, s * 0.8, 0]); }
@@ -116,6 +125,7 @@ export function wardrobe(ninja) {
     put('Chest', pivot); return t => { pivot.rotation.x = 0.2 + Math.sin(t * 2.6) * 0.07; pivot.rotation.z = Math.sin(t * 1.7) * 0.03; };
   };
   const make = {
+    ...CITY_SUITS,
     samurai(put) {
       const red = mat('#8f1d22', { side: THREE.DoubleSide }), gold = mat('#e2ab35', { metalness: 0.35, roughness: 0.4 }), dark = mat('#241a1c', { side: THREE.DoubleSide });
       for (let i = 0; i < 3; i++) put('Head', mesh(new THREE.CylinderGeometry(0.5 + i * 0.05, 0.57 + i * 0.05, 0.13, 30, 1, true, Math.PI - 1.85, 3.7), i % 2 ? dark : red, [0, 0.36 - i * 0.1, 0]));
@@ -203,7 +213,7 @@ export function wardrobe(ninja) {
   const own = [J.SwordHand, J.SwordBack, J.Sheath].flatMap(j => [...j.children]), held = {};
   const sword = id => {
     if (id !== 'katana' && !held[id]) {
-      const a = blade(id), b = blade(id), up = /^(axe|scythe|maul|sun|staff)$/.test(id) ? 1 : -1, v = new THREE.Vector3(-0.616, 0.788, 0).multiplyScalar(up), x = new THREE.Vector3(0, 0, 1);
+      const a = blade(id), b = blade(id), up = /^(axe|scythe|maul|sun|staff|fan|claw)$/.test(id) ? 1 : -1, v = new THREE.Vector3(-0.616, 0.788, 0).multiplyScalar(up), x = new THREE.Vector3(0, 0, 1);
       b.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(v, x), v)); b.position.set(up > 0 ? 0.16 : -0.2, up > 0 ? 0 : 0.5, -0.32); b.scale.setScalar(0.9);
       J.SwordHand.add(a); J.SwordBack.add(b); held[id] = [a, b]; ninja.dress?.(held[id]);
     }

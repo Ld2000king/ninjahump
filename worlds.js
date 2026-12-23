@@ -1,18 +1,23 @@
-// The five worlds of the guardians, and the sorcerer's own city after them: colours, the names of their enemies (models in foes.js), what stands on the river banks, and the boss ninja who rules each one.
+// The eight worlds of the guardians, and the sorcerer's own city after them: colours, the names of their enemies (models in foes.js), what stands on the river banks, and the boss ninja who rules each one.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildNinja } from './ninja.js';
 import { draw } from './ink.js';
 import { blade } from './gear.js';
 import { buildWizard } from './mage.js';
+import { BANKS, CITY_BOSSES } from './cities.js';
 
-// The first world takes its colours from the chosen clan
+// The order here is the order of the journey. Players' progress is kept by place in this list, so a new world needs a step in MOVED (progress.js).
+// look: the set enhancedGraphics.js builds for a world of river banks and gates; the others keep their own scenery
 export const WORLDS = [
-  { id: 'valley', name: 'נחל הבמבוק', boss: 'שוגון הבמבוק', foe: 'נינג׳ה דרקון', beast: 'דרקון האש', shot: 'כדור אש', fall: 'למים', bolt: ['#d8f26a', '#6fbf4f'], tones: ['#b9aea4', '#a39c98', '#c9b9a4', '#8f949c'], clay: '#d0633f', rock: '#847c7d' },
+  { id: 'valley', name: 'נחל הבמבוק', boss: 'שוגון הבמבוק', foe: 'נינג׳ה דרקון', beast: 'דרקון האש', shot: 'כדור אש', fall: 'למים', look: 'forest', bolt: ['#d8f26a', '#6fbf4f'], water: '#2f9c94', deep: '#12463f', foam: '#f2fbd8', bank: '#5d9a4c', leaf: '#2f7d4c', fog: '#b4dcae', light: '#fffbe0', tones: ['#b9aea4', '#a39c98', '#c9b9a4', '#8f949c'], clay: '#d0633f', rock: '#847c7d' },
+  { id: 'maple', name: 'יער השלכת', boss: 'מלך הטנגו', foe: 'נינג׳ה שועל', beast: 'צרעה ענקית', shot: 'עוקץ בוער', fall: 'למים', look: 'fire', bolt: ['#ffe14a', '#f2542b'], water: '#1f8f98', deep: '#174265', foam: '#ffe0b0', bank: '#b0602c', fog: '#f7b765', light: '#ffe6c0', tones: ['#a08074', '#8f7064', '#b59680', '#857078'], clay: '#c4482a', rock: '#7a5a52' },
   { id: 'neon', name: 'עיר הניאון', boss: 'רובו־נינג׳ה', foe: 'נינג׳ה רובוט', beast: 'פטרודקטיל מכני', shot: 'כדור פלזמה', fall: 'למים', bolt: ['#ffffff', '#23e0ff'], water: '#2536a0', deep: '#0c1038', foam: '#35e8ff', bank: '#343a5e', fog: '#4b349a', light: '#dcdcff', tones: ['#8c97b8', '#76809f', '#a3aeca', '#68718f'], clay: '#ff3d92', rock: '#4c5478', metal: 0.35 },
   { id: 'ice', name: 'עיר הקרח', boss: 'גולם הקרח', foe: 'נינג׳ה יטי', beast: 'ממותת הקרח', shot: 'כדור שלג', fall: 'למים הקפואים', bolt: ['#ffffff', '#7fd4ff'], water: '#2f97cc', deep: '#0f4675', foam: '#ffffff', bank: '#cfe3ef', fog: '#bfe1f3', light: '#ffffff', tones: ['#93c3dc', '#7fb3d0', '#a6d0e4', '#73a5c6'], clay: '#7a6be0', rock: '#8fb7d0' },
+  { id: 'night', name: 'עיר הפנסים', boss: 'לורד העכבישים', foe: 'נינג׳ה עטלף', beast: 'פנס רפאים', shot: 'כדור רפאים', fall: 'למים', look: 'night', bolt: ['#ffffff', '#ff5a8a'], water: '#236798', deep: '#111648', foam: '#62edff', bank: '#28506e', fog: '#5560b8', light: '#cdd4ff', tones: ['#6c7cb4', '#5e6ea4', '#7f88c0', '#58649a'], clay: '#c0487a', rock: '#46528a' },
   { id: 'lava', name: 'עיר הלבה', boss: 'נינג׳ה המאגמה', foe: 'נינג׳ה שד', beast: 'צב הר געש', shot: 'כדור לבה', fall: 'ללבה', bolt: ['#ffe14a', '#ff4a12'], water: '#ff7414', deep: '#a81a08', foam: '#ffe884', bank: '#3a2a2c', fog: '#7a2a20', light: '#ffd9bd', tones: ['#5d5356', '#6b5f60', '#4e474d', '#776866'], clay: '#c93a1e', rock: '#33282b' },
   { id: 'desert', name: 'עיר הפירמידות', boss: 'המומיה', foe: 'נינג׳ה תן', beast: 'עקרב ענק', shot: 'כדור ארס', fall: 'למים', bolt: ['#eaffb0', '#58d67a'], water: '#1f9f98', deep: '#0b525c', foam: '#fff3cf', bank: '#e3b764', fog: '#f3cf8a', light: '#fff0cf', tones: ['#d6ae78', '#c49a64', '#e4c690', '#b48a5a'], clay: '#b8452a', rock: '#b98f55' },
+  { id: 'snow', name: 'פסגת השלג', boss: 'הדוב הלבן', foe: 'נינג׳ה זאב', beast: 'ינשוף השלג', shot: 'כדור קרח', fall: 'למים הקפואים', look: 'snow', bolt: ['#ffffff', '#8fd0ff'], water: '#2f86bd', deep: '#143f69', foam: '#ffffff', bank: '#e6eef5', fog: '#bfe0f2', light: '#ffffff', tones: ['#8fa6c0', '#7f96b2', '#a6bacf', '#758caa'], clay: '#c0564a', rock: '#8798ae' },
   { id: 'shadow', name: 'עיר הצללים', boss: 'המכשף האפל', foe: 'נינג׳ה צל', beast: 'העין הרואה', shot: 'כדור קסם', fall: 'לתהום', bolt: ['#ffffff', '#c54dff'], water: '#4a1f8f', deep: '#120724', foam: '#d48bff', bank: '#2b1c40', fog: '#4a2378', light: '#dcc6ff', tones: ['#77698f', '#695c82', '#877a9e', '#5d5175'], clay: '#a32b6e', rock: '#3d2f55' }
 ];
 
@@ -23,6 +28,7 @@ const group = (...a) => { const g = new THREE.Group(); g.add(...a); return g; };
 
 // Bank scenery: each world returns makers that are dealt out along both banks. i varies the shape.
 export function scenery(id) {
+  if (BANKS[id]) return BANKS[id]();
   if (id === 'neon') {
     const cols = ['#23e0ff', '#ff3d92', '#ffd23d'], glow = cols.map(c => lit(c, 1)), dark = std('#1d2142'), steel = std('#59628c', { metalness: 0.4 });
     const wall = cols.map((c, n) => { const k = document.createElement('canvas'); k.width = 64; k.height = 128; const x = k.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 64, 128); for (let r = 0; r < 12; r++) for (let q = 0; q < 5; q++) if ((r * 7 + q * 5 + n * 3) % 4) { x.fillStyle = (r + q + n) % 5 ? '#ffe9b0' : c; x.fillRect(5 + q * 12, 5 + r * 10, 7, 6); } const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; return std('#2a2f5c', { emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.9 }); });
@@ -75,6 +81,7 @@ const LOOKS = {
   neon: { suit: '#6c7694', dark: '#252a45', accent: '#ff3d92', skin: '#10142c', wrap: '#4a5272', white: '#35e8ff', arm: 'bolt' },
   ice: { suit: '#86c9e8', dark: '#3d86b3', accent: '#e8f8ff', skin: '#1b4a73', wrap: '#bfe6f7', white: '#ffffff', arm: null },
   lava: { suit: '#3b2a30', dark: '#1f161b', accent: '#ff5a14', skin: '#ff8a1f', wrap: '#4d383d', white: '#fff2a8', arm: 'flame' },
+  ...Object.fromEntries(Object.entries(CITY_BOSSES).map(([k, b]) => [k, b.look])),
   desert: { suit: '#d9c79c', dark: '#8f7a50', accent: '#2a63b8', skin: '#3b2f22', wrap: '#efe2bd', white: '#8dff9a', arm: 'scythe' }
 };
 export function buildBoss(id) {
@@ -86,6 +93,7 @@ export function buildBoss(id) {
   J.SwordHand.children.forEach(o => o.visible = false); J.Shuriken.children.forEach(o => o.visible = false);
   const put = (j, ...a) => { const o = mesh(...a); o.castShadow = true; J[j].add(o); return o; };
   if (c.arm) { const w = blade(c.arm); w.position.set(0, -0.04, 0); w.scale.setScalar(1.12); J.HandR.add(w); }
+  if (CITY_BOSSES[id]) { const add = (j, g, m, p, s = [1, 1, 1], r = [0, 0, 0]) => { const o = mesh(g, m, ...p, ...s, r); (J[j] || j).add(o); return o; }; tick.push(CITY_BOSSES[id].dress(J, M, { add, move: add })); }
   if (id === 'valley') {
     const straw = std('#d8b765', { flatShading: true }), cane = std('#7fae45'), knot = std('#4f7a2c'), leaf = std('#5aa03c', { side: THREE.DoubleSide });
     put('Head', new THREE.ConeGeometry(0.92, 0.5, 18), straw, 0, 0.88, -0.02, 1, 1, 1, [0.08, 0, 0]); put('Head', ringG, std('#a07c36'), 0, 0.65, -0.04, 0.88, 0.88, 0.7, [1.65, 0, 0]);

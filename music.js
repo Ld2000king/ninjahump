@@ -34,6 +34,16 @@ export const SONGS = {
     drums: { light: { taiko: 'x.......x.......', wood: '....x..x....x...' }, full: { taiko: 'x..x..x.x..x....', wood: '....x.......x..x', shaker: 'x.x.x.x.x.x.x.x.' } },
     form: [['A', 'flute', 'light'], ['B', 'koto', 'full'], ['A', 'koto', 'light'], ['B', 'flute', 'full']]
   },
+  // Maple forest: an autumn festival, flutes over quick drums
+  maple: {
+    bpm: 116, arp: ['koto', '0 3 2 4 0 3 4 2', 0.28], bass: ['pluck', 'x.xox.x.', 0.44], pad: 0.3, leadVol: 0.44,
+    parts: {
+      A: { chords: 'D2m D2m C3 A2m A#2 C3 D2m D2m', lead: 'D5 - F5 G5 A5 - G5 F5 | D5 - - F5 D5 - C5 - | E5 - G5 A5 C6 - A5 G5 | E5 - D5 C5 A4 - - - | D5 - F5 A5 A#5 - A5 F5 | G5 - E5 G5 C6 - - A5 | A5 - G5 F5 D5 - F5 G5 | D5 - - - - - . .' },
+      B: { chords: 'A#2 C3 D2m D2m G2m A2m A#2 A2', lead: 'F5 - A#5 - D6 - C6 A#5 | G5 - C6 - E6 - D6 C6 | D6 - A5 - F5 - A5 C6 | D6 - - - A5 - G5 - | A#5 - G5 A#5 D6 - A#5 G5 | A5 - E5 A5 C6 - A5 - | A#5 - A5 G5 F5 - D5 F5 | E5 - - - A4 - C#5 E5' }
+    },
+    drums: { light: { taiko: 'x...x.x.x.......', wood: '..x...x...x.x...' }, full: { taiko: 'x..xx.x.x..x.xx.', wood: '..x...x...x...x.', shaker: 'x.x.x.x.x.x.x.x.' } },
+    form: [['A', 'flute', 'light'], ['B', 'flute', 'full'], ['A', 'koto', 'full'], ['B', 'reed', 'full']]
+  },
   // Neon city: synthesizers
   neon: {
     bpm: 122, arp: ['blip', '0 3 2 4 3 5 4 2', 0.16], bass: ['synth', 'xxoxxxox', 0.34], pad: 0.3, leadVol: 0.26,
@@ -54,6 +64,16 @@ export const SONGS = {
     drums: { none: { shaker: 'x.......x.......' }, soft: { taiko: 'x.........x.....', shaker: 'x...x...x...x...' } },
     form: [['A', 'bell', 'none'], ['B', 'flute', 'soft'], ['A', 'koto', 'soft'], ['B', 'bell', 'soft']]
   },
+  // Lantern city: a night walk among the lights
+  night: {
+    bpm: 94, arp: ['koto', '0 . 2 4 . 3 . 2', 0.26], bass: ['pluck', 'x...x..x', 0.42], pad: 0.6, leadVol: 0.38,
+    parts: {
+      A: { chords: 'F#2m D2 E2 C#2m F#2m D2 B2m C#2', lead: 'C#5 - F#5 - A5 - G#5 F#5 | F#5 - - D5 A4 - - - | B4 - E5 - G#5 - F#5 E5 | C#5 - - - E5 - G#5 - | A5 - - F#5 C#6 - A5 - | F#5 - A5 - D6 - - C#6 | B5 - F#5 - D5 - F#5 B5 | G#5 - - - F5 - C#5 -' },
+      B: { chords: 'D2 E2 F#2m A2 D2 E2 F#2m F#2m', lead: 'A5 - - F#5 D5 - F#5 A5 | B5 - - G#5 E5 - - - | C#6 - A5 - F#5 - A5 - | E5 - - C#5 E5 - A5 - | D6 - C#6 A5 F#5 - A5 D6 | E6 - - B5 G#5 - B5 - | C#6 - A5 - F#5 - G#5 A5 | F#5 - - - - - . .' }
+    },
+    drums: { hush: { shaker: 'x.....x.x.....x.', wood: '........x.......' }, walk: { taiko: 'x.......x..x....', wood: '....x.......x..x', shaker: 'x...x...x...x...' } },
+    form: [['A', 'koto', 'hush'], ['B', 'bell', 'walk'], ['A', 'flute', 'walk'], ['B', 'koto', 'walk']]
+  },
   // Lava city: war drums and horns
   lava: {
     bpm: 114, arp: ['koto', '0 0 1 0 2 0 1 0', 0.3], bass: ['synth', 'x.xxx.xx', 0.3], pad: 0.25, leadVol: 0.36,
@@ -73,6 +93,16 @@ export const SONGS = {
     },
     drums: { light: { taiko: 'x.....x.........', wood: '..x.x...x.x.x...' }, full: { taiko: 'x..x..x.x...x...', wood: '..x.x.x...x.x.xx', shaker: 'x.x.x.x.x.x.x.x.' } },
     form: [['A', 'reed', 'light'], ['B', 'koto', 'full'], ['A', 'koto', 'full'], ['B', 'reed', 'full']]
+  },
+  // Snow peak: a brave climb in the wind
+  snow: {
+    bpm: 108, arp: ['bell', '0 2 4 2 3 4 5 4', 0.12], bass: ['pluck', 'x..xx.x.', 0.44], pad: 0.5, leadVol: 0.4,
+    parts: {
+      A: { chords: 'E2 B2 C#3m A2 E2 B2 A2 B2', lead: 'G#4 - B4 E5 - - F#5 G#5 | F#5 - D#5 - B4 - - - | E5 - G#5 - C#6 - B5 G#5 | A5 - - E5 C#5 - E5 - | G#5 - B5 - E6 - D#6 B5 | F#5 - B5 - D#6 - - - | C#6 - A5 - E5 - A5 C#6 | B5 - - - F#5 - D#5 -' },
+      B: { chords: 'A2 B2 G#2m C#3m A2 B2 E2 E2', lead: 'C#6 - A5 C#6 E6 - C#6 A5 | D#6 - B5 - F#5 - B5 - | B5 - G#5 - D#5 - G#5 B5 | C#6 - - - G#5 - E5 - | A5 - C#6 - E6 - - D#6 | B5 - F#5 B5 D#6 - F#6 - | E6 - B5 - G#5 - B5 - | E5 - - - - - . .' }
+    },
+    drums: { climb: { taiko: 'x.....x.x.......', shaker: 'x...x...x...x...' }, storm: { taiko: 'x..x..x.x..x..x.', wood: '....x.......x...', shaker: 'x.x.x.x.x.x.x.x.' } },
+    form: [['A', 'flute', 'climb'], ['B', 'brass', 'storm'], ['A', 'koto', 'storm'], ['B', 'flute', 'storm']]
   },
   // The sorcerer's city
   shadow: {

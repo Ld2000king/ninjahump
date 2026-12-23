@@ -1,12 +1,13 @@
 // Optional pass. Only owned materials and geometry are disposed. The game keeps
 // its actors, simulation, world palettes and original water across switches.
 export function createGraphics(
-  { THREE: T, scene, cam, renderer, water, bankG, deco, sun, hemi, N, stones, tones },
+  { THREE: T, scene, cam, renderer, water, bankG, deco, sun, hemi, N, stones, tones, dark },
   world,
-  clan,
+  look,
 ) {
-  const valley = world === 0,
-    mode = valley ? ({ night: 2, fire: 1, forest: 0, snow: 3 }[clan] ?? 0) : 0;
+  // look: which of the four sets of banks, trees and gates to build. Worlds without one keep their own scenery
+  const valley = !!look,
+    mode = { night: 2, fire: 1, forest: 0, snow: 3 }[look] ?? 0;
   let frames = 0;
   const V = (...a) => new T.Vector3(...a),
     C = (x) => new T.Color(x),
@@ -365,7 +366,7 @@ gl_FragColor=vec4(mix(c,fog,smoothstep(14.,31.,d)),1.);
         const u = liquid.uniforms;
         for (const k of ['water', 'deep', 'foam', 'fog']) u[k].value.copy(base.uniforms[k].value);
         u.flare.value.copy(u.foam.value);
-        u.night.value = +(world === 1 || world === 5);
+        u.night.value = +!!dark;
         edgeLight.color.copy(u.foam.value);
         edgeLight.intensity = 6;
         key.intensity = 0.68;
@@ -482,5 +483,5 @@ gl_FragColor=vec4(mix(c,fog,smoothstep(14.,31.,d)),1.);
     });
     for (const r of owned) r.dispose();
   }
-  return { render, dispose, world, clan };
+  return { render, dispose, world, look };
 }

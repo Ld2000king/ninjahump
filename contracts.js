@@ -14,8 +14,8 @@ export const JOBS = {
   power: { note: 'השתמש {n} פעמים ביכולת של החליפה', goals: [4, 8, 12] },
   boss: { one: 'נצח בוס אחד', note: 'נצח {n} בוסים', goals: [1, 2, 3] },
   race: { one: 'נצח מרוץ אחד', note: 'נצח {n} מרוצים', goals: [1, 2, 3] },
-  ice: { note: 'נחת על {n} אבני קרח חלקות', goals: [8, 16, 28], world: 3 },
-  vent: { note: 'נחת על {n} אבנים עם גייזר', goals: [4, 8, 14], world: 4 }
+  ice: { note: 'נחת על {n} אבני קרח חלקות', goals: [8, 16, 28], world: 4 },
+  vent: { note: 'נחת על {n} אבנים עם גייזר', goals: [4, 8, 14], world: 6 }
 };
 const PAY = [20, 40, 70];
 export const goalOf = c => JOBS[c.id].goals[c.lv], payOf = c => PAY[c.lv];

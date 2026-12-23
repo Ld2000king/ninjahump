@@ -2,14 +2,14 @@
 const EN = {
   'שלב {n}': 'Level {n}', 'מטבעות': 'Coins', 'צליל פועל': 'Sound on', 'צליל כבוי': 'Sound off', 'מוזיקה פועלת': 'Music on', 'מוזיקה כבויה': 'Music off',
   'התקדמות במרוץ': 'Race progress', 'בוט': 'Bot', 'את/ה': 'You', 'חרב': 'Sword', 'מלכודת': 'Trap', 'כוכב': 'Star',
-  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'תחרות נגד בוט': 'Race a bot', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
+  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
   'חליפות': 'Outfits', 'חרבות': 'Blades', 'כוכבים': 'Stars', 'סגור': 'Close', 'קומיקס פתיחה': 'Opening comic', 'דילוג': 'Skip',
   'המטבעות והקניות נשמרים בחשבון שלך': 'Coins and purchases are saved to your account', 'המטבעות והקניות נשמרים בדפדפן הזה': 'Coins and purchases are saved in this browser',
   'פעיל': 'Active', 'עוד {n}': '{n} more',
   'עכשיו! הכה בחרב': 'Now! Strike with your sword', 'קפוץ לאבן בלי סימון!': 'Jump to an unmarked stone!', 'קפוץ! הוא מכוון אליך': 'Jump! It is aiming at you', 'אש בדרך! קפוץ לאבן אחרת': 'Incoming! Jump to another stone',
   'לחץ כדי להכות בחרב': 'Tap to strike with your sword', 'זרוק כוכב, הכה או עקוף': 'Throw a star, strike or go around',
   'ראשונים לשער מנצחים! כוכב עוצר, חרב מפילה מקרוב, מלכודת תוקעת': 'First to the gate wins! Stars stun, the sword knocks down up close, traps hold',
-  'סערת להבים!': 'Blade storm!', 'הבועה הצילה אותך!': 'The bubble saved you!', 'מרוץ מול בוט': 'Race vs bot', 'מושלם!': 'Perfect!',
+  'סערת להבים!': 'Blade storm!', 'הבועה הצילה אותך!': 'The bubble saved you!', 'מושלם!': 'Perfect!',
   'שיא חדש: {n}': 'New record: {n}', '{boss} ניצח הפעם': '{boss} won this time', '{shot} פגע בך': '{shot} hit you', 'נפלת מול {foe}': '{foe} got you', 'פלופ! נפלת': 'Splash! You fell',
   'הנינג׳ה רטוב, אבל גאה.': 'A wet ninja, but a proud one.', '{score} נקודות, אויב אחד הובס. השיא שלך: {best}': '{score} points, 1 enemy beaten. Your best: {best}', '{score} נקודות, {kills} אויבים הובסו. השיא שלך: {best}': '{score} points, {kills} enemies beaten. Your best: {best}',
   'ניצחת במרוץ!': 'You won the race!', 'הבוט הגיע ראשון': 'The bot got there first', 'הגעת ראשונים לשער. קיבלת {n} מטבעות.': 'You reached the gate first. You earned {n} coins.', 'הגעת לאבן {top} מתוך {goal}. קיבלת {n} מטבעות.': 'You reached stone {top} of {goal}. You earned {n} coins.',
@@ -19,7 +19,7 @@ const EN = {
   'המשחק לא נטען. נסה לרענן את הדף.': 'The game did not load. Try refreshing the page.',
   'סובב את הטלפון לאורך': 'Turn your phone upright', 'התקנה למסך הבית': 'Add to home screen', 'להתקנה: לחץ על כפתור השיתוף של הדפדפן ואז ״הוסף למסך הבית״.': 'To install: tap your browser’s share button, then “Add to Home Screen”.',
   // Menu, profile and achievements
-  'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מרוץ נגד בוט': 'Race a bot', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'עצירה': 'Pause', 'המשחק נעצר': 'Paused', 'המשך לשחק': 'Keep playing', 'תפריט ראשי': 'Main menu', 'היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.': 'Leaving ends this run. Your coins and contract progress are kept.', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
+  'שחק': 'Play', 'משחק אינסופי': 'Endless run', 'מירוץ נינג׳ות': 'Ninja Race', 'הישגים': 'Achievements', 'פרופיל': 'Profile', 'תפריט': 'Menu', 'עצירה': 'Pause', 'המשחק נעצר': 'Paused', 'המשך לשחק': 'Keep playing', 'תפריט ראשי': 'Main menu', 'היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.': 'Leaving ends this run. Your coins and contract progress are kept.', 'חזרה': 'Back', 'בחר מצב משחק': 'Choose a mode',
   'כמה רחוק תגיע? השיא שלך: {best}': 'How far can you get? Your best: {best}', 'ראשונים לאבן ה-30. ניצחונות: {n}': 'First to stone 30. Wins: {n}', 'שלום, {name}!': 'Hi, {name}!', 'ברוך הבא, נינג׳ה!': 'Welcome, ninja!',
   'השם שלך': 'Your name', 'נינג׳ה': 'Ninja', 'צבע השבט': 'Clan colour', 'הנתונים שלי': 'My numbers', 'שיא': 'Best', 'משחקים': 'Runs', 'אבנים': 'Stones', 'מושלמות': 'Perfects', 'אויבים': 'Enemies', 'בוסים': 'Bosses', 'מרוצים': 'Races', 'ניצחונות': 'Wins', 'מטבעות שנאספו': 'Coins earned',
   'טירון': 'Rookie', 'לוחם': 'Warrior', 'מאסטר': 'Master', 'אגדה': 'Legend', 'השגת {n} מתוך {all}': '{n} of {all} unlocked', 'הישג: {name} (+{n} מטבעות)': 'Achievement: {name} (+{n} coins)',
@@ -36,6 +36,28 @@ const EN = {
   // The Armory
   'קצת יותר זמן להגיב בדו־קרב': 'A little more time to react in a duel', 'עוד 2 מטבעות על כל אויב': '2 more coins per enemy', 'אחרי מכה, האבן שלך לא שוקעת 4 שניות': 'After a strike your stone stops sinking for 4 seconds', 'נזק כפול לבוס': 'Double damage to bosses', 'כל מכה מקרבת את טעינת החליפה בקפיצה אחת': 'Every strike charges your outfit by one jump',
   'פי 3 נזק לבוס': 'Triple damage to bosses', 'עוד מטבע על כל פגיעה': 'One more coin per hit', 'מתחילים כל משחק עם 2 כוכבים נוספים': 'Start every run with 2 extra stars', 'חוזר אליך כשהוא מפיל אויב': 'Comes back when it takes down an enemy', 'עוד 3 נקודות לכל פגיעה': '3 more points per hit',
+  // The maple forest, the lantern city and the snow peak
+  'יער השלכת': 'Maple Forest', 'מלך הטנגו': 'Tengu King', 'נינג׳ה שועל': 'Fox Ninja', 'צרעה ענקית': 'Giant Hornet', 'עוקץ בוער': 'A burning sting',
+  'עיר הפנסים': 'Lantern City', 'לורד העכבישים': 'Spider Lord', 'נינג׳ה עטלף': 'Bat Ninja', 'פנס רפאים': 'Ghost Lantern', 'כדור רפאים': 'A ghost fireball',
+  'פסגת השלג': 'Snow Peak', 'הדוב הלבן': 'White Bear', 'נינג׳ה זאב': 'Wolf Ninja', 'ינשוף השלג': 'Snow Owl', 'כדור קרח': 'An ice ball', 'חדש!': 'New!',
+  'שועל השלכת': 'Maple Fox', 'כפיל עלים': 'Leaf decoy', 'כפיל סופג במקומך את הנפילה או המכה הבאה': 'A decoy takes your next fall or hit for you', 'מסכת פסטיבל וחמישה זנבות': 'A festival mask and five tails', 'הכפיל ספג את המכה!': 'The decoy took the hit!', 'הכפיל נפל במקומך!': 'The decoy fell for you!',
+  'ארנב הירח': 'Moon Rabbit', 'אור ירח': 'Moonlight', 'נקודות כפולות ל־10 שניות. מול בוס ובמרוץ מאט את הזמן': 'Double points for 10 seconds. Slows time against bosses and in races', 'אוזניים ארוכות וסהר זוהר על הגב': 'Long ears and a glowing crescent on the back',
+  'ינשוף צייד': 'Hunting owl', 'ינשוף מפיל את שלושת האויבים הקרובים': 'An owl takes down the three nearest enemies', 'כנפי נוצות ופני ינשוף על הברדס': 'Feathered wings and an owl face on the hood', 'נצוד!': 'Hunted!',
+  'מניפת הטנגו': 'Tengu Fan', 'כל מכה מעיפה גם את האויב הבא בתור': 'Every strike also blows away the next enemy', 'עף ברוח!': 'Blown away!', 'טופר הדוב': 'Bear Claw', 'עוד נזק לבוס וקצת יותר זמן להגיב בדו־קרב': 'More damage to bosses and a little more time in a duel', 'סהר הלילה': 'Night Crescent', 'מתחילים עם כוכב נוסף, ועוד מטבע על כל פגיעה': 'Start with an extra star, and one more coin per hit',
+  'קל כמו עלה: כמעט לא עוצר לחשוב בין קפיצה לקפיצה': 'Light as a leaf: hardly stops to think between jumps', 'מכה מקרוב שוב ושוב. אל תישאר לידו!': 'Strikes up close again and again. Do not stay near!', 'פרווה עבה: מתאושש מכל פגיעה במהירות': 'Thick fur: recovers quickly from every hit',
+  // Kyu's lesson
+  'קיו': 'Kyu', 'המשך': 'Next', 'דילוג על ההדרכה': 'Skip the lesson', 'יוצאים לדרך!': 'Let’s go!', 'שיעור עם קיו': 'A lesson with Kyu', 'ללמוד שוב את כללי המשחק': 'Learn the rules again', 'יפה!': 'Nice!', 'מעולה!': 'Great!', 'ככה עושים את זה!': 'That’s the way!', 'וואו!': 'Wow!',
+  'היי! אני קיו, הנינג׳ה הכי קטן בנחל. בוא, אלמד אותך את הכללים!': 'Hi! I’m Kyu, the smallest ninja on the river. Come, I’ll teach you the rules!',
+  'שים אצבע על המסך, גרור לכיוון האבן ושחרר. ככה קופצים!': 'Put a finger on the screen, drag toward the stone and let go. That’s how you jump!',
+  'כוון למרכז האבן: נחיתה מושלמת שווה יותר נקודות, ומטבעות מחכים באמצע.': 'Aim for the middle of the stone: a perfect landing gives more points, and coins wait there.',
+  'האבנים שוקעות כשעומדים עליהן! אל תתעכב, קפוץ הלאה.': 'Stones sink while you stand on them! Don’t wait, jump on.',
+  'אויב! קפוץ לאבן שלו, ואז לחץ על המסך כדי להכות בחרב. במשחק אמיתי צריך למהר!': 'An enemy! Jump to its stone, then tap the screen to strike with your sword. In a real run, be quick!',
+  'עוד אחד! הפעם מרחוק: לחץ על הכפתור הזוהר וזרוק כוכב.': 'Another one! This time from afar: tap the glowing button to throw a star.',
+  'לכל חליפה יש יכולת משלה, והיא נטענת כשקופצים. היא מוכנה, לחץ עליה!': 'Every outfit has its own power, which charges as you jump. It’s ready, tap it!',
+  'והנה הדרקון! הוא נושא אותך קדימה, ומול בוס הוא נושך חזק. קרא לו!': 'And here’s the dragon! It carries you forward, and bites bosses hard. Call it!',
+  'תיבת אוצר! קפוץ עליה. בכל עיר מסתתרים בתיבות חליפה וכלי נשק מיוחדים.': 'A treasure chest! Jump on it. The chests of every city hide a special outfit and weapons.',
+  'בכל עיר מחכה בוס. לחץ על אבן בלי סימון אדום כדי להתחמק, וכשהוא מותש לחץ עליו כדי להכות!': 'A boss waits in every city. Tap a stone with no red mark to dodge, and when the boss is worn out, tap it to strike!',
+  'זהו, אתה מוכן! נצח את השומרים, הבס את המכשף והצל את הנסיכה. בהצלחה!': 'You’re ready! Beat the guardians, defeat the sorcerer and save the princess. Good luck!',
   // Treasure chests and the suits inside them
   'תיבה! קפוץ עליה כדי לפתוח': 'A chest! Jump on it to open it', 'חליפה חדשה!': 'New outfit!', 'נשק חדש!': 'New weapon!', 'מחכה לך בחנות. לחץ כדי להמשיך': 'Waiting in the shop. Tap to go on', 'כבר יש לך את החליפה': 'You already have this outfit', 'מטבעות!': 'Coins!', 'אוצר!': 'Treasure!', 'אופס, מקפצה!': 'Oops, a spring!', 'זינוק קדימה!': 'Leap ahead!',
   'נוצל': 'Used', 'מוכן': 'Ready', 'נחסם!': 'Blocked!', 'לייזר!': 'Laser!', 'קמת לתחייה!': 'You rose again!', 'מתיבה': 'Chest', 'מחכה בתיבות: {world}': 'In chests: {world}', '{name}: {note}.': '{name}: {note}.',
@@ -53,7 +75,7 @@ const EN = {
   'בצע {n} נחיתות מושלמות ברצף': 'Make {n} perfect landings in a row', 'הגע לאבן {n} במשחק אחד': 'Reach stone {n} in one run', 'צבור {n} נקודות במשחק אחד': 'Score {n} points in one run', 'אסוף {n} מטבעות במשחק אחד': 'Collect {n} coins in one run', 'הפל {n} אויבים עם כוכבים': 'Beat {n} enemies with stars', 'הפל {n} אויבים עם החרב': 'Beat {n} enemies with your blade', 'הפל {n} אויבים גדולים': 'Beat {n} beasts', 'פתח {n} תיבות': 'Open {n} chests', 'השתמש {n} פעמים ביכולת של החליפה': 'Use your outfit’s power {n} times', 'נחת על {n} אבני קרח חלקות': 'Land on {n} slippery stones', 'נחת על {n} אבנים עם גייזר': 'Land on {n} geyser stones',
   'סט פעיל!': 'Set bonus on!', 'פיצוץ!': 'Blast!', 'סט עם {name}': 'Set with {name}', 'עוד נזק לבוס בכל פגיעה': 'extra damage to bosses with every hit', 'כל אויב שנופל מחזיר כוכב': 'every beaten enemy returns a star', 'נחיתה מושלמת מפוצצת את האויב הקרוב': 'a perfect landing blasts the nearest enemy', 'היכולת נטענת מהר יותר ב־2 קפיצות': 'the power charges 2 jumps sooner', 'לא מחליקים על קרח': 'no slipping on ice',
   // Race stages
-  'קל': 'Easy', 'רגיל': 'Normal', 'קשה': 'Hard', 'רמת קושי': 'Difficulty', 'מסע המרוצים': 'The race trail', 'מפת השלבים': 'Stage map', 'למרוץ': 'Race!', 'שלב {n} מתוך {all}': 'Stage {n} of {all}', 'יריב בחליפה אקראית. ראשונים לאבן {n}': 'A rival in a random outfit. First to stone {n}',
+  'קל': 'Easy', 'רגיל': 'Normal', 'קשה': 'Hard', 'רמת קושי': 'Difficulty', 'מפת השלבים': 'Stage map', 'למרוץ': 'Race!', 'שלב {n} מתוך {all}': 'Stage {n} of {all}', 'יריב בחליפה אקראית. ראשונים לאבן {n}': 'A rival in a random outfit. First to stone {n}',
   'ניצחת בשלב {n}!': 'Stage {n} won!', 'ניצחת את כל המסלול!': 'You beat the whole trail!', '{name} הגיע ראשון': '{name} got there first', 'לשלב הבא': 'Next stage', 'התחמק!': 'Dodged!',
   'קופץ לפעמים שתי שורות בבת אחת': 'Sometimes leaps two rows at once', 'יורה על האבן שלך וגם על הבאה': 'Fires at your stone and the next one too', 'משאיר מלכודת על כל אבן שהוא עוזב': 'Leaves a trap on every stone behind it', 'זורק כוכבים כמעט בלי הפסקה': 'Throws stars almost without a break', 'מתחמק כמעט מכל דבר': 'Dodges almost everything',
   // Race

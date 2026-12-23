@@ -14,13 +14,18 @@ export const ACHIEVEMENTS = [
   { id: 'boss1', icon: '鬼', name: 'מפיל בוסים', note: 'נצח בוס ראשון', key: 'bosses', goal: 1, reward: 30 },
   { id: 'boss5', icon: '覇', name: 'שליט העולמות', note: 'נצח {n} בוסים', key: 'bosses', goal: 5, reward: 80 },
   { id: 'world5', icon: '旅', name: 'מטייל', note: 'הגע ל־{n} עולמות', key: 'worlds', goal: 5, reward: 70 },
-  { id: 'promise', icon: '姫', name: 'הבטחה אחת', note: 'הבס את המכשף והצל את הנסיכה', key: 'beaten', goal: 6, reward: 200 },
+  { id: 'promise', icon: '姫', name: 'הבטחה אחת', note: 'הבס את המכשף והצל את הנסיכה', key: 'beaten', goal: 9, reward: 200 },
   { id: 'win1', icon: '勝', name: 'ניצחון ראשון', note: 'נצח את הבוט במרוץ', key: 'wins', goal: 1, reward: 20 },
   { id: 'win10', icon: '冠', name: 'אלוף המרוצים', note: 'נצח {n} מרוצים', key: 'wins', goal: 10, reward: 60 },
   { id: 'buy1', icon: '買', name: 'קנייה ראשונה', note: 'קנה פריט בחנות', key: 'items', goal: 1, reward: 10 },
   { id: 'buy5', icon: '蔵', name: 'אספן', note: 'קנה {n} פריטים בחנות', key: 'items', goal: 5, reward: 40 }
 ];
 
+// Saves from before the maple forest, the lantern city and the snow peak joined the journey (v below 2) count six worlds and fifteen race stages.
+// These turn such numbers into places in the longer journey, so nobody loses a world that was already open.
+const MOVED = [0, 1, 3, 4, 6, 7, 9];
+export const SAVE = 2, NEW_WORLDS = ['maple', 'night', 'snow'], movedWorlds = n => MOVED[Math.min(6, n)];
+export const movedStages = n => { n = Math.min(15, Math.max(0, Math.floor(+n) || 0)); return n % 3 ? (movedWorlds(Math.floor(n / 3) + 1) - 1) * 3 + n % 3 : movedWorlds(n / 3) * 3; };
 export const cleanStats = d => Object.fromEntries(STATS.map(k => [k, Math.max(0, Math.floor(+d?.[k]) || 0)]));
 export const cleanDone = d => Array.isArray(d) ? [...new Set(d.filter(id => ACHIEVEMENTS.some(a => a.id === id)))] : [];
 export const rank = done => T(done >= 12 ? 'אגדה' : done >= 8 ? 'מאסטר' : done >= 4 ? 'לוחם' : 'טירון');

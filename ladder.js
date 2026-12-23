@@ -1,6 +1,6 @@
-// The race ladder: fifteen stages on the world map, three to a world, and the third is a race against the world's boss.
+// The race ladder: twenty-four stages on the world map, three to a world, and the third is a race against the world's boss.
 // Tuning: k runs from 0 (gentlest) to 1 (fiercest); every number below is [at k = 0, at k = 1].
-export const STAGES = Array.from({ length: 15 }, (_, i) => ({ i, world: Math.floor(i / 3), boss: i % 3 === 2, goal: [20, 24, 28][i % 3] }));
+export const STAGES = Array.from({ length: 24 }, (_, i) => ({ i, world: Math.floor(i / 3), boss: i % 3 === 2, goal: [20, 24, 28][i % 3] }));
 export const TIERS = [
   { id: 'easy', name: 'קל', from: 0, to: 0.46, pay: 1 },
   { id: 'normal', name: 'רגיל', from: 0.3, to: 0.69, pay: 1.5 },
@@ -9,13 +9,16 @@ export const TIERS = [
 // Each boss brings one trick to the race
 export const TRICKS = {
   valley: { note: 'קופץ לפעמים שתי שורות בבת אחת', set: k => ({ double: 0.16 + k * 0.2 }) },
+  maple: { note: 'קל כמו עלה: כמעט לא עוצר לחשוב בין קפיצה לקפיצה', set: k => ({ think: [0.95 - k * 0.83, 1.35 - k * 1.08] }) },
   neon: { note: 'יורה על האבן שלך וגם על הבאה', set: () => ({ volley: true }) },
   ice: { note: 'משאיר מלכודת על כל אבן שהוא עוזב', set: () => ({ trapOdds: 1 }) },
+  night: { note: 'מכה מקרוב שוב ושוב. אל תישאר לידו!', set: k => ({ bladeEvery: [3.2 - k * 1.4, 5 - k * 2] }) },
   lava: { note: 'זורק כוכבים כמעט בלי הפסקה', set: k => ({ starEvery: [3 - k * 1.2, 4.4 - k * 1.6] }) },
-  desert: { note: 'מתחמק כמעט מכל דבר', set: k => ({ dodge: 0.7 + k * 0.2, dodgeCd: 2.4 - k * 0.6 }) }
+  desert: { note: 'מתחמק כמעט מכל דבר', set: k => ({ dodge: 0.7 + k * 0.2, dodgeCd: 2.4 - k * 0.6 }) },
+  snow: { note: 'פרווה עבה: מתאושש מכל פגיעה במהירות', set: k => ({ stun: 0.75 - k * 0.3, stuck: 1.05 - k * 0.45, fallTime: 1.15 - k * 0.2 }) }
 };
 export function rival(stage, tier, world) {
-  const s = STAGES[stage], d = TIERS[tier], k = Math.min(1, d.from + (d.to - d.from) * stage / 14 + (s.boss ? 0.05 : 0)), at = (a, b) => a + (b - a) * k;
+  const s = STAGES[stage], d = TIERS[tier], k = Math.min(1, d.from + (d.to - d.from) * stage / (STAGES.length - 1) + (s.boss ? 0.05 : 0)), at = (a, b) => a + (b - a) * k;
   return {
     goal: s.goal, tough: k * 60,
     think: [at(1.3, 0.12), at(1.95, 0.3)], pace: at(1.1, 0.78), miss: at(0.12, 0.015), catchUp: at(0.15, 0.4), easeOff: at(0.8, 0.08), lead: at(3, 6),
