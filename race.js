@@ -24,12 +24,12 @@ export function createRace({ scene, stones, TOP, fx, me }) {
   let L = { ...R };
   // Who can race: a ninja in any outfit from the shop, or the boss of a world. One of them is on the river at a time
   const cast = (D, scale, tick) => {
-    const mixer = new THREE.AnimationMixer(D.root), act = n => mixer.clipAction(D.clips.find(c => c.name === n)), c = { N: D.root, mixer, tick, idle: act('Idle'), jump: act('Jump'), slashA: act('Attack'), throwA: act('Throw') };
+    const mixer = new THREE.AnimationMixer(D.root), act = n => mixer.clipAction(D.clips.find(c => c.name === n)), c = { N: D.root, D, mixer, tick, idle: act('Idle'), jump: act('Jump'), slashA: act('Attack'), throwA: act('Throw') };
     for (const a of [c.jump, c.slashA, c.throwA]) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; } c.slashA.timeScale = 1.7; c.throwA.timeScale = 1.45; D.root.scale.setScalar(scale); D.root.visible = false; scene.add(D.root); return c;
   };
   const ninja = buildHero(LOOK), closet = wardrobe(ninja), base = ninja.joints.Shuriken.children[0], racer = cast(ninja, 0.8, t => closet.tick(t)), bosses = {}; base.visible = false;
-  let N, mixer, idle, jump, slashA, throwA, tick, tall = 0, star = STARS[0];
-  const field = c => { if (N) N.visible = false; ({ N, mixer, idle, jump, slashA, throwA, tick } = c); }; field(racer);
+  let N, mixer, idle, jump, slashA, throwA, tick, D, tall = 0, star = STARS[0];
+  const field = c => { if (N) N.visible = false; ({ N, D, mixer, idle, jump, slashA, throwA, tick } = c); }; field(racer);
   const any = l => l[Math.floor(Math.random() * l.length)];
   // now: the action on show. An action that never ran still reports full weight, so weights cannot tell
   let now = null;
@@ -79,9 +79,11 @@ export function createRace({ scene, stones, TOP, fx, me }) {
     N.visible = arrow.visible = true; N.position.set(p.x, TOP, p.z); N.rotation.set(0, 0, 0); mixer.stopAllAction(); idle.reset().setEffectiveWeight(1).play(); now = idle;
     me.meet(true);
   };
+  // The race is over: clear the river and hand the rival over to the ceremony
+  W.bow = () => { W.staged = true; arrow.visible = warn.visible = myDaze.visible = botDaze.visible = false; for (const x of [...traps]) unplant(x); for (const q of [...shots]) clearShot(q); return { root: N, mixer, clips: D.clips, joints: D.joints, tall }; };
   W.weights = () => [idle, jump, slashA, throwA].map(a => a.isRunning() || a.paused ? a.getEffectiveWeight() : 0);
   W.stop = () => {
-    W.on = false; N.visible = arrow.visible = gate.visible = warn.visible = myDaze.visible = botDaze.visible = false;
+    W.on = W.staged = false; N.visible = arrow.visible = gate.visible = warn.visible = myDaze.visible = botDaze.visible = false;
     for (const x of [...traps]) unplant(x); for (const q of [...shots]) clearShot(q);
   };
 
@@ -187,7 +189,7 @@ export function createRace({ scene, stones, TOP, fx, me }) {
 
   // dt is real time; wdt slows down with the slow-time power
   W.update = (dt, wdt) => {
-    if (!W.on) return; time += dt;
+    if (!W.on) return; time += dt; if (W.staged) { arrow.visible = myDaze.visible = botDaze.visible = false; mixer.update(dt); tick(time); return; }
     if (count > 0) { const was = Math.ceil(count); count -= dt; if (Math.ceil(count) !== was && count <= L.count) { me.meet(false); pop(count > 0 ? String(Math.ceil(count)) : T('קדימה!')); sfx(count > 0 ? 'count' : 'start'); } }
     else if (!done) {
       t += dt; stun = Math.max(0, stun - dt); safe = Math.max(0, safe - dt); bladeCd = Math.max(0, bladeCd - dt); trapCd = Math.max(0, trapCd - dt);

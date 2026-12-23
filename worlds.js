@@ -135,5 +135,5 @@ export function buildBoss(id) {
   D.root.name = 'Boss_' + id; D.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   const pose = (t, tired) => { tick.forEach(f => f(t)); daze.visible = tired; daze.rotation.y = t * 4; };
   draw(D.root, [() => { D.mood?.('laugh'); pose(0.4, true); }, () => { D.mood?.('grin'); pose(1.3, false); }]);
-  return { root: D.root, clips: D.clips, m, swing: () => play(hit), cast: () => play(cast), pose, mood: D.mood };
+  return { root: D.root, clips: D.clips, joints: D.joints, m, swing: () => play(hit), cast: () => play(cast), pose, mood: D.mood };
 }
