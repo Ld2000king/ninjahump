@@ -123,10 +123,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <section id="panel" data-view="home"><h1 id="ttl">Riverblade</h1><p id="txt" role="status">טוען…</p><ul id="deals" class="plaques" aria-label="חוזי נינג׳ה"></ul><div id="row"><button id="again" data-v="result">עוד פעם</button><button id="open" data-v="result">חנות</button><button id="stages" data-v="result" hidden>מפת השלבים</button><button id="menu" data-v="result">תפריט</button></div>
 <div id="page"><button id="profile"><img src="icons/logo-192.png" alt="" width="44" height="44"><span id="chip">פרופיל</span></button>
-<button id="play" class="cell"><i><img id="lead" alt=""></i><span class="burst"><svg viewBox="0 0 152 132" aria-hidden="true"><path d="M76 4L90 22L112 8L114 30L142 26L130 48L150 62L130 78L142 102L114 100L110 124L90 110L76 129L62 110L40 124L38 100L10 104L22 80L2 64L24 50L10 26L38 30L42 8L62 22Z"/></svg><b>שחק</b></span></button>
+<button id="play"><i><img id="lead" alt=""><canvas id="duel" aria-hidden="true"></canvas></i><span id="foe"><small></small><b></b><span id="road" aria-hidden="true"></span></span><span id="charge"><b>צא לקרב</b></span></button>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מירוץ נינג׳ות</b><small id="race-best"></small></span></button>
-<div id="duo"><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
-<button id="storyReplay" class="cell" hidden><i><img src="one-promise/05.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button>
+<div id="duo"><div><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="storyReplay" class="cell" hidden><i><img src="one-promise/08.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button></div><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
 <button id="install" hidden>התקנה למסך הבית</button></div>
 <div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img src="menu/map.webp" alt="" width="780" height="4120"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
 <p id="trick" role="status"></p><div id="go"><button id="back">חזרה</button><button id="solo"><b id="solo-go">צא למסע</b><small id="solo-best"></small></button></div></div></section>
@@ -183,34 +182,45 @@ body,#panel button,#shop button{font-weight:700}
 .tag{position:absolute;inset-inline-start:12px;bottom:12px;display:grid;gap:1px;justify-items:start;padding:4px 11px;border:3px solid var(--ink);background:#ffe45c;font-size:16px;line-height:1.25;text-align:start}
 .tag small{font-size:13px;font-weight:500}
 .tag small:empty{display:none}
-#panel #page #play{flex-grow:3.35;--cut:polygon(0 0,100% 0,100% 94%,0 100%)}
-#play i{background:radial-gradient(#e5342b40 2.4px,#0000 3px) 0 0/15px 15px,repeating-conic-gradient(from 4deg at 50% 62%,#ffd23d 0 9deg,#ff9a2e 0 18deg)}
-#panel #page #lead{position:absolute;left:0;bottom:3%;height:calc(97% - 54px);object-fit:contain;object-position:42% 100%}
-[dir=ltr] #achieve .tag{font-size:13px;padding:4px 8px}
-[dir=ltr] #achieve .tag small{font-size:12px}
-.burst{position:absolute;right:3%;bottom:8%;width:min(152px,40%);aspect-ratio:152/132;display:grid;place-items:center;animation:burst 1.6s ease-in-out infinite}
-.burst svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--accent);stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
-.burst b{position:relative;rotate:-6deg;color:#fff;font:italic 900 34px/1 'Dela Gothic One',Rubik,sans-serif}
+#panel #page #play{position:relative;z-index:1;flex:3.9 1 0;min-height:0;margin:0 -12px;transition:scale .12s}
+#play:active{scale:.985}
+#play>i{position:absolute;inset:0 12px 34px;overflow:hidden;border:4px solid var(--ink);background:repeating-conic-gradient(from 4deg at 50% 62%,#5a3fb0 0 9deg,#3b2a86 0 18deg)}
+#play>i:after{content:"";position:absolute;inset:0;background:linear-gradient(#17152e8c,#17152e00 30%)}
+#lead{position:absolute;inset:18% 0 0;width:100%;height:82%;object-fit:contain}
+#duel{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#duel.on{opacity:1}
+#foe{position:absolute;z-index:1;right:22px;bottom:92px;display:grid;justify-items:start;padding:5px 12px 8px;border:3px solid var(--ink);background:#ffe14a;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:13px;line-height:1.25;text-align:start}
+#foe>b{font:italic 900 clamp(17px,5.4vw,22px)/1.2 'Dela Gothic One',Rubik,sans-serif}
+#road{display:flex;gap:3px;margin-top:5px}
+#road i{width:14px;height:8px;border:2px solid var(--ink);background:#fff;transform:skewX(-18deg)}
+#road .on{background:var(--accent)}
+#charge{position:absolute;inset:auto 0 0;height:84px;display:grid;place-items:center;background:var(--ink);clip-path:polygon(0 15%,100% 0,100% 85%,0 100%)}
+#charge:before{content:"";position:absolute;inset:0;clip-path:polygon(0 20%,100% 5%,100% 80%,0 95%);background:repeating-linear-gradient(100deg,#0000 0 26px,#ffffff20 26px 38px),var(--accent)}
+#charge b{position:relative;rotate:-2deg;color:#fff;font:italic 900 clamp(32px,10.6vw,43px)/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;animation:burst 1.6s ease-in-out infinite}
+#page #play:focus-visible>i{border-color:var(--accent)}#page #play:focus-visible #charge{background:#fff}
 @keyframes burst{50%{scale:1.05}}
-#panel #page #versus{flex-grow:1.25;margin-top:-10px;--cut:polygon(0 17%,100% 0,100% 100%,0 89%)}
-#versus i img{object-position:50% 20%}
-#versus .tag{bottom:22%;inset-inline:auto;left:12px}
-#duo{flex:1.25 1 0;min-height:0;display:flex;direction:ltr;margin-top:-6px}
-#panel #page #achieve{flex-grow:3;--cut:polygon(0 0,100% 9%,89% 100%,0 100%)}
-#panel #page #open2{flex-grow:4;margin-left:-9px;--cut:polygon(9% 4%,100% 9%,100% 100%,0 100%)}
+#panel #page #versus{flex-grow:1.1;margin-top:-7px;--cut:polygon(0 13%,100% 0,100% 100%,0 92%)}
+#versus i img{object-position:50% 40%}
+#versus .tag{bottom:13%;inset-inline:auto;left:12px}
+#duo{flex:1.45 1 0;min-height:0;display:flex;gap:7px;margin-top:4px}
+#duo>div{flex:1.08 1 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+#panel #page #duo .cell{flex:1 1 0;min-width:0;min-height:0}
+#duo .tag{bottom:9px;inset-inline-start:10px;padding:2px 9px;font-size:15px;white-space:nowrap}
+#achieve .tag,#open2 .tag{background:#fff}
 #achieve i{background:#4aa6de}
-#achieve i img{object-position:50% 12%}
-#achieve .tag,#open2 .tag{direction:rtl;background:#fff}
-[dir=ltr] #duo .tag{direction:ltr}
-#achieve .tag{inset-inline:auto;left:10px}
-#open2 .tag{inset-inline:auto;right:10px}
-#panel #page #storyReplay{margin-top:7px;--cut:polygon(0 0,100% 0,100% 100%,0 100%)}
+#achieve i img{object-position:50% 14%}
+#storyReplay i img{object-position:50% 32%}
+[dir=rtl] #achieve{--cut:polygon(4% 9%,100% 0,100% 100%,0 100%)}
+[dir=rtl] #storyReplay{--cut:polygon(0 0,100% 0,100% 100%,4% 100%)}
+[dir=rtl] #open2{--cut:polygon(0 5%,93% 0,100% 100%,0 100%)}
+[dir=ltr] #achieve{--cut:polygon(0 0,96% 9%,100% 100%,0 100%)}
+[dir=ltr] #storyReplay{--cut:polygon(0 0,100% 0,96% 100%,0 100%)}
+[dir=ltr] #open2{--cut:polygon(7% 0,100% 5%,100% 100%,0 100%)}
 #panel #page #storyReplay[hidden],#page #install[hidden]{display:none}
-#storyReplay i img{object-position:50% 34%}
-#storyReplay .tag{inset-inline:auto;left:12px}
+@media (max-height:620px){#charge{height:66px}#play>i{bottom:27px}#foe{bottom:73px;padding:3px 9px 6px}#duo .tag{bottom:7px;font-size:13px}#duo .tag small{display:none}#storyReplay .tag{font-size:12px!important;padding-inline:6px!important}#versus .tag{font-size:14px}}
 #panel #page #install{flex:none;margin-top:8px;min-height:44px;border:2.5px solid var(--ink);background:#fff}
-#panel[data-view=home] #ttl{position:absolute;z-index:1;inset:calc(74px + var(--sat)) 20px auto;margin:auto;pointer-events:none;font-size:clamp(27px,9.4vw,42px)}
-#panel[data-view=home] #txt{position:absolute;z-index:1;top:calc(142px + var(--sat));inset-inline-end:max(24px,calc(50% - 216px));width:fit-content;max-width:min(300px,70%);margin:0;padding:4px 11px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;pointer-events:none}
+#panel[data-view=home] #ttl{position:absolute;z-index:2;inset:calc(74px + var(--sat)) 20px auto;margin:auto;pointer-events:none;font-size:clamp(27px,9.4vw,42px)}
+#panel[data-view=home] #txt{position:absolute;z-index:2;top:calc(142px + var(--sat));inset-inline-end:max(24px,calc(50% - 216px));width:fit-content;max-width:min(300px,70%);margin:0;padding:4px 11px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;pointer-events:none}
 #panel[data-view=home] #txt:empty{display:none}
 /* Boss warning */
 #hearts{margin:3px 0 0;font-size:25px;line-height:1;letter-spacing:3px;color:#ff3b4e;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
@@ -278,6 +288,8 @@ main:has(#shop:not([hidden])) #hud{z-index:6}
 #suit-stars{display:flex;gap:3px;margin:7px 0}
 #suit-stars svg{width:24px;fill:#ffd23a;stroke:var(--ink);stroke-width:2.4}#suit-stars .off{fill:#17152e88}
 #suit-id b{display:inline-block;margin-inline-end:6px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:900}
+#suit-id #suit-tier[data-n="6"]{background:linear-gradient(110deg,#49217d,#113468);color:#affff4;border:1px solid #70f5e9}
+#suit-id:has(#suit-tier[data-n="6"]) #suit-stars svg{fill:#70f5e9}
 #suit-tier[data-n]{background:#5d6378;color:#fff}#suit-tier[data-n="2"]{background:#1f8a4c}#suit-tier[data-n="3"]{background:#1f6fd0}#suit-tier[data-n="4"]{background:#8a3ff0}#suit-tier[data-n="5"]{background:#ffc62e;color:var(--ink)}
 #kit{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:9px;color:#fff;text-align:center;font-size:13px;font-weight:700;line-height:1.2}
 #shop #kit button{padding:0;background:none;color:#fff}
@@ -786,6 +798,7 @@ try {
   const level = () => 1 + Math.floor(score / G.levelEvery);
   // Race against the bot: the rules live in race.js, this is what it may do to the player
   const { createStage, homeOf, tierOf, TIER } = await import('./stage.js');
+  const { createDuel } = await import('./duel.js');
   const { createCeremony } = await import('./ceremony.js');
   // The first run is a lesson: guide.js knows the words and the order, this puts what it needs on the stones ahead
   const { createGuide } = await import('./guide.js'), LEARNED = 'ninjahump.guide.done';
@@ -955,6 +968,7 @@ try {
     const cols = fire ? ['#ffe14a', '#ff9a2e', '#f2542b'] : twin ? ['#e8431f', '#ffb02c', '#fff'] : ['#9fe8ff', '#fff']; if (fire) { reborn = true; buzz(60); if (fighting()) { hearts = Math.max(hearts, 2); immune = G.immune; } } else shield = false; burnt = false; shot = null; star.visible = false; N.visible = true; pop(T(fire ? 'קמת לתחייה!' : twin ? 'הכפיל נפל במקומך!' : 'הבועה הצילה אותך!')); puff(N.position.x, 0.8, N.position.z, fire ? 30 : 18, cols, fire ? 4 : 3); splash(N.position.x, N.position.z, 14, 3); sfx(fire ? 'phoenix' : 'bubble'); autoLeap(s, fire ? 1 : 0.75, fire ? 2.6 : 1.7, fire ? 'rise' : 'bubble'); return true;
   };
   const reset = () => {
+    duel.close();
     party.stop();
     foes.forEach(free); hushBalls(); dragonAt = G.firstDragon; drakeAt = G.firstDrake; ammo = G.stars + (starDef.extra || 0); throws = 0; kills = 0; trail.visible = false; for (const f of flyers) { f.t = 1; f.m.visible = false; } buffered = burnt = false; S = shot = null; star.visible = claw.visible = false; hold = quake = 0;
     while (stones.length) { drop(stones.pop()); }
@@ -1030,7 +1044,7 @@ try {
     state = 'over'; overAt = time; const rec = score > best; sfx(rec ? 'record' : 'lose'); if (rec) { best = bank.best = score; save('nahal-best', best); } count('games'); store(true);
     $('ttl').textContent = rec ? T('שיא חדש: {n}', { n: score }) : burnt === 'boss' ? T('{boss} ניצח הפעם', { boss: lostTo }) : burnt === 'fire' ? T('{shot} פגע בך', { shot: slainBy.shot }) : burnt === 'geyser' ? T('גייזר העיף אותך') : burnt ? T('נפלת מול {foe}', { foe: slainBy.foe }) : T('פלופ! נפלת') + ' ' + WORLDS[world].fall; $('txt').textContent = T(rec ? 'הנינג׳ה רטוב, אבל גאה.' : kills === 1 ? '{score} נקודות, אויב אחד הובס. השיא שלך: {best}' : '{score} נקודות, {kills} אויבים הובסו. השיא שלך: {best}', { score, kills, best }); view('result'); $('panel').hidden = false;
   };
-  const again = () => { $('pop').classList.remove('on'); reset(); $('panel').hidden = true; };
+  const again = () => { $('pop').classList.remove('on'); reset(); duel.free(); $('panel').hidden = true; };
   let onward = false;
   const finishRace = win => {
     buzz(win ? [40, 60, 40, 60, 120] : 120); cancel(); state = 'over'; overAt = time; marker.visible = false; const tier = TIERS[race.tier], at = race.stage, last = at === STAGES.length - 1, fresh = win && bank.ladder[tier.id] <= at, n = pay(at, race.tier, win, fresh); if (fresh) bank.ladder[tier.id] = at + 1; onward = win && !last;
@@ -1315,7 +1329,17 @@ try {
 
   // Shop: tapping an item tries it on, the big button buys or wears it
   let tab = 'suit', pick = '', thumbs = null; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(1.02, 1.25, 0.3); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
+  const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
+  // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
+  const nextBoss = () => WORLDS.findIndex((w, i) => i >= conquered() || bank.fresh.includes(w.id)), atHome = () => (!$('panel').hidden || !$('sheet').hidden) && $('panel').dataset.view === 'home';
+  // Thirty pictures a second are enough here, and spare the battery
+  let rest = 0;
+  const poster = step => {
+    if (!$('sheet').hidden || (rest += step) < 0.03) return; const dt = rest; rest = 0; const i = nextBoss(), id = i < 0 ? '' : WORLDS[i].id;
+    try { if (!duel.on || duel.id !== id) { duel.open(id, homeOf(suitDef)); duel.id = id; } if (duel.draw($('duel'), dt, time)) $('duel').classList.add('on'); } catch (e) { console.warn(e); duel.close(); poster.off = true; }
+  };
   const snap = () => {
+    duel.close();
     thumbs = {}; const sc = new THREE.Scene(), c = new THREE.PerspectiveCamera(28, 1, 0.1, 30), key = new THREE.DirectionalLight('#fff', 3); key.position.set(-2, 3, 5); sc.background = new THREE.Color('#f7e6c4'); sc.add(new THREE.HemisphereLight('#fff', '#a08a80', 2.2), key);
     const ratio = renderer.getPixelRatio(), par = N.parent, box = new THREE.Box3(), mid = new THREE.Vector3(), dim = new THREE.Vector3(); renderer.setPixelRatio(1); renderer.setSize(180, 180, false);
     const shoot = (k, o, dir) => { sc.add(o); o.updateMatrixWorld(true); box.setFromObject(o).getCenter(mid); box.getSize(dim); c.position.copy(mid).addScaledVector(dir.normalize(), Math.max(dim.x, dim.y, dim.z) * 2.15 + 0.1); c.lookAt(mid); renderer.render(sc, c); thumbs[k] = renderer.domElement.toDataURL('image/png'); sc.remove(o); };
@@ -1332,7 +1356,7 @@ try {
   const card = () => {
     const full = tab === 'suit', x = item('suit', full ? pick : using('suit').id), n = tierOf(x), w = WORLDS.find(w => w.id === homeOf(x)); $('shop').classList.toggle('hero', full); dojo.show(x, full); $('shop').style.setProperty('--glow', dojo.rim);
     if (full) {
-      $('suit-name').textContent = x.name; $('suit-stars').innerHTML = [1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך 5', { n })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
+      $('suit-name').textContent = x.name; $('suit-stars').innerHTML = Array.from({ length: TIER.length - 1 }, (_, i) => i + 1).map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך {all}', { n, all: TIER.length - 1 })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
       const svg = id => $(id).querySelector('svg').outerHTML; $('kit').innerHTML = `<button data-to="sword"><i>${svg('sword')}</i>${T('חרב')}</button><span><i><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[x.power.id]}"/></svg>${x.power.auto ? '' : `<em aria-hidden="true">${quicker(x.power.cd || 0)}</em>`}</i>${T(x.power.name)}</span><button data-to="star"><i>${svg('star')}</i>${T('כוכב')}</button><button data-to="skill"><i>${svg('dragon')}</i>${T('דרקון')}</button>`;
     }
     framed();
@@ -1357,11 +1381,12 @@ try {
   const openShop = () => { $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); kept(); tryOn(LOOKS_AT(tab)); };
   const shutShop = () => { showG.clear(); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
   // Menu screens
+  let leaving = 0;
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
   const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
-  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } $('txt').textContent = ''; };
+  const front = () => { $('lead').src = `menu/lead-${portrait()}.webp`; $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } { const at = nextBoss(); $('foe').querySelector('small').textContent = at < 0 ? T('כל הבוסים הובסו!') : WORLDS[at].name; $('foe').querySelector('b').textContent = at < 0 ? T('אלופי הנחל') : WORLDS[at].boss; $('road').innerHTML = WORLDS.map((w, i) => `<i${i < conquered() && !bank.fresh.includes(w.id) ? ' class="on"' : ''}></i>`).join(''); } $('txt').textContent = ''; };
   // Boss and starting stone of each world, in percent of the map picture
   // The map picture is LAND pixels high: the last world on top (634), then 390 for each world, and the first one to the bottom. A stop: the boss's stone and the small stone, in percent
   const LAND = 4120, END = WORLDS.length - 1, topOf = i => i === END ? 0 : 634 + (END - 1 - i) * 390, pc = v => v / LAND * 100, STOPS = WORLDS.map((w, i) => [i % 2 ? 60 : 40, pc(i === END ? 357 : topOf(i) + 118), i % 2 ? 42.4 : 57.5, pc(i === END ? 478 : topOf(i) + 240)]), opened = () => Math.min(WORLDS.length, Math.max(1, bank.stats.worlds, bank.stats.beaten + 1)), conquered = () => Math.max(bank.stats.beaten, bank.stats.worlds - 1);
@@ -1397,7 +1422,10 @@ try {
     $('s-profile').hidden = which !== 'profile'; $('s-achieve').hidden = which !== 'achieve'; $('sheet-title').textContent = T(which === 'profile' ? 'פרופיל' : lang === 'en' ? 'חוזים והישגים' : 'הישגים');
     if (which === 'profile') profile(); else { $('got').textContent = T('השגת {n} מתוך {all}', { n: bank.done.length, all: ACHIEVEMENTS.length }); $('ach').innerHTML = achievementList(values(), bank.done); jobs(); }
   };
-  $('play').onclick = modes; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
+  $('play').onclick = () => {
+    wake(); const at = nextBoss(); if (at >= 0) from = at; if (!duel.on || calmMotion || at < 0) return modes(); if (leaving) return;
+    duel.strike(); sfx('slash'); buzz(20); const [x, y, r] = middle('charge'); manga.speedLines(x, y, r.height); leaving = setTimeout(() => { leaving = 0; if ($('sheet').hidden && !$('panel').hidden && $('panel').dataset.view === 'home') modes(); }, 330);
+  }; $('back').onclick = () => { $('ttl').textContent = 'Riverblade'; front(); view('home'); };
   $('solo').onclick = () => start(racing); $('versus').onclick = ladder; $('stages').onclick = () => { home(); ladder(); }; $('menu').onclick = home;
   // The sound and graphics switches move into the pause window while it is open
   const SWITCHES = ['mute', 'tune', 'hd'].map($), halt = () => {
@@ -1519,7 +1547,7 @@ try {
   setInterval(() => { if ($('story').open || document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
-  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if ($('story').open) return; listen(); if (sideways.matches) return; if (!paused) step(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
+  renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if ($('story').open) return; listen(); if (sideways.matches) return; if (!paused) step(dt); if (atHome() && !poster.off) poster(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });
 self.game = { audio, guide, get gifts() { return { twin, moon, hunt, crust: arena?.ring.map(s => s.block || 0) }; }, wear: (t, id) => { if (!has(t, id)) bank.owned.push(t + ':' + id); bank[t] = id; wear(); }, raceAt: (s, t) => { stage = s; tier = t; start(true); },
     tapAt, ask, get hearts() { return hearts; }, set won(n) { won = n; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, px: (x, y, z) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * main.clientWidth / 2, (1 - v.y) * main.clientHeight / 2]; }, race, renderer, step, stones, bank, coins, openShop, sword, throwStar, usePower, useDragon, feed: () => { soul = 99; }, get serpent() { return serpent; }, get lady() { return lady; }, skill, cd, reach, again, clan, charge: () => { juice = 99; }, boost: n => add(n), draw: drawFrame, dragFor: s => { cam.updateMatrixWorld(); const a = new THREE.Vector3(N.position.x, TOP, N.position.z).project(cam), b = new THREE.Vector3(s.x, TOP, s.z).project(cam); return [(b.x - a.x) * main.clientWidth / 2 / G.dragGain, (a.y - b.y) * main.clientHeight / 2 / G.dragGain]; }, press, release, get s() { return { state, score, row: cur.i, r: cur.r, hard: hard(), ammo, kills, juice, shield, slow, foe: alive(cur) ? 1 : 0 }; }, get cur() { return cur; }, enter: w => enter(w), bossNow: () => { bossAt = 0; }, get arena() { return arena; }, get world() { return [world, worldAt, bossAt, beaten, won]; }, get T() { return state === 'duel' ? S.T : 0; }, foeOn: s => !!alive(s), chests, get chestAt() { return chestAt; }, set chestAt(n) { chestAt = n; }, get loot() { return state === 'loot' ? S : null; }, get flags() { return { skid: !!skid, setOn, burn, steady, glide, chain, ward, luck, reborn, frost, shield, slow }; }, drakeOn: s => !!alive(s)?.drake, drake: n => { drakeAt = n; }, get balls() { return foes.filter(e => e.drake).map(e => e.ball.f); }, get foes() { return foes; }, cast };
 } catch (e) { console.error(e); $('txt').textContent = document.documentElement.lang === 'en' ? 'The game did not load. Try refreshing the page.' : 'המשחק לא נטען. נסה לרענן את הדף.'; }

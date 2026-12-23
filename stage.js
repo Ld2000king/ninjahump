@@ -8,7 +8,7 @@ import { draw } from './ink.js';
 const LOOK = {
   valley: { sky: ['#0f3d4a', '#1f8a78', '#8fd08a', '#f7f0b0'], sun: '#fffbd8', ridge: ['#4f9a70', '#2b6f58', '#174a44'], light: '#fff6d8', rim: '#8dff7a', mote: ['#b8f06a', '#ffe88a', '#ff9ac4'], stone: '#7d8a72', gold: '#ffd23d' },
   maple: { sky: ['#3b1238', '#a02a3c', '#f0722c', '#ffc25a'], sun: '#fff0b0', ridge: ['#8d2f45', '#5e1f3c', '#36142e'], light: '#ffe2b8', rim: '#ff7a2a', mote: ['#ff6a1f', '#ffc23d', '#e8431f'], stone: '#7a5560', gold: '#ffc23d' },
-  neon: { sky: ['#0c0a2c', '#2a1a6a', '#8a2aa8', '#ff5ab0'], sun: '#ffe0f6', ridge: ['#3a2a80', '#241b5c', '#130f38'], light: '#f0e6ff', rim: '#3df0ff', mote: ['#3df0ff', '#ff4fc0', '#ffe14a'], stone: '#4c4f86', gold: '#3df0ff' },
+  neon: { sky: ['#0c0a2c', '#2a1a6a', '#8a2aa8', '#ff5ab0'], sun: '#ffe0f6', ridge: ['#3a2a80', '#241b5c', '#130f38'], light: '#f0e6ff', rim: '#3df0ff', mote: ['#3df0ff', '#ff4fc0', '#ffe14a'], stone: '#4c4f86', gold: '#3df0ff', key: 0.72 },
   ice: { sky: ['#0e2f5e', '#2a72b4', '#7cc0ea', '#d8f2ff'], sun: '#ffffff', ridge: ['#5f9ccc', '#3d75a8', '#22507e'], light: '#f2fbff', rim: '#62d8ff', mote: ['#ffffff', '#bfeaff', '#7fd8ff'], stone: '#6d9cc0', gold: '#d8f6ff', key: 0.86 },
   night: { sky: ['#0b0b33', '#23206e', '#5a3fb0', '#e07ac8'], sun: '#fff8d8', ridge: ['#3a2f8a', '#241d63', '#141040'], light: '#e8e4ff', rim: '#62b8ff', mote: ['#ffd98a', '#ff9ad0', '#ffffff'], stone: '#4a4a86', gold: '#ffd23d' },
   lava: { sky: ['#1c0a14', '#6a1618', '#e0461a', '#ffb23a'], sun: '#ffe88a', ridge: ['#5a1c1e', '#381318', '#1d0b12'], light: '#ffe0b8', rim: '#ff5a1a', mote: ['#ff7a1a', '#ffd23d', '#ff4a1a'], stone: '#5c4448', gold: '#ff9a2e' },
@@ -17,10 +17,10 @@ const LOOK = {
   shadow: { sky: ['#08061c', '#1f1450', '#4b2a9a', '#a05ae8'], sun: '#e8d8ff', ridge: ['#33206e', '#20144a', '#100a2a'], light: '#e4dcff', rim: '#a65cff', mote: ['#c58aff', '#4fe9ff', '#ffffff'], stone: '#453b70', gold: '#b98aff' }
 };
 // Suits that are bought belong to a city as well
-const HOME = { classic: 'valley', samurai: 'maple', panda: 'valley', shadow: 'shadow', dragon: 'lava', gold: 'desert', ember: 'lava', scout: 'valley', scarab: 'desert', rush: 'neon', paw: 'snow', crane: 'maple' };
+const HOME = { jade: 'valley', lionheart: 'desert', eclipse: 'shadow', classic: 'valley', samurai: 'maple', panda: 'valley', shadow: 'shadow', dragon: 'lava', gold: 'desert', ember: 'lava', scout: 'valley', scarab: 'desert', rush: 'neon', paw: 'snow', crane: 'maple' };
 export const homeOf = suit => suit.chest || HOME[suit.id] || 'valley';
-// One to five stars, by how hard the suit is to get. They say nothing about its strength
-export const TIER = [, 'רגיל', 'מיוחד', 'נדיר', 'אפי', 'אגדי'], tierOf = s => s.chest ? 4 : !s.price ? 1 : s.price <= 500 ? 2 : s.price <= 1100 ? 3 : s.price <= 1500 ? 4 : 5;
+// One to six stars, by how hard the suit is to get. They say nothing about its strength
+export const TIER = [, 'רגיל', 'מיוחד', 'נדיר', 'אפי', 'אגדי', 'מיסטיק'], tierOf = s => s.mystic ? 6 : s.chest ? 4 : !s.price ? 1 : s.price <= 500 ? 2 : s.price <= 1100 ? 3 : s.price <= 1500 ? 4 : 5;
 
 // Stances, added on top of the idle clip. hand: the sword is drawn
 const legs = { LegL: [-0.1, 0.15, 0.4], LegR: [-0.05, -0.15, -0.4], ShinL: [0.16, 0, -0.26], ShinR: [0.12, 0, 0.26], FootL: [-0.05, 0.3, -0.1], FootR: [-0.05, -0.3, 0.1] }, hip = { ArmL: [0.2, 0, 0.75], ForeL: [-0.3, 0, -1.35] }, open = { ArmL: [0.05, 0, 0.78], ForeL: [-0.45, 0, 0.15] };
@@ -30,7 +30,7 @@ const STANCE = {
   high: { hand: true, ...legs, ...open, ArmL: [0.3, 0, 1.05], ArmR: [-0.3, 0, -1.8], ForeR: [-0.1, 0, -0.5], HandR: [0, -1.3, 0.35], Head: [-0.06, -0.1, -0.06] },
   calm: { ...legs, ...hip, ArmR: [0.2, 0, -0.75], ForeR: [-0.3, 0, 1.35], Head: [0.03, 0.08, 0.03] }
 };
-const STAND = { samurai: 'high', panda: 'cocky', shadow: 'cocky', dragon: 'high', gold: 'calm', ember: 'proud', scout: 'cocky', scarab: 'high', rush: 'cocky', paw: 'high', crane: 'proud', guard: 'calm', cyber: 'cocky', frost: 'proud', phoenix: 'high', pharaoh: 'calm', kitsune: 'proud', rabbit: 'cocky', owl: 'proud' };
+const STAND = { jade: 'proud', lionheart: 'high', eclipse: 'cocky', samurai: 'high', panda: 'cocky', shadow: 'cocky', dragon: 'high', gold: 'calm', ember: 'proud', scout: 'cocky', scarab: 'high', rush: 'cocky', paw: 'high', crane: 'proud', guard: 'calm', cyber: 'cocky', frost: 'proud', phoenix: 'high', pharaoh: 'calm', kitsune: 'proud', rabbit: 'cocky', owl: 'proud' };
 
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 const picture = (w, h, f) => { const o = document.createElement('canvas'); o.width = w; o.height = h; f(o.getContext('2d')); const t = new THREE.CanvasTexture(o); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
@@ -106,6 +106,8 @@ export function createStage(ninja, calm) {
   return {
     scene, cam, home, get rim() { return set.c.rim; },
     open(top) { from = N.parent; home.add(N); home.position.y = -top * S; spin = 0.25; speed = 0; drag = null; },
+    // Takes the ninja in, or gives it back, and leaves the scenery standing
+    lend(on) { if (on) { from = N.parent; home.add(N); home.position.y = 0; } else { from?.add(N); from = null; } },
     close() { relax(); from?.add(N); from = null; for (const s of sparks) scene.remove(s.m); sparks = []; if (set) free(set); set = null; city = ''; scene.background = null; },
     // The city of a suit, and a stance that shows it off when full is true
     show(suit, full) { build(homeOf(suit)); relax(); if (!full) return; stance = STANCE[STAND[suit.id] || 'proud']; kept = Object.keys({ ...stance, SwordHand: 1, SwordBack: 1 }).filter(j => J[j]).map(j => [j, J[j].quaternion.clone(), J[j].scale.clone()]); born = now; },

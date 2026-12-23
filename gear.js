@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { growDragon } from './dragon.js';
+import { mysticSuit } from './mystic.js';
 import { growEmber } from './ember.js';
 import { makeWeapon } from './weapons.js';
 import { growSuit, palette } from './wardrobe5.js';
@@ -32,6 +33,16 @@ export const SUITS = [
   { id: 'rabbit', name: 'ארנב הירח', price: 0, chest: 'night', power: { id: 'moon', name: 'אור ירח', note: 'נקודות כפולות ל־10 שניות. מול בוס ובמרוץ מאט את הזמן', cd: 11 }, note: 'אוזניים ארוכות וסהר זוהר על הגב', suit: '#ece7fb', body: '#3a3f92', hood: '#f7f4ff', dark: '#2a2c66', accent: '#ffd23d', wrap: '#c8c3ea' },
   { id: 'owl', name: 'ינשוף השלג', price: 0, chest: 'snow', power: { id: 'hunt', name: 'ינשוף צייד', note: 'ינשוף מפיל את שלושת האויבים הקרובים', cd: 10 }, note: 'כנפי נוצות ופני ינשוף על הברדס', suit: '#e9f1f8', body: '#c6d8e8', hood: '#ffffff', dark: '#45618a', accent: '#2f7fd1', wrap: '#b4c8da' }
 ];
+// Mystic suits reuse existing combat powers without changing their cooldowns.
+for (const [id, name, source, suit, dark, accent, wrap, note] of [
+  ['jade', 'שומר הירקן', 'guard', '#176648', '#0b3033', '#ff7117', '#ffd697', 'שריון ירקן וחגורת אש'],
+  ['lionheart', 'לב האריה', 'samurai', '#fff0c9', '#733423', '#bd1637', '#ffb629', 'קסדת אריה וגלימת ארגמן'],
+  ['eclipse', 'ליקוי חמה', 'shadow', '#282038', '#100d21', '#7e32bc', '#64457d', 'קרני אופל ועיניים סגולות']
+]) {
+  const power = { ...SUITS.find(s => s.id === source).power };
+  SUITS.push({ id, name, price: 3000, mystic: true, suit, dark, accent, wrap, note, power,
+    ...(id === 'eclipse' ? { eyes: '#ed55ff', skin: '#3e2058' } : {}) });
+}
 // Bonuses. coins, pts, ammo: extra per strike. time: seconds to react. steady: seconds the stone stops sinking.
 // juice: jumps off the suit's charge. boss: extra damage to a boss
 export const SWORDS = [
@@ -126,6 +137,9 @@ export function wardrobe(ninja) {
   };
   const make = {
     ...CITY_SUITS,
+    ...Object.fromEntries(SUITS.filter(s => s.mystic).map(({id}) => [id, put => {
+      fit[id] = mysticSuit(id, J, put);
+    }])),
     samurai(put) {
       const red = mat('#8f1d22', { side: THREE.DoubleSide }), gold = mat('#e2ab35', { metalness: 0.35, roughness: 0.4 }), dark = mat('#241a1c', { side: THREE.DoubleSide });
       for (let i = 0; i < 3; i++) put('Head', mesh(new THREE.CylinderGeometry(0.5 + i * 0.05, 0.57 + i * 0.05, 0.13, 30, 1, true, Math.PI - 1.85, 3.7), i % 2 ? dark : red, [0, 0.36 - i * 0.1, 0]));
@@ -206,7 +220,7 @@ export function wardrobe(ninja) {
     for (const k of ['wrap', 'skin', 'white', 'gold']) c[k] ? M[k].color.set(c[k]) : M[k].color.copy(base[k]);
     for (const m of [M.accent, M.white]) { m.emissive.set(d.glow || '#000'); m.emissiveIntensity = 0.8; }
     for (const m of [M.suit, body, hood]) { m.metalness = d.shine ? 0.35 : 0; m.roughness = d.shine ? 0.3 : 0.75; m.emissive.set(d.shine ? '#6b3a00' : '#000'); m.emissiveIntensity = 0.45; }
-    ninja.dye?.(c, body, hood, !d.suit);
+    ninja.dye?.(c, body, hood, !d.suit || id === 'jade');
     const own = live[d.id]; W.tick = t => { own?.(t); ninja.drape?.(t); };
   };
   // A bought blade replaces the katana both in the hand and on the back

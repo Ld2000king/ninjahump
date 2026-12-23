@@ -41,6 +41,7 @@ export function createCeremony(scene, calm) {
   const m4 = new THREE.Matrix4(), e = new THREE.Euler(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
   let crew = [], up = 0;
   const C = {
+    trophy: () => { const c = cup.clone(); c.rotation.set(0, 0, 0); return c; },
     on: false, t: 0, get ready() { return C.on && C.t > SHOW; },
     // winner, loser: { root, mixer, clips, joints, tall }
     start(winner, loser, z) {
