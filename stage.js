@@ -70,7 +70,7 @@ function deck(c) {
 // The locker room: planks on the wall and the floor, an open wardrobe with the weapons in it, lamps, and the moon in a round window
 function room(c) {
   const g = new THREE.Group(), cube = new THREE.BoxGeometry(1, 1, 1), box = (m, x, y, z, a, b, d, home = g) => { const o = new THREE.Mesh(cube, m); o.position.set(x, y, z); o.scale.set(a, b, d); home.add(o); return o; };
-  const wood = std('#4a3f8f'), dark = std('#1c1748'), deep = std('#2c2566'), trim = std('#6f62c8'), warm = std('#ffe2a0', { emissive: '#ffc04d', emissiveIntensity: 0.9 }), red = std('#b52d4a'), glow = std('#5cecff', { emissive: '#35d6ff', emissiveIntensity: 0.8 });
+  const wood = std('#4a3f8f'), dark = std('#1c1748'), deep = std('#2c2566'), trim = std('#6f62c8'), warm = std('#e8872a', { emissive: '#ff8a1f', emissiveIntensity: 0.35 }), red = std('#b52d4a'), glow = std('#5cecff', { emissive: '#35d6ff', emissiveIntensity: 0.8 });
   for (let i = -9; i <= 9; i++) box(i % 2 ? deep : std('#322a72'), i * 1.02, 3.2, -4.2, 1, 9, 0.12);
   for (let i = -9; i <= 9; i++) box(i % 2 ? std('#3a2f63') : std('#443873'), i * 1.02, -0.68, 1, 1, 0.12, 12);
   box(trim, 0, -0.35, -4.05, 20, 0.35, 0.12); box(trim, 0, 5.7, -4.05, 20, 0.22, 0.16);
@@ -79,7 +79,7 @@ function room(c) {
   box(trim, 0, 4.2, -3, 2.5, 0.2, 1.2); box(glow, 0, 3.98, -2.6, 1.9, 0.08, 0.08); box(wood, 0, -0.55, -3, 2.5, 0.25, 1.2);
   [['bolt', -0.8], ['flame', -0.4], ['ice', 0.4], ['axe', 0.8]].forEach(([id, x]) => { const b = blade(id); b.rotation.set(-Math.PI / 2, 0, 0); b.position.set(x, 2.75, -2.8); b.scale.setScalar(0.8); g.add(b); });
   // Beyond the wardrobe: a chest, a bench and paper lamps, for wide screens
-  for (const s of [-1, 1]) { const rope = box(dark, s * 1.3, 5, -2.2, 0.04, 5, 0.04), lamp = new THREE.Mesh(new THREE.SphereGeometry(0.27, 18, 12), warm); lamp.scale.y = 1.2; lamp.position.set(s * 1.3, 2.62, -2.2); g.add(lamp); rope.position.y = 5.4; box(red, s * 4.6, 0, -2.9, 1.7, 1, 1); box(trim, s * 4.6, 0.55, -2.9, 1.8, 0.14, 1.1); }
+  for (const s of [-1, 1]) { const rope = box(dark, s * 1.3, 5, -2.2, 0.04, 5, 0.04), lamp = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 12), warm); lamp.scale.y = 1.2; lamp.position.set(s * 1.3, 2.62, -2.2); g.add(lamp); for (const [y, a] of [[-0.12, 0.19], [0, 0.215], [0.12, 0.19]]) { const hoop = new THREE.Mesh(new THREE.TorusGeometry(a, 0.014, 6, 28).rotateX(Math.PI / 2), red); hoop.position.set(s * 1.3, 2.62 + y, -2.2); g.add(hoop); } for (const y of [-0.26, 0.26]) box(dark, s * 1.3, 2.62 + y, -2.2, 0.2, 0.06, 0.2); rope.position.y = 5.4; box(red, s * 4.6, 0, -2.9, 1.7, 1, 1); box(trim, s * 4.6, 0.55, -2.9, 1.8, 0.14, 1.1); }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 12, 40), trim), moon = new THREE.Mesh(new THREE.CircleGeometry(0.95, 40), std('#8fb8ff', { emissive: '#5f8fe8', emissiveIntensity: 0.6 })); for (const s of [-1, 1]) { const a = ring.clone(), b = moon.clone(); a.position.set(s * 4.6, 3, -4); b.position.set(s * 4.6, 3, -4.05); g.add(a, b); }
   return g;
 }
