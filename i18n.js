@@ -100,7 +100,7 @@ const EN = {
   'עיר הצללים': 'Shadow City', 'המכשף האפל': 'The Dark Sorcerer', 'נינג׳ה צל': 'Shadow Ninja', 'העין הרואה': 'The Seeing Eye', 'כדור קסם': 'A magic orb', 'לתהום': 'into the abyss', 'הנסיכה ניצלה!': 'The princess is safe!',
   'הבטחה אחת': 'One promise', 'הבס את המכשף והצל את הנסיכה': 'Defeat the sorcerer and save the princess', 'דרקון הנחל!': 'River Dragon!', 'נסחף!': 'Swept away!',
   'שדרוגים': 'Upgrades', 'מהירות': 'Speed', 'עוצמה': 'Power', 'מרחק קפיצה': 'Jump distance', 'טעינה': 'Charge', 'מהלך הדרקון': 'Dragon move',
-  'קפיצות מהירות יותר, ועוד זמן להכות אויב': 'Faster jumps, and more time to strike an enemy', 'מכות חזקות יותר נגד בוסים וחיות גדולות': 'Harder hits on bosses and big beasts', 'קפיצות ארוכות יותר, עד דילוג על שורה שלמה': 'Longer jumps, up to skipping a whole row',
+  'קפיצות מהירות יותר, ועוד זמן להכות אויב': 'Faster jumps, and more time to strike an enemy', 'מכות חזקות יותר נגד בוסים. מרמה 3 כוכב אחד מפיל חיה גדולה': 'Harder hits on bosses. From level 3 one star fells a big beast', 'קפיצות ארוכות וגבוהות יותר, עד דילוג על שורות שלמות': 'Longer, higher jumps, up to skipping whole rows',
   'היכולת המיוחדת נטענת אחרי פחות קפיצות': 'Your special power charges after fewer jumps', 'הדרקון לוקח אותך רחוק יותר ופוגע חזק יותר בבוס': 'The dragon carries you farther and bites bosses harder',
   'רמה {n}': 'Level {n}', 'מלא': 'Max', 'עכשיו: {a}': 'Now: {a}', 'שורות בכל טיסה: {a}': 'Rows per flight: {a}', 'ברמה הבאה: {b}': 'next level: {b}', 'לא פעיל במרוצים': 'off in races', 'הרמה הגבוהה ביותר': 'Highest level', 'שדרג ב־{n} מטבעות': 'Upgrade for {n} coins',
   // Worlds and clans

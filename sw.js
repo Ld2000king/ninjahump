@@ -1,6 +1,6 @@
 // Keeps the game playable offline, and quick to open: every file comes from the device first, and is checked against the
 // network behind the scenes for the next visit. A new CACHE name brings a new version in one go together with VERSION in index.html.
-const CACHE = 'ninja-v27-fast';
+const CACHE = 'ninja-v28-upgrades';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
   'mystic.js', 'menu/lead-jade.webp', 'menu/tok-jade.webp', 'menu/lead-lionheart.webp', 'menu/tok-lionheart.webp', 'menu/lead-eclipse.webp', 'menu/tok-eclipse.webp',

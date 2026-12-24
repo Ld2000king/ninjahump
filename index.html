@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v27-fast';
+self.VERSION = 'ninja-v28-upgrades';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -612,8 +612,9 @@ try {
   translateData(CLANS, SUITS, SWORDS, STARS, WORLDS);
   // Tuning: change these to change how the game feels
   // Pairs are [at score 0, at a very high score]; ease is the score where about two thirds of the way is done
-  const G = { minJump: 0.7, maxJump: 4.7, dragGain: 1.55, ease: 135, raceEase: 170, levelEvery: 40, perfect: 0.18,
-    stone: [0.82, 0.45], gap: [2.2, 2.8], grace: [0.29, 0.06], sinkTime: [8, 2.4], drift: [0, 0.6], driftSpeed: [1.1, 2.5], clay: [0, 0.4], dragonGap: [4.6, 1.5], duel: [0.9, 0.33],
+  // maxJump is the reach with no upgrades: enough for the next row, not for the one after it. Races ignore upgrades and keep raceJump.
+  const G = { minJump: 0.7, maxJump: 3.5, raceJump: 4.7, raceReach: 3.9, dragGain: 1.55, ease: 135, raceEase: 170, levelEvery: 40, perfect: 0.18,
+    stone: [0.82, 0.45], gap: [2.35, 2.8], raceGap: [2.2, 2.8], grace: [0.29, 0.06], sinkTime: [8, 2.4], drift: [0, 0.6], driftSpeed: [1.1, 2.5], clay: [0, 0.4], dragonGap: [4.6, 1.5], duel: [0.9, 0.33],
     firstDrake: 8, drakeGap: [8, 4], drakeRange: 6, fireEvery: [3.1, 1.25], fireWarn: [1.2, 0.6], fireSpeed: [7.5, 13], foeEase: 92, drakeHits: 2, drakePts: 3, drakeCoins: 3,
     firstDragon: 4, stars: 3, starsMax: 5, swordPts: 3, starPts: 2, coinOdds: 0.4, bigOdds: 0.14, bigCoin: 5, coinReach: 0.45, killCoins: 3, ahead: 6, slowFor: 7,
     worldEvery: 75, bossFrom: 28, bossTo: 52, bossPts: 20, bossCoins: 15,
@@ -692,14 +693,17 @@ try {
   // The river fills row by row. Every stone always has at least one stone within reach in the row after it.
   let dragonAt = G.firstDragon, drakeAt = G.firstDrake, chestAt = CHEST.first, row = 0, rowZ = 0, last = [];
   const nextRow = () => {
-    row++; const h = hard(), idleFoe = big => cast(world).find(e => e.drake === big && !e.stone && !e.dead), big = row >= drakeAt && idleFoe(true), foe = big || row >= dragonAt && idleFoe(false), z = rowZ + lv(G.gap) + rnd(-0.15, 0.25);
+    row++; const h = hard(), idleFoe = big => cast(world).find(e => e.drake === big && !e.stone && !e.dead), big = row >= drakeAt && idleFoe(true), foe = big || row >= dragonAt && idleFoe(false); let z = rowZ + lv(race.on ? G.raceGap : G.gap) + rnd(-0.15, 0.25);
     let n = row < 3 || guide.on ? 2 : Math.random() < 0.5 - 0.3 * h ? 3 : Math.random() < 0.12 + 0.38 * h ? 1 : 2; const box = row >= chestAt && !race.on && chests.find(c => !c.stone && c.gone >= 1); if (foe && n > 2 || big || box) n = 2;
     const rs = Array.from({ length: n }, (_, k) => foe && !k ? (big ? 1.1 : 0.95) : box && k === n - 1 ? 0.95 : (lv(G.stone) + rnd(-0.05, 0.05)) * (n > 2 ? 0.84 : 1)); let set = null;
+    // Near enough for a ninja with no upgrades, even from the far edge of the stone it stands on
+    const near = (p, q) => { const d = Math.hypot(p.x - q.x, p.z - q.z); return race.on ? d < G.raceReach : d + p.r * 0.72 - q.r < G.maxJump - G.grace[1]; };
     for (let t = 0; t < 60 && !set; t++) {
       const c = rs.map(r => ({ x: rnd(-2.15, 2.15), z: z + rnd(-0.28, 0.28), r }));
-      if (c.every((p, i) => c.every((q, j) => j <= i || Math.abs(p.x - q.x) > (p.r + q.r) * 1.1 + 0.15)) && last.every(p => c.some(q => Math.hypot(p.x - q.x, p.z - q.z) < 3.9))) set = c;
+      if (c.every((p, i) => c.every((q, j) => j <= i || Math.abs(p.x - q.x) > (p.r + q.r) * 1.1 + 0.15)) && last.every(p => c.some(q => near(p, q)))) set = c;
     }
-    set ||= [{ x: 0, z, r: rs[0] }]; rowZ = z;
+    if (!set && !race.on) z -= 0.35;
+    set ||= race.on ? [{ x: 0, z, r: rs[0] }] : [-1.35, 1.35].map((x, k) => ({ x, z, r: rs[k] ?? rs[0] })); rowZ = z;
     last = set.map(p => addStone(p.x, p.z, p.r, row));
     // A chest never shares a stone with an enemy, and there is always another stone to choose
     if (box && last.length > 1) { const s = last[last.length - 1]; s.drift = 0; s.sinks = false; s.m.material = tones[(row + 1) % 4]; s.coin = 0; s.c.visible = false; s.chest = box; Object.assign(box, { stone: s, off: 0, open: 0, gone: 0, ax: 0, az: 1 }); box.root.visible = true; chestAt = row + Math.round(rnd(...CHEST.gap)); }
@@ -769,6 +773,8 @@ try {
   const FIRE = ['#ffe14a', '#ff9a2e', '#f2542b'];
   const marker = new THREE.Group(), mk = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, depthTest: false }), mk2 = mk.clone();
   marker.add(new THREE.Mesh(new THREE.RingGeometry(0.17, 0.24, 32).rotateX(-Math.PI / 2), mk), new THREE.Mesh(new THREE.CircleGeometry(0.09, 20).rotateX(-Math.PI / 2), mk2)); marker.renderOrder = 9; marker.children.forEach(c => c.renderOrder = 9); scene.add(marker);
+  // While aiming, an arc on the water shows how far this ninja can leap: it grows with the jump upgrade
+  const range = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 64, 1, Math.PI * 1.15, Math.PI * 0.7).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0.55, depthTest: false })); range.renderOrder = 8; range.visible = false; scene.add(range);
   const path = Array.from({ length: 9 }, () => { const m = new THREE.Mesh(blob, mk); m.scale.setScalar(0.05); m.renderOrder = 9; m.visible = false; scene.add(m); return m; });
   const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.12, 28, 18), new THREE.MeshStandardMaterial({ color: '#9fe8ff', emissive: '#4fc3ff', emissiveIntensity: 0.35, transparent: true, opacity: 0.3, roughness: 0.1, depthWrite: false })); bubble.visible = false; scene.add(bubble);
   const shade = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#06202b', transparent: true, opacity: 0.35, depthWrite: false })); shade.position.y = 0.02; scene.add(shade);
@@ -826,7 +832,7 @@ try {
     pounce: 'M17 16Q26 16 27 25Q27 32 17 29Q7 32 7 25Q8 16 17 16ZM5 9A3.5 4.5 0 1 1 4.9 18ZM12 2A3.5 5 0 1 1 11.9 12ZM22 2A3.5 5 0 1 1 21.9 12ZM29 9A3.5 4.5 0 1 1 28.9 18Z', glide: 'M17 12L34 4L27 19L20 20L24 31L17 25L10 31L14 20L7 19L0 4Z', burn: 'M17 34Q3 32 4 20Q5 14 10 11Q10 16 13 17Q12 8 20 0Q20 8 26 13Q32 19 29 26Q26 34 17 34ZM17 17L23 24L17 31L11 24Z', rebirth: 'M17 34Q4 30 5 18Q6 12 11 8Q10 14 14 15Q12 6 19 0Q18 8 24 12Q30 17 28 24Q26 31 17 34ZM17 30Q22 27 20 21Q17 24 15 19Q11 26 17 30Z', luck: 'M0 17Q8 6 17 6Q26 6 34 17Q26 25 17 25Q8 25 0 17ZM17 10A7 7 0 1 1 16.9 10ZM10 26L6 34H10L14 27ZM20 27L25 33H29L24 26Z' };
   let throws = 0, starDef = STARS[0], suitDef = SUITS[0], juice = 0, slow = 0, wt = 0, face = 0, top = 0, drag = null, aim = null;
   let soul = 0, serpent = null, lady = null;
-  const quicker = n => Math.max(3, Math.round(n * (1 - gain('charge')))), cd = () => Math.max(2, quicker(suitDef.power.cd) - (setOn === 'charge' ? 2 : 0)), reach = () => G.maxJump * (1 + gain('leap')), haste = () => 1 / (1 + gain('speed'));
+  const quicker = n => Math.max(3, Math.round(n * (1 - gain('charge')))), cd = () => Math.max(2, quicker(suitDef.power.cd) - (setOn === 'charge' ? 2 : 0)), reach = () => race.on ? G.raceJump : G.maxJump * (1 + gain('leap')), arc = d => 0.2 + d * (0.12 + skill('leap') * 0.02), haste = () => 1 / (1 + gain('speed'));
   const wear = (o = {}) => { const g = t => o[t] || using(t).id; suitDef = item('suit', g('suit')); { const s = SETS[suitDef.id]; setOn = s && g(s[0]) === s[1] ? s[2] : ''; } $('pico').setAttribute('d', ICON[suitDef.power.id]); $('pname').textContent = suitDef.power.name; gear.suit(g('suit'), CLANS[clanAt]); gear.sword(g('sword')); starDef = item('star', g('star')); star.clear(); star.add(gear.thrower(starDef.id, starIn)); trail.material.color.set(item('sword', g('sword')).trail); };
   const look = new THREE.Vector3(), eye = new THREE.Vector3();
   const pop = t => { const p = $('pop'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); };
@@ -1043,6 +1049,7 @@ try {
     target = t; const off = Math.hypot(t.x - a.x, t.z - a.z), near = off <= t.r + lv(G.grace), hit = near || glide > 0; let x = a.x, z = a.z; if (glide > 0) { glide--; if (!near) { x = t.x; z = t.z; pop(T('כנפי עגור') + '!'); puff(N.position.x, 1.2, N.position.z, 10, ['#ffdd71', '#fff'], 2); } }
     if (hit && alive(t)) { x = t.x - a.dx * 0.45; z = t.z - a.dz * 0.45; t.e.ax = a.dx; t.e.az = a.dz; } else if (hit && t.chest) { x = t.x - a.dx * 0.4; z = t.z - a.dz * 0.4; t.chest.ax = a.dx; t.chest.az = a.dz; } else if (hit && off > t.r * 0.72) { const k = t.r * 0.72 / off; x = t.x + (a.x - t.x) * k; z = t.z + (a.z - t.z) * k; }
     t.held = true; face = Math.atan2(a.dx, a.dz); F = { x0: N.position.x, y0: N.position.y, z0: N.position.z, x, z, d: a.d, off, hit, p: 0, T: (0.42 + a.d * 0.06) * haste() };
+    if (skill('leap')) puff(N.position.x, TOP + 0.15, N.position.z, 3 + skill('leap') * 2, ['#fff', '#bfefff'], 1.6 + skill('leap') * 0.25);
     state = 'fly'; sfx('jump');
   };
   const cancel = () => { if (state === 'charge') { state = 'aim'; drag = aim = null; blend(idle, 0.12); } };
@@ -1288,7 +1295,7 @@ try {
       shot.t += dt; const p = shot.e.root.position;
       if (!shot.from && shot.t > 0.24) { shot.from = new THREE.Vector3(N.position.x, N.position.y + 0.95, N.position.z); shot.f = 0; shot.d = Math.hypot(p.x - shot.from.x, p.z - shot.from.z); star.visible = true; sfx('throwing'); }
       if (shot.from) { shot.f = Math.min(1, shot.f + dt * 13 / shot.d); star.position.set(shot.from.x + (p.x - shot.from.x) * shot.f, shot.from.y + (1.35 - shot.from.y) * shot.f, shot.from.z + (p.z - shot.from.z) * shot.f); if (starDef.spin) star.rotation.y += dt * 32; else star.rotation.y = Math.atan2(p.x - shot.from.x, p.z - shot.from.z); if (starDef.fire) puff(star.position.x, star.position.y, star.position.z, 1, FIRE, 0.5);
-        if (shot.f === 1) { const dx = (p.x - shot.from.x) / shot.d, dz = (p.z - shot.from.z) / shot.d; star.visible = false; if (shot.e.max) { if (shot.e === arena) hurtBoss(1 + (starDef.boss || (starDef.fire ? 1 : 0))); } else if (shot.e.stone && (shot.e.hp -= 1 + skill('power') * 0.2) > 0) { pop(T('עוד פגיעה אחת!')); shot.e.t = 0; puff(p.x, 1.3, p.z, 10, ['#fff', '#ffe14a'], 2.4); sfx('chip'); } else if (shot.e.stone) { if (starDef.fire) puff(p.x, 1.3, p.z, 12, FIRE, 3); kill(shot.e, dx, dz, G.starPts + (starDef.pts || 0), T('פגיעה!'), starDef.coins || 0); if (starDef.again) ammo++; } shot = null; if (state === 'aim') blend(idle, 0.35); } }
+        if (shot.f === 1) { const dx = (p.x - shot.from.x) / shot.d, dz = (p.z - shot.from.z) / shot.d; star.visible = false; if (shot.e.max) { if (shot.e === arena) hurtBoss(1 + (starDef.boss || (starDef.fire ? 1 : 0))); } else if (shot.e.stone && (shot.e.hp -= 1 + skill('power') / 3) > 0) { pop(T('עוד פגיעה אחת!')); shot.e.t = 0; puff(p.x, 1.3, p.z, 10, ['#fff', '#ffe14a'], 2.4); sfx('chip'); } else if (shot.e.stone) { if (starDef.fire) puff(p.x, 1.3, p.z, 12, FIRE, 3); kill(shot.e, dx, dz, G.starPts + (starDef.pts || 0), T('פגיעה!'), starDef.coins || 0); if (starDef.again) ammo++; } shot = null; if (state === 'aim') blend(idle, 0.35); } }
     }
     gear.tick(time); gifts(dt); teach(dt);
     for (const f of flyers) if (f.t < 1) { f.t = Math.min(1, f.t + dt * 2.2); const t = Math.max(0, f.t), k = t * t; f.m.visible = f.t > 0 && f.t < 1; f.m.position.set(f.from.x + (N.position.x - f.from.x) * k, f.from.y + (N.position.y + 1.5 - f.from.y) * k + Math.sin(t * Math.PI) * 0.9, f.from.z + (N.position.z - f.from.z) * k); f.m.rotation.y = time * 9 + f.from.x * 5; f.m.scale.setScalar(1 - k * 0.6); }
@@ -1353,13 +1360,15 @@ try {
       if (cur.sink >= 1) fall();
     } else if (state === 'fly') {
       F.p = Math.min(1, F.p + dt / F.T); const p = F.p, y1 = F.hit ? TOP : 0;
-      N.position.set(F.x0 + (F.x - F.x0) * p, F.y0 + (y1 - F.y0) * p + Math.sin(Math.PI * p) * (F.h ?? 0.2 + F.d * 0.12), F.z0 + (F.z - F.z0) * p); jump.time = 0.207 + p * 0.644;
+      N.position.set(F.x0 + (F.x - F.x0) * p, F.y0 + (y1 - F.y0) * p + Math.sin(Math.PI * p) * (F.h ?? arc(F.d)), F.z0 + (F.z - F.z0) * p); jump.time = 0.207 + p * 0.644;
       if (F.kind === 'rise' || F.kind === 'forward') puff(N.position.x, N.position.y + 0.5, N.position.z, 1, F.kind === 'rise' ? FIRE : ['#7ff0ff', '#fff'], 0.6);
       if (F.kind === 'rush' || F.kind === 'pounce') puff(N.position.x, N.position.y + 0.7, N.position.z, 1, F.kind === 'rush' ? ['#b6ff2e', '#ff6a13'] : ['#fff', '#a8c4ff'], 0.5);
       if (F.kind === 'soar') { puff(N.position.x, N.position.y + 0.6, N.position.z, 1, FIRE, 0.6); for (const s of stones) if (s.coin && s !== target && away(s) < 1.5) { collect(s.coin, s.x, TOP + 0.4, s.z); s.coin = 0; s.c.visible = false; } }
+      // A quicker ninja leaves a streak of wind behind
+      if (!F.kind && Math.random() < skill('speed') * 0.12) puff(N.position.x, N.position.y + 0.6, N.position.z, 1, ['#fff', '#ffe9a8'], 0.4);
       if (p === 1) F.hit ? land() : fall();
     } else if (state === 'fall') { F.t += dt; N.position.y = F.y - F.t * F.t * 5 + F.t * (F.vx ? 4.4 : -1.5); if (F.vx) { F.base.x += F.vx * dt; F.base.z += F.vz * dt; F.turn += dt * 11; tip.set(0, 0.8, 0).applyQuaternion(N.quaternion); N.position.x = F.base.x - tip.x; N.position.z = F.base.z - tip.z; N.position.y += 0.8 - tip.y; if (!F.wet && N.position.y < 0) { F.wet = true; ripple(N.position.x, N.position.z, 0.6); splash(N.position.x, N.position.z, 26, 4.2); } } if (N.position.y < -2.6) N.visible = false; if (F.t > (F.vx ? 1.35 : 0.95)) race.on || guide.on ? respawn() : over(); }
-    arms(); marker.visible = state === 'charge' && !!aim; path.forEach((m, i) => { m.visible = marker.visible; if (aim) { const p = (i + 1) / 10; m.position.set(N.position.x + (aim.x - N.position.x) * p, N.position.y + 0.1 + Math.sin(Math.PI * p) * (0.2 + aim.d * 0.12), N.position.z + (aim.z - N.position.z) * p); } });
+    arms(); marker.visible = state === 'charge' && !!aim; range.visible = marker.visible && !race.on; if (range.visible) { range.position.set(N.position.x, TOP + 0.02, N.position.z); range.scale.setScalar(reach()); } path.forEach((m, i) => { m.visible = marker.visible; if (aim) { const p = (i + 1) / 10; m.position.set(N.position.x + (aim.x - N.position.x) * p, N.position.y + 0.1 + Math.sin(Math.PI * p) * arc(aim.d), N.position.z + (aim.z - N.position.z) * p); } });
     if (state !== 'shop') yaw += Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)) * Math.min(1, dt * 14); poles.visible = ward && !twin; poles.position.copy(N.position); poles.rotation.y = time * 1.6; bubble.visible = shield && !twin || luck && !guide.on; bubble.material.color.set(luck || suitDef.power.id === 'luck' ? '#ffd970' : '#9fe8ff'); bubble.material.emissive.set(luck || suitDef.power.id === 'luck' ? '#ffae1f' : '#4fc3ff'); bubble.position.set(N.position.x, N.position.y + 0.92, N.position.z); N.rotation.set(state === 'fall' && F.vx ? -F.turn : 0, yaw, 0, 'YXZ'); shade.position.x = N.position.x; shade.position.z = N.position.z; shade.visible = state === 'fly' || state === 'fall' && !!F.vx && !F.wet;
     for (const d of drops) if (d.m.visible) { d.v.y -= 11 * dt; d.m.position.addScaledVector(d.v, dt); if (d.m.position.y < 0) d.m.visible = false; }
     for (const r of rings) if (r.m.visible) { r.t += dt * 1.3; const k = r.k * (1 + r.t * 1.1); r.m.scale.set(k, 1, k); r.m.material.opacity = 0.8 * (1 - r.t); if (r.t >= 1) r.m.visible = false; }
