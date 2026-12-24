@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel # the arm64 Macs were never free: two builds waited 15 minutes and were dropped
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
