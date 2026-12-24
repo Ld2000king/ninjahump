@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v34-acts';
+self.VERSION = 'ninja-v35-floor';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -451,14 +451,14 @@ main:has(#market:not([hidden])) #purse{background:var(--ink)}
 #plate:before{content:"";position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffd23a 0 12.857deg,#f0b428 12.857deg 25.714deg);transform:translateY(-50%) scaleY(.244) rotate(var(--turn))}
 #ring{position:absolute;left:50%;bottom:calc(7cqh + min(10cqw,50px))}
 #ring button{position:absolute;bottom:0;left:0;padding:0;border:0;background:none;transform-origin:50% 100%;visibility:hidden}
-#ring.suit button{width:min(64cqh,72cqw,350px);height:min(79cqh,89cqw,433px);margin-left:calc(min(64cqh,72cqw,350px)/-2)}
+#ring.suit button{bottom:-5cqh;width:min(64cqh,72cqw,350px);height:min(79cqh,89cqw,433px);margin-left:calc(min(64cqh,72cqw,350px)/-2)}
 #ring:not(.suit) button{bottom:5cqh;width:min(56cqh,66cqw,300px);height:min(68cqh,78cqw,360px);margin-left:calc(min(56cqh,66cqw,300px)/-2)}
-/* The stone under every ninja is cut flat in the picture: round it off */
-#ring img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}#ring.suit img{clip-path:inset(0 round 0 0 50% 50%/0 0 8% 8%)}
+#ring img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
 #ring:not(.suit) img{object-position:50% 40%}#ring:not(.suit) .front img{animation:float 2.2s ease-in-out infinite alternate}@keyframes float{to{translate:0 -12px}}
 #ring b{position:absolute;left:50%;bottom:-6px;translate:-50%;padding:2px 12px;border:3px solid var(--ink);border-radius:9px;background:#fff;font-size:22px;font-weight:900;white-space:nowrap;transition:opacity .15s}#ring .front b,#ring .sold b,#ring .back b{opacity:0}
+#ring.suit b{bottom:7%}
 /* The living ninja covers the picture, with room above it for a jump */
-#ring canvas{position:absolute;left:-21.05%;top:-44.68%;width:142.11%!important;height:144.68%!important;pointer-events:none;opacity:0;transition:opacity .12s}#ring .live canvas{opacity:1}#ring .live img{opacity:0;transition:opacity .1s .1s}
+#ring canvas{position:absolute;inset:-44.68% auto auto -21.05%;width:142.11%!important;height:144.68%!important;pointer-events:none;opacity:0;transition:opacity .12s}#ring .live canvas{opacity:1}#ring .live img{opacity:0;transition:opacity .1s .1s}
 #ring .jump{animation:none}#ring .jump img{animation:flip .7s ease-in-out!important}@keyframes flip{35%{transform:translateY(-15%) rotateY(200deg)}70%{transform:rotateY(360deg)}82%{transform:rotateY(360deg) scale(1.06,.93)}to{transform:rotateY(360deg)}}
 #market.sale #floor:before{animation:flash .9s}@keyframes flash{20%{opacity:1}}
 #keeper{position:absolute;z-index:22;bottom:-3px;inset-inline-end:max(8px,50cqw - 270px);height:clamp(70px,23cqh,104px);pointer-events:none}

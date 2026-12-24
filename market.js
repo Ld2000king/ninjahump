@@ -8,7 +8,7 @@ const GLOW = {
   kunai: '#7d8fb8', venom: '#7ac52a', feather: '#ffc21e', boomerang: '#e8872a', plasma: '#22bfe0', fireball: '#ff5a1a', magma: '#f0762a'
 };
 const TURN = 130, SEEN = 7; // finger pixels for one item, and how many places the circle has
-export const artOf = (t, id) => `menu/${t === 'suit' ? 'lead' : 'arm-' + t}-${id}.webp`;
+export const artOf = (t, id) => `menu/${t === 'suit' ? 'stand' : 'arm-' + t}-${id}.webp`;
 
 export function createMarket({ $, T, goods, has, coins, badge, describe, buy, wear, sfx, calm, actor }) {
   let tab = 'suit', list = [], pos = 0, goal = 0, front = -1, drag = null, frame = 0, last = 0, hush = 0, W = 0, H = 0;

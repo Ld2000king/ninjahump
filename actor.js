@@ -1,7 +1,6 @@
 // The ninja who stands at the front of the shop's stage comes alive: the picture gives way to the real model in the very same
 // stance, which then does one of its acts. It borrows the player's ninja while the shop is open and gives it back as it was.
 import * as THREE from 'three';
-import { draw } from './ink.js';
 
 // Turns of the joints. STAND is the stance of the pictures; the others only name what they change
 const STAND = { Hips: [0, 0, 0], Chest: [0, 0, 0], Head: [0.02, 0.05, -0.03], LegL: [-0.1, 0.15, 0.4], LegR: [-0.05, -0.15, -0.4], ShinL: [0.16, 0, -0.26], ShinR: [0.12, 0, 0.26], FootL: [-0.05, 0.3, -0.1], FootR: [-0.05, -0.3, 0.1], ArmL: [0.05, 0, 0.78], ForeL: [-0.45, 0, 0.15], HandL: [0, 0, 0], ArmR: [0.1, 0, -1.2], ForeR: [-0.25, 0, -0.42], HandR: [0, -1.3, -0.1] };
@@ -24,8 +23,7 @@ export function createActor({ renderer, ninja, dress, undress, sfx }) {
   let scene = null, cam, holder, shade, from = null, kept = [], act = null, t = 0, last = 0, bag = [], drawn = 0, heard = false; canvas.setAttribute('aria-hidden', 'true');
   const build = () => {
     scene = new THREE.Scene(); holder = new THREE.Group(); scene.add(holder); const key = new THREE.DirectionalLight('#fff', 2.9); key.position.set(-3, 4.5, 5); scene.add(key, new THREE.HemisphereLight('#ffffff', '#8d86a8', 1.75));
-    const hill = new THREE.Group(), ball = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), new THREE.MeshStandardMaterial({ color: '#e3bd92' })); ball.scale.set(1.36, 0.6, 1.36); ball.position.y = -0.61; hill.add(ball); draw(hill); ball.material = new THREE.MeshBasicMaterial({ color: '#edcba4' }); hill.traverse(o => { o.renderOrder = -2; }); scene.add(hill);
-    shade = new THREE.Mesh(new THREE.CircleGeometry(0.42, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#cfa880', depthTest: false, depthWrite: false })); shade.renderOrder = -1; scene.add(shade);
+    shade = new THREE.Mesh(new THREE.CircleGeometry(0.42, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#5a3208', transparent: true, opacity: 0.3, depthWrite: false })); scene.add(shade);
     // Looks at the ninja from the same place as the camera of the pictures did
     cam = new THREE.PerspectiveCamera(24.8, PIC[0] / PIC[1], 0.1, 40); cam.position.set(-0.187, 1.92, 7.2); cam.lookAt(-0.187, 1.305, 0); cam.setViewOffset(...PIC, BOX.x, BOX.y, BOX.w, BOX.h);
   };
@@ -52,9 +50,8 @@ export function createActor({ renderer, ninja, dress, undress, sfx }) {
       const w = canvas.clientWidth || 400, ratio = renderer.getPixelRatio(); renderer.getSize(size); renderer.getViewport(port); const k = Math.min(1, size.x / w, size.y / (w * BOX.h / BOX.w)), vw = Math.floor(w * k), vh = Math.floor(w * k * BOX.h / BOX.w), W = Math.floor(vw * ratio), H = Math.floor(vh * ratio);
       renderer.setViewport(0, 0, vw, vh); renderer.setScissor(0, 0, vw, vh); renderer.setScissorTest(true); renderer.render(scene, cam); renderer.setScissorTest(false); renderer.setViewport(port);
       N.position.copy(was[0]); N.rotation.copy(was[1]); N.scale.setScalar(was[2]); N.visible = was[3];
-      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } const q = W / BOX.w, film = renderer.domElement;
-      // The stone is rounded off at the bottom, like the one in the pictures
-      ctx.clearRect(0, 0, W, H); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1285 * q); ctx.ellipse(540 * q, 1285 * q, 380 * q, 75 * q, 0, 0, 7); ctx.clip(); ctx.drawImage(film, 0, film.height - H, W, H, 0, 0, W, H); ctx.restore();
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } const film = renderer.domElement;
+      ctx.clearRect(0, 0, W, H); ctx.drawImage(film, 0, film.height - H, W, H, 0, 0, W, H);
     },
     close() { if (!from) return; for (const [o, q, s] of kept) { o.quaternion.copy(q); o.scale.copy(s); } from.add(N); from = act = null; canvas.remove(); undress(); }
   };

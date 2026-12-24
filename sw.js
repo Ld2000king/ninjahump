@@ -1,8 +1,9 @@
 // Keeps the game playable offline, and quick to open: every file comes from the device first, and is checked against the
 // network behind the scenes for the next visit. A new CACHE name brings a new version in one go together with VERSION in index.html.
-const CACHE = 'ninja-v34-acts';
+const CACHE = 'ninja-v35-floor';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
+  'menu/stand-crane.webp', 'menu/stand-dragon.webp', 'menu/stand-eclipse.webp', 'menu/stand-ember.webp', 'menu/stand-gold.webp', 'menu/stand-jade.webp', 'menu/stand-lionheart.webp', 'menu/stand-panda.webp', 'menu/stand-paw.webp', 'menu/stand-rush.webp', 'menu/stand-samurai.webp', 'menu/stand-scarab.webp', 'menu/stand-scout.webp', 'menu/stand-shadow.webp',
   'mystic.js', 'menu/lead-jade.webp', 'menu/tok-jade.webp', 'menu/lead-lionheart.webp', 'menu/tok-lionheart.webp', 'menu/lead-eclipse.webp', 'menu/tok-eclipse.webp',
   './', 'index.html', 'manifest.webmanifest', 'i18n.js', 'manga.js', 'pwa.js', 'audio.js', 'music.js', 'ninja.js', 'hero.js', 'ink.js', 'enhancedGraphics.js', 'dragon.js', 'foes.js', 'cities.js', 'guide.js', 'stage.js', 'market.js', 'actor.js', 'duel.js', 'gear.js', 'worlds.js', 'mage.js', 'spirit.js', 'upgrades.js', 'chest.js', 'ember.js', 'wardrobe5.js', 'weapons.js', 'race.js', 'ladder.js', 'ceremony.js', 'contracts.js', 'progress.js',
   'fonts/dela-ja.woff2', 'fonts/dela-latin-ext.woff2', 'fonts/dela-latin.woff2', 'fonts/fonts.css', 'fonts/rubik-hebrew-italic.woff2', 'fonts/rubik-hebrew.woff2', 'fonts/rubik-latin-ext-italic.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/rubik-latin-italic.woff2', 'fonts/rubik-latin.woff2',
