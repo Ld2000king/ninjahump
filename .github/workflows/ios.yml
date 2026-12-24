@@ -1,0 +1,53 @@
+# Builds the iPhone app on a Mac, opens it in a simulated iPhone and takes pictures of it. Nothing is signed or uploaded to Apple.
+name: iPhone app
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for a real iPhone, unsigned
+        run: |
+          set -o pipefail; xcodebuild -version
+          xcodebuild -project ios/Riverblade.xcodeproj -scheme Riverblade -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO build 2>&1 | tee device.log | grep -E "error:|warning:|BUILD" | sort -u | while IFS= read -r l; do echo "$l"; case "$l" in *error:*) echo "::error::$l";; *warning:*) echo "::warning::$l";; *) echo "::notice::device $l";; esac; done
+      # Not signed: it opens on a phone only after somebody signs it with their own Apple account
+      - name: Pack the app
+        run: mkdir -p ipa/Payload && cp -R build-device/Build/Products/Release-iphoneos/Riverblade.app ipa/Payload/ && (cd ipa && zip -qry ../Riverblade-unsigned.ipa Payload) && ls -la Riverblade-unsigned.ipa
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Riverblade.xcodeproj -scheme Riverblade -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim build 2>&1 | tee sim.log | grep -E "error:|BUILD" | sort -u
+      - name: Open it and take pictures
+        run: |
+          mkdir -p shots; APP=build-sim/Build/Products/Debug-iphonesimulator/Riverblade.app; ID=com.ld2000king.riverblade
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b > /dev/null
+          xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" $ID
+          sleep 25; xcrun simctl io "$DEV" screenshot shots/1-first-open.png
+          # A copy that skips the comic and shows any script error on the screen
+          xcrun simctl terminate "$DEV" $ID
+          python3 - "$APP/game/index.html" <<'P'
+          import sys
+          f = sys.argv[1]; s = open(f, encoding='utf-8').read()
+          s = s.replace('<head>', """<head><script>localStorage['riverblade.series1.intro']='1';localStorage['ninjahump.guide.done']='1';for(const t of ['error','unhandledrejection'])addEventListener(t,e=>{const d=document.createElement('pre');d.style='position:fixed;z-index:99999;inset:40% 0 auto;background:#fff;color:#c00;font-size:14px;white-space:pre-wrap';d.textContent=e.message||e.reason;document.body.append(d)})</script>""", 1)
+          open(f, 'w', encoding='utf-8').write(s)
+          P
+          xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" $ID
+          sleep 30; xcrun simctl io "$DEV" screenshot shots/2-home.png
+          xcrun simctl spawn "$DEV" launchctl list | grep -q "$ID" && echo "::notice::still running" || { echo "::error::the app closed"; exit 1; }
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: |
+            shots
+            *.log
+            *.ipa
