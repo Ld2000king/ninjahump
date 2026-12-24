@@ -3,13 +3,23 @@
 import * as THREE from 'three';
 
 // gain: the word before the number that grows with every level of the dragon move, and show: that number
+// tag: the short name on the button. The four beasts of the clans cost the same; the dragon is not for sale and waits in the chests (RARE in chest.js)
 export const BEASTS = [
-  { id: 'dragon', name: 'דרקון הנחל', price: 0, note: 'לוקח אותך על הראש כמה שורות קדימה. מול בוס הוא נושך', gain: 'שורות בכל טיסה', show: l => 4 + l },
-  { id: 'turtle', name: 'צב הכוכבים', price: 1200, note: 'לא נופלים ולא נפגעים. מי שמפספס אבן, הצב תופס אותו', gain: 'שניות של הגנה', show: l => 6 + l },
-  { id: 'whale', name: 'לוויתן הירח', price: 1800, note: 'גל ענק מביא אליך את כל המטבעות. מול בוס הוא גם פוגע ומחזיר לב', gain: 'מטבעות נוספים בכל גל', show: l => 5 + l * 3 },
-  { id: 'phoenix', name: 'עוף החול', price: 2500, note: 'יורה כדורי אש על כל האויבים עד 3 שורות ממך. מול בוס כולם פוגעים בו', gain: 'מטבעות נוספים על כל אויב', show: l => 1 + l },
-  { id: 'tiger', name: 'נמר הברק', price: 3200, note: 'מזנק עם ברק מאויב לאויב, עד 5 אויבים. מול בוס: 3 מכות חזקות', gain: 'נזק לבוס', show: l => Math.round((4.2 + l * 1.05) * 10) }
+  { id: 'dragon', name: 'דרקון הנחל', tag: 'דרקון', price: 0, chest: 'any', note: 'לוקח אותך על הראש, שורף את כל האויבים בדרך ואוסף את כל המטבעות. מול בוס הוא נושך חזק', gain: 'שורות בכל טיסה', show: l => 6 + l },
+  { id: 'turtle', name: 'צב הכוכבים', tag: 'צב', price: 2200, note: 'לא נופלים ולא נפגעים. מי שמפספס אבן, הצב תופס אותו', gain: 'שניות של הגנה', show: l => 6 + l },
+  { id: 'whale', name: 'לוויתן הירח', tag: 'לוויתן', price: 2200, note: 'גל ענק מביא אליך את כל המטבעות. מול בוס הוא גם פוגע ומחזיר לב', gain: 'מטבעות נוספים בכל גל', show: l => 5 + l * 3 },
+  { id: 'phoenix', name: 'עוף החול', tag: 'עוף החול', price: 2200, note: 'יורה כדורי אש על כל האויבים עד 3 שורות ממך. מול בוס כולם פוגעים בו', gain: 'מטבעות נוספים על כל אויב', show: l => 1 + l },
+  { id: 'tiger', name: 'נמר הברק', tag: 'נמר', price: 2200, note: 'מזנק עם ברק מאויב לאויב, עד 5 אויבים. מול בוס: 3 מכות חזקות', gain: 'נזק לבוס', show: l => Math.round((4.2 + l * 1.05) * 10) }
 ];
+// The head of each beast, for the button that calls it. All in a box of 48 by 48
+export const FACES = {
+  dragon: ['M3 25Q3 19 9 19L17 17Q20 12 26 11Q25 5 18 2Q29 1 33 10Q38 8 38 2Q44 9 40 16L47 16L42 23L47 28L41 30L44 38L37 36L36 44L30 39L25 46L23 39L12 38Q8 37 8 32L21 32L24 28L18 28L16 32L13 28L6 29Q3 28 3 25ZM19 22L28 17Q28 24 22 24ZM7 23Q9 21 11 22Q10 25 7 23Z'],
+  tiger: ['M6 3L16 9Q24 6 32 9L42 3L43 17L47 29L39 32L36 41L29 46H19L12 41L9 32L1 29L5 17ZM11 20L21 25L19 28L13 26ZM37 20L27 25L29 28L35 26ZM24 9L26.500 16L24 20L21.500 16ZM16 12L20 18L15 16ZM32 12L28 18L33 16ZM4 26L10 28L6 28.500ZM44 26L38 28L42 28.500ZM20 31H28L24 35ZM15 35L24 37.500L33 35L30 43H18Z', 'M17.500 36L21.500 37L20 42ZM30.500 36L26.500 37L28 42Z'],
+  phoenix: ['M2 26Q6 18 14 17Q16 11 22 9.500Q18 5 19 0Q26 3 29 9Q31 4 37 2Q38 8 35 13Q41 10 47 12Q44 19 38 20Q41 27 46 31Q41 33 37 31Q39 38 43 45Q35 43 31 38Q29 43 30 48Q19 41 18 31Q14 30 11 28Q8 29 7 34Q2 31 2 26ZM17 20L26 17Q26 24 20 24ZM8 23Q10 21 12 22Q11 24 8 23Z'],
+  turtle: ['M17 32Q16 15 26 12L24 6L29 9L32 1L36 9L41 7L38 12.500Q48 17 48 32ZM28 16.500H37L41 23L37 29.500H28L24 23ZM29.500 19L27 23L29.500 27H35.500L38 23L35.500 19Z', 'M1 27Q1 18 9 17Q8 11 13 7Q13 13 16 17Q14 23 14.500 33L8 34Q1 34 1 27ZM5 23L11.500 24Q11 28 7 27Z', 'M16 35.500H29Q27 45 13 47.500Q12 41 16 35.500ZM36 35.500H46.500L48 44Q39 45 36 35.500Z'],
+  whale: ['M16 15Q16 9 11 8Q7 8 6 12Q3 4 11 3Q16 3 18 8Q20 3 25 3Q33 4 30 12Q29 8 25 8Q20 9 20 15Z', 'M1 31Q1 18 16 17.500Q28 17.500 33 24.500Q38 29 39.500 20Q32.500 18 32 10Q38 10 41 14.500Q43 9 48 8Q49 17 44 21Q47 34 36 41L27 32Q20 36.500 1 31ZM19 26A2.500 2.500 0 1 0 24 26A2.500 2.500 0 1 0 19 26Z', 'M2 34.500Q18 39 26 35.500L34 42.500Q26 47 16 46Q4 44 2 34.500ZM9 39.500L25 40.500V42L11 41.500Z']
+};
+export const faceOf = id => FACES[id].map(d => `<path fill-rule="evenodd" d="${d}"/>`).join('');
 export const beastArt = id => `menu/arm-beast-${id}.webp`;
 
 // place, direction, size and colours of the eyes, then how narrow the pupil is

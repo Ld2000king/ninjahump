@@ -6,7 +6,7 @@ export const SKILLS = [
   { id: 'power', icon: '力', name: 'עוצמה', note: 'מכות חזקות יותר נגד בוסים. מרמה 3 כוכב אחד מפיל חיה גדולה', gain: 0.2, show: l => `+${l * 20}%` },
   { id: 'leap', icon: '跳', name: 'מרחק קפיצה', note: 'קפיצות ארוכות וגבוהות יותר, עד דילוג על שורות שלמות', gain: 0.15, show: l => `+${l * 15}%` },
   { id: 'charge', icon: '気', name: 'טעינה', note: 'היכולת המיוחדת נטענת אחרי פחות קפיצות', gain: 0.09, show: l => `-${l * 9}%` },
-  { id: 'dragon', icon: '龍', name: 'מהלך הדרקון', note: 'הדרקון לוקח אותך רחוק יותר ופוגע חזק יותר בבוס', gain: 1, show: l => String(4 + l) }
+  { id: 'dragon', icon: '龍', name: 'מהלך הדרקון', note: 'הדרקון לוקח אותך רחוק יותר ופוגע חזק יותר בבוס', gain: 1, show: l => String(6 + l) }
 ];
 export const cleanSkills = d => Object.fromEntries(SKILLS.map(({ id }) => [id, Math.min(LEVELS, Math.max(0, Math.floor(+d?.[id]) || 0))]));
 // paid holds what each level cost when it was bought. Levels without a note were bought at the first prices

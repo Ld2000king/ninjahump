@@ -7,6 +7,10 @@ import { draw as draw3d } from './ink.js';
 // Tuning. odds add up to 1. gap and first are in rows. Every chest is a fresh draw: earlier ones change nothing.
 export const CHEST = { first: 9, gap: [14, 20], odds: { coins: 0.45, back: 0.2, forward: 0.15, suit: 0.1, weapon: 0.1 }, coins: [8, 20], jackpot: 50, jackpotOdds: 0.15, spare: 40, backRows: 3, forwardRows: 4 };
 
+// The dragon, the rarest prize: the odds in every chest, and the chest that holds him for sure if he has not turned up before
+export const RARE = { odds: 0.01, sure: 80 };
+export const rare = opened => opened >= RARE.sure || Math.random() < RARE.odds;
+
 // lucky: the pharaoh's blessing leaves out the spring
 export function draw(lucky, r = Math.random()) {
   const list = Object.entries(CHEST.odds).filter(([k]) => !lucky || k !== 'back'); r *= list.reduce((a, [, v]) => a + v, 0);

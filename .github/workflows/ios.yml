@@ -31,12 +31,12 @@ jobs:
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b > /dev/null
           xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" $ID
           sleep 25; xcrun simctl io "$DEV" screenshot shots/1-first-open.png
-          # A copy that skips the comic and shows any script error on the screen
+          # A copy that skips the clans and the comic and shows any script error on the screen
           xcrun simctl terminate "$DEV" $ID
           python3 - "$APP/game/index.html" <<'P'
           import sys
           f = sys.argv[1]; s = open(f, encoding='utf-8').read()
-          s = s.replace('<head>', """<head><script>localStorage['riverblade.series1.intro']='1';localStorage['ninjahump.guide.done']='1';for(const t of ['error','unhandledrejection'])addEventListener(t,e=>{const d=document.createElement('pre');d.style='position:fixed;z-index:99999;inset:40% 0 auto;background:#fff;color:#c00;font-size:14px;white-space:pre-wrap';d.textContent=e.message||e.reason;document.body.append(d)})</script>""", 1)
+          s = s.replace('<head>', """<head><script>localStorage['riverblade.series1.intro']='1';localStorage['nahal-tribe']='night';localStorage['ninjahump.guide.done']='1';for(const t of ['error','unhandledrejection'])addEventListener(t,e=>{const d=document.createElement('pre');d.style='position:fixed;z-index:99999;inset:40% 0 auto;background:#fff;color:#c00;font-size:14px;white-space:pre-wrap';d.textContent=e.message||e.reason;document.body.append(d)})</script>""", 1)
           open(f, 'w', encoding='utf-8').write(s)
           P
           xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" $ID

@@ -12,10 +12,12 @@ export const STEPS = [
   { say: 'עוד אחד! הפעם מרחוק: לחץ על הכפתור הזוהר וזרוק כוכב.', pose: 'point', setup: 'far', mark: 'star', until: 'kill', times: 1 },
   { say: 'לכל חליפה יש יכולת משלה, והיא נטענת כשקופצים. היא מוכנה, לחץ עליה!', pose: 'point', setup: 'power', mark: 'power', need: 'power', until: 'power', times: 1 },
   { say: 'והנה הדרקון! הוא נושא אותך קדימה, ומול בוס הוא נושך חזק. קרא לו!', pose: 'point', setup: 'dragon', mark: 'dragon', until: 'ride', times: 1 },
+  { say: 'הוא נעלם... הדרקון בא רק לנינג׳ות נדירים, ואומרים שהוא מסתתר באחת התיבות. עד שתמצא אותו, החיה של השבט שלך תילחם לצידך!', pose: 'hi', tap: true, need: 'tease' },
   { say: 'תיבת אוצר! קפוץ עליה. בכל עיר מסתתרים בתיבות חליפה וכלי נשק מיוחדים.', pose: 'point', setup: 'chest', until: 'chest', times: 1 },
   { say: 'בכל עיר מחכה בוס. לחץ על אבן בלי סימון אדום כדי להתחמק, וכשהוא מותש לחץ עליו כדי להכות!', pose: 'point', tap: true },
   { say: 'זהו, אתה מוכן! נצח את השומרים, הבס את המכשף והצל את הנסיכה. בהצלחה!', pose: 'cheer', tap: true }
 ];
+const RIDE = STEPS.findIndex(s => s.until === 'ride');
 const PRAISE = ['יפה!', 'מעולה!', 'ככה עושים את זה!', 'וואו!'];
 
 // host: { setup(kind), can(kind), hand() → [dx, dy] of the swipe or null, praise(text), done(skipped) }
@@ -33,6 +35,8 @@ export function createGuide(box, host) {
   next.onclick = e => { e.stopPropagation(); age = 1; tap(); }; skip.onclick = e => { e.stopPropagation(); end(true); };
   return {
     get on() { return on; }, get step() { return at; }, get tapping() { return on && !!STEPS[at].tap; },
+    // The dragon is only lent, up to the step where he is called
+    get lent() { return on && at <= RIDE; },
     // Which kind of help is still wanted on the stones ahead
     get wants() { return on && !wait ? STEPS[at].setup : ''; },
     start() { on = true; at = wait = 0; box.hidden = false; }, begin: show, stop, tap,
