@@ -104,7 +104,7 @@ canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 <style>
 #tip{position:absolute;inset:112px 16px auto;margin:0 auto;width:fit-content;max-width:330px;padding:8px 14px;border-radius:12px;background:#000a;text-align:center;pointer-events:none;z-index:2}
 #tip:empty{display:none}
-#arms{position:absolute;inset:auto 16px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;pointer-events:none;z-index:2}
+#arms{position:absolute;inset:auto 16px max(20px,var(--sab));display:flex;justify-content:space-between;pointer-events:none;z-index:2}
 #arms[hidden]{display:none}
 #arms button{pointer-events:auto;touch-action:none;width:88px;height:88px;border:0;border-radius:50%;background:var(--sun);color:#1d1230;font:inherit;font-size:15px;line-height:1.1;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:2px;box-shadow:0 5px 0 #0006}
 #arms button:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
@@ -164,9 +164,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v38-cosmic';
+self.VERSION = 'ninja-v39-chest';
 // Opened from the home screen, some iPhones report a page shorter than the screen by the height of the status bar, and leave a strip at the bottom
-if (navigator.standalone) { const fill = () => { const gap = screen.height - innerHeight; document.documentElement.style.setProperty('--page', innerWidth === screen.width && gap > 0 && gap <= 70 ? screen.height + 'px' : '100%'); }; fill(); addEventListener('resize', fill); }
+if (navigator.standalone) {
+  const root = document.documentElement, fill = () => {
+    const gap = screen.height - innerHeight, tall = innerWidth === screen.width && gap > 0 && gap <= 70; root.classList.toggle('tall', tall);
+    root.style.setProperty('--page', tall ? screen.height + 'px' : '100%'); root.style.setProperty('--gap', tall ? gap + 'px' : '0px');
+  };
+  // The page is longer than what the phone calls the window, and must not slide because of that
+  fill(); addEventListener('resize', fill); addEventListener('scroll', () => { if (root.classList.contains('tall') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) scrollTo(0, 0); }); addEventListener('focusout', () => setTimeout(() => scrollTo(0, 0), 60));
+}
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -495,6 +502,10 @@ main:has(#market:not([hidden])) #purse{background:var(--ink)}
 /* Phones: keep clear of the notch and home bar, no pull-to-refresh or double-tap zoom */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 html,body{overscroll-behavior:none;position:fixed;inset:0;width:100%}
+/* On a home screen iPhone the window ends above the bottom of the screen, and whatever is fixed or cut to the window ends there too.
+   So there the page itself is as long as the screen, and nothing but main cuts it. The buttons stay inside the window all the same */
+html.tall,html.tall body{position:relative;inset:auto;height:var(--page);min-height:var(--page);overflow:visible}
+html.tall{--sab:max(env(safe-area-inset-bottom,0px),var(--gap,0px))}
 button{touch-action:manipulation}
 #hud{top:calc(10px + var(--sat));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 #side{display:flex;flex-direction:row-reverse;gap:8px;align-items:center}
