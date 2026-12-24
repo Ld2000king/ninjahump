@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v30-refresh';
+self.VERSION = 'ninja-v31-market';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -290,12 +290,25 @@ body,#panel button,#shop button{font-weight:700}
 #shop:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
 #shop>*{flex:none}
 #shop #goods{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-inline:4px;padding-bottom:8px}
-/* What the player does not own has no colour, in the locker and in the shop alike */
+/* What the player does not own has no colour in the locker. The shop holds only what can still be bought, all of it in colour */
 #shop #goods .missing img{filter:grayscale(1) contrast(.8) brightness(.92);opacity:.6}
 #shop #goods .missing span{color:#6d6a78}
 #shop:not(.hero) #goods .missing{background:#dedbe0}
 #shop.hero #goods .missing{background:#b9b6c2!important}
 main>canvas.missing{filter:grayscale(1) brightness(.8)}
+/* The shop: a market stall with a striped awning, and big cards with a price tag */
+#shop.market #drawer{position:relative;margin-top:26px;max-height:60%;padding-top:20px;background:radial-gradient(#e5342b2b 1.2px,#0000 1.6px) 0 0/8px 8px,#ffdf8c}
+#shop.market #drawer:before{content:"";position:absolute;inset:-24px -3px auto;height:38px;background:repeating-linear-gradient(90deg,#e5342b 0 26px,#fff4dd 26px 52px);border-top:4px solid var(--ink);mask:linear-gradient(#000,#000) 0 0/100% 25px no-repeat,radial-gradient(13px at 50% 0,#000 97%,#0000) 0 25px/26px 13px repeat-x;pointer-events:none}
+#shop.market #goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-top:4px}
+#shop.market #goods button{position:relative;padding:5px 5px 8px;font-size:16px;border-radius:12px}
+#shop.market #goods img{height:92px;border-radius:8px}
+#shop.market #goods small{margin-top:3px;padding:1px 12px;border:2px solid var(--ink);border-radius:9px;background:#ffd23a;color:var(--ink);font-size:16px;font-weight:900}
+#shop.market #goods small.far{background:#e4ddd0}
+#shop.market #goods small.got{background:#0d8f86;color:#fff}
+#shop.market #goods q{position:absolute;top:9px;inset-inline-start:9px;padding:0 7px;border:2px solid var(--ink);border-radius:7px;background:#5d6378;color:#fff;font-size:12px;font-weight:900;quotes:none}
+#goods q[data-n="2"]{background:#1f8a4c!important}#goods q[data-n="3"]{background:#1f6fd0!important}#goods q[data-n="4"]{background:#8a3ff0!important}#goods q[data-n="5"]{background:#ffc62e!important;color:var(--ink)!important}#goods q[data-n="6"]{background:#113468!important;color:#affff4!important}
+@media (max-height:700px){#shop.market #goods img{height:70px}}
+@media (max-height:640px){#shop.market #drawer{max-height:66%}#shop.market #goods img{height:54px}#shop.market #kept{display:none}}
 #where{position:absolute;top:calc(10px + var(--sat));inset-inline-start:14px;margin:0;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff}
 #where b{font:italic 900 26px/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
 #where span{padding:1px 8px;border:2px solid var(--ink);border-radius:8px;background:#ffe14a;color:var(--ink);font-size:14px;font-weight:900}
@@ -1398,7 +1411,8 @@ try {
   };
 
   // One stage, two windows. The locker is where the player wears, equips and upgrades; the shop is where things are bought.
-  // Tapping an item tries it on. What is not owned is grey in both
+  // Tapping an item tries it on. The locker shows everything, grey when it is not owned;
+  // the shop shows only what can still be bought
   let tab = 'suit', pick = '', inLocker = true, thumbs = null; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(1.02, 1.25, 0.3); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
@@ -1431,14 +1445,14 @@ try {
   const framed = () => { if ($('shop').hidden) return; const m = main.getBoundingClientRect(), b = $('band').getBoundingClientRect(), up = tab === 'suit' ? $('suit-id').offsetHeight * (m.height < 640 ? 0.15 : 0.4) : 0; $('shop').style.setProperty('--y0', b.top - m.top + 6 + 'px'); $('shop').style.setProperty('--y1', b.bottom - m.top - 4 + 'px'); dojo.frame((b.top - up - m.top) / m.height, (b.bottom - m.top) / m.height, m.width / m.height, tab === 'sword' || tab === 'star'); };
   // The name, the stars and the four buttons of the suit being shown
   const card = () => {
-    const full = tab === 'suit', x = item('suit', full ? pick : using('suit').id), n = tierOf(x), w = WORLDS.find(w => w.id === homeOf(x)); $('shop').classList.toggle('hero', full); dojo.show(x, full); $('shop').style.setProperty('--glow', dojo.rim);
-    if (full) {
+    const full = tab === 'suit', x = item('suit', full ? pick : using('suit').id), n = tierOf(x), w = WORLDS.find(w => w.id === homeOf(x)); $('shop').classList.toggle('hero', full && inLocker); dojo.show(x, full); $('shop').style.setProperty('--glow', dojo.rim);
+    if (full && inLocker) {
       $('suit-name').textContent = x.name; $('suit-stars').innerHTML = Array.from({ length: TIER.length - 1 }, (_, i) => i + 1).map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך {all}', { n, all: TIER.length - 1 })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
       const svg = id => $(id).querySelector('svg').outerHTML; $('kit').innerHTML = `<button data-to="sword"><i>${svg('sword')}</i>${T('חרב')}</button><span><i><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[x.power.id]}"/></svg>${x.power.auto ? '' : `<em aria-hidden="true">${quicker(x.power.cd || 0)}</em>`}</i>${T(x.power.name)}</span><button data-to="star"><i>${svg('star')}</i>${T('כוכב')}</button><button data-to="skill"><i>${svg('dragon')}</i>${T('דרקון')}</button>`;
     }
     framed();
   };
-  const LOOKS_AT = t => t === 'skill' ? pick : using(t).id;
+  const forSale = (t, i) => !i.chest && !has(t, i.id), LOOKS_AT = t => t === 'skill' ? pick : (!inLocker && SHOP[t].find(i => forSale(t, i)) || using(t)).id;
   const skills = () => {
     const cash = coins(), x = SKILLS.find(k => k.id === pick), at = bank.skills[pick], full = at >= LEVELS;
     for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
@@ -1448,16 +1462,20 @@ try {
   };
   // Which window this is, how much of the open tab the player owns, and no colour on the stage for what is still locked
   const sign = () => {
-    const list = SHOP[tab]; $('shop').setAttribute('aria-label', T(inLocker ? 'לוקר' : 'חנות')); $('where').children[0].textContent = T(inLocker ? 'לוקר' : 'חנות'); $('where').children[1].textContent = list ? `\u2066${list.filter(i => has(tab, i.id)).length}/${list.length}\u2069` : '';
-    $('t-skill').hidden = !inLocker; renderer.domElement.classList.toggle('missing', inLocker && !!list && !has(tab, pick));
+    const list = SHOP[tab]; $('shop').setAttribute('aria-label', T(inLocker ? 'לוקר' : 'חנות')); $('where').children[0].textContent = T(inLocker ? 'לוקר' : 'חנות'); $('where').children[1].textContent = list && inLocker ? `\u2066${list.filter(i => has(tab, i.id)).length}/${list.length}\u2069` : '';
+    $('t-skill').hidden = !inLocker; $('shop').classList.toggle('market', !inLocker); renderer.domElement.classList.toggle('missing', inLocker && !!list && !has(tab, pick));
   };
   const goods = () => {
     sign();
     if (tab === 'skill') return skills();
-    const list = inLocker ? [...SHOP[tab]].sort((a, b) => has(tab, b.id) - has(tab, a.id)) : SHOP[tab], cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
+    const list = inLocker ? [...SHOP[tab]].sort((a, b) => has(tab, b.id) - has(tab, a.id)) : SHOP[tab].filter(i => forSale(tab, i) || i.id === pick), cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
     for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
-    $('goods').innerHTML = list.map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"${has(tab, i.id) ? '' : ` class="missing${inLocker || i.chest ? ' locked' : ''}"`}><img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span><small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : i.chest ? '🔒 ' + T('מתיבה') : `${inLocker ? '🔒 ' : ''}${i.price} <i class="coin"></i>`}</small></button>`).join(''); const sealed = x.chest && !mine;
-    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } if (tab === 'suit') { const s = SETS[pick]; if (s) { const i = new Image(); i.alt = ''; i.src = thumbs[s[0] + ':' + s[1]]; $('note').prepend(i); } } $('buy').setAttribute('aria-disabled', sealed || (inLocker ? on && tab !== 'suit' : !mine && cash < x.price));
+    const face = i => `<img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span>`, open = i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"`;
+    // The shop drops an item from the shelf once it is bought and the player looks at another one
+    $('goods').innerHTML = list.map(i => inLocker
+      ? `${open(i)}${has(tab, i.id) ? '' : ' class="missing locked"'}>${face(i)}<small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : '🔒 ' + T(i.chest ? 'מתיבה' : 'בחנות')}</small></button>`
+      : `${open(i)}>${face(i)}${tab === 'suit' ? `<q data-n="${tierOf(i)}">${T(TIER[tierOf(i)])}</q>` : ''}${has(tab, i.id) ? `<small class="got">${T('שלך')}</small>` : `<small${cash < i.price ? ' class="far"' : ''}>${i.price} <i class="coin"></i></small>`}</button>`).join(''); const sealed = x.chest && !mine;
+    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } if (tab === 'suit' && inLocker) { const s = SETS[pick]; if (s) { const i = new Image(); i.alt = ''; i.src = thumbs[s[0] + ':' + s[1]]; $('note').prepend(i); } } $('buy').setAttribute('aria-disabled', sealed || (inLocker ? on && tab !== 'suit' : !mine && cash < x.price));
     $('buy').textContent = mine && !inLocker ? T('שלך! פתח בלוקר') : on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : sealed ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : inLocker ? T('לקנייה בחנות') : cash < x.price ? T('חסרים לך {n} מטבעות', { n: x.price - cash }) : T('קנה ב־{n} מטבעות', { n: x.price });
   };
   const tryOn = id => { pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab === 'sword' || tab === 'star') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); card(); $('g-' + id).scrollIntoView({ block: 'nearest' }); };

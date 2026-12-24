@@ -2,7 +2,7 @@
 const EN = {
   'שלב {n}': 'Level {n}', 'מטבעות': 'Coins', 'צליל פועל': 'Sound on', 'צליל כבוי': 'Sound off', 'מוזיקה פועלת': 'Music on', 'מוזיקה כבויה': 'Music off',
   'התקדמות במרוץ': 'Race progress', 'בוט': 'Bot', 'את/ה': 'You', 'חרב': 'Sword', 'מלכודת': 'Trap', 'כוכב': 'Star',
-  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'לוקר': 'Locker', 'שלך! פתח בלוקר': 'Yours! Open the locker', 'לקנייה בחנות': 'Buy it in the shop', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
+  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'לוקר': 'Locker', 'בחנות': 'In the shop', 'שלך! פתח בלוקר': 'Yours! Open the locker', 'לקנייה בחנות': 'Buy it in the shop', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
   'חליפות': 'Outfits', 'חרבות': 'Blades', 'כוכבים': 'Stars', 'סגור': 'Close', 'קומיקס פתיחה': 'Opening comic', 'דילוג': 'Skip',
   'המטבעות והקניות נשמרים בחשבון שלך': 'Coins and purchases are saved to your account', 'המטבעות והקניות נשמרים בדפדפן הזה': 'Coins and purchases are saved in this browser',
   'פעיל': 'Active', 'עוד {n}': '{n} more',
