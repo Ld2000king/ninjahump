@@ -2,7 +2,7 @@
 const EN = {
   'שלב {n}': 'Level {n}', 'מטבעות': 'Coins', 'צליל פועל': 'Sound on', 'צליל כבוי': 'Sound off', 'מוזיקה פועלת': 'Music on', 'מוזיקה כבויה': 'Music off',
   'התקדמות במרוץ': 'Race progress', 'בוט': 'Bot', 'את/ה': 'You', 'חרב': 'Sword', 'מלכודת': 'Trap', 'כוכב': 'Star',
-  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
+  'טוען…': 'Loading…', 'עוד פעם': 'Again', 'קומיקס': 'Comic', 'חנות': 'Shop', 'לוקר': 'Locker', 'שלך! פתח בלוקר': 'Yours! Open the locker', 'לקנייה בחנות': 'Buy it in the shop', 'משחק רגיל': 'Solo game', 'מרוץ חוזר': 'Rematch', 'צבעי שבט': 'Clan colours',
   'חליפות': 'Outfits', 'חרבות': 'Blades', 'כוכבים': 'Stars', 'סגור': 'Close', 'קומיקס פתיחה': 'Opening comic', 'דילוג': 'Skip',
   'המטבעות והקניות נשמרים בחשבון שלך': 'Coins and purchases are saved to your account', 'המטבעות והקניות נשמרים בדפדפן הזה': 'Coins and purchases are saved in this browser',
   'פעיל': 'Active', 'עוד {n}': '{n} more',
@@ -65,7 +65,7 @@ const EN = {
   'בכל עיר מחכה בוס. לחץ על אבן בלי סימון אדום כדי להתחמק, וכשהוא מותש לחץ עליו כדי להכות!': 'A boss waits in every city. Tap a stone with no red mark to dodge, and when the boss is worn out, tap it to strike!',
   'זהו, אתה מוכן! נצח את השומרים, הבס את המכשף והצל את הנסיכה. בהצלחה!': 'You’re ready! Beat the guardians, defeat the sorcerer and save the princess. Good luck!',
   // Treasure chests and the suits inside them
-  'תיבה! קפוץ עליה כדי לפתוח': 'A chest! Jump on it to open it', 'חליפה חדשה!': 'New outfit!', 'נשק חדש!': 'New weapon!', 'מחכה לך בחנות. לחץ כדי להמשיך': 'Waiting in the shop. Tap to go on', 'כבר יש לך את החליפה': 'You already have this outfit', 'מטבעות!': 'Coins!', 'אוצר!': 'Treasure!', 'אופס, מקפצה!': 'Oops, a spring!', 'זינוק קדימה!': 'Leap ahead!',
+  'תיבה! קפוץ עליה כדי לפתוח': 'A chest! Jump on it to open it', 'חליפה חדשה!': 'New outfit!', 'נשק חדש!': 'New weapon!', 'מחכה לך בלוקר. לחץ כדי להמשיך': 'Waiting in your locker. Tap to go on', 'כבר יש לך את החליפה': 'You already have this outfit', 'מטבעות!': 'Coins!', 'אוצר!': 'Treasure!', 'אופס, מקפצה!': 'Oops, a spring!', 'זינוק קדימה!': 'Leap ahead!',
   'נוצל': 'Used', 'מוכן': 'Ready', 'נחסם!': 'Blocked!', 'לייזר!': 'Laser!', 'קמת לתחייה!': 'You rose again!', 'מתיבה': 'Chest', 'מחכה בתיבות: {world}': 'In chests: {world}', '{name}: {note}.': '{name}: {note}.',
   'שומר הבמבוק': 'Bamboo Guard', 'חומת במבוק': 'Bamboo wall', 'חוסמת את המכה או הירייה הבאה': 'Blocks the next strike or shot', 'כובע קש ושריון במבוק': 'A straw hat and bamboo armour',
   'סייבר': 'Cyber', 'קרן לייזר': 'Laser beam', 'מפילה את כל האויבים בקו ישר': 'Takes down every enemy in a straight line', 'אוזניות, משקף וסילון גב': 'Headphones, a visor and a jet pack',

@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v28-upgrades';
+self.VERSION = 'ninja-v29-locker';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -170,7 +170,7 @@ self.renew = async () => { try {
 try { const p = localStorage.getItem('nahal-poster'); if (p) document.getElementById('lead').src = p; if (localStorage.getItem('ninjahump.lang') === 'en') document.querySelector('#charge b').textContent = 'Loading'; } catch { }
 </script>
 <button id="versus" class="cell"><i><img src="menu/race.webp" alt=""></i><span class="tag"><b>מירוץ נינג׳ות</b><small id="race-best"></small></span></button>
-<div id="duo"><div><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="storyReplay" class="cell" hidden><i><img src="one-promise/08.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button></div><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div>
+<div id="duo"><div><button id="achieve" class="cell"><i><img src="menu/trophy.webp" alt=""></i><span class="tag"><b id="ach-name">הישגים</b><small id="ach-best"></small></span></button><button id="storyReplay" class="cell" hidden><i><img src="one-promise/08.webp" alt=""></i><span class="tag"><b>הסיפור</b></span></button></div><div><button id="locker" class="cell"><i><img src="menu/locker.webp" alt=""></i><span class="tag"><b>לוקר</b></span></button><button id="open2" class="cell"><i><img src="menu/shop.webp" alt=""></i><span class="tag"><b>חנות</b></span></button></div></div>
 <button id="install" hidden>התקנה למסך הבית</button></div>
 <div id="atlas"><div id="tiers" role="radiogroup" aria-label="רמת קושי"></div><div id="trip"><div id="land"><img loading="lazy" src="menu/map.webp" alt="" width="780" height="4120"><div id="stops" role="group" aria-label="בחר עולם"></div><img id="token" alt=""></div></div>
 <p id="trick" role="status"></p><div id="go"><button id="back">חזרה</button><button id="solo"><b id="solo-go">צא למסע</b><small id="solo-best"></small></button></div></div></section>
@@ -179,7 +179,7 @@ try { const p = localStorage.getItem('nahal-poster'); if (p) document.getElement
 <div id="s-achieve"><h2>חוזי נינג׳ה</h2><p id="deal-note"></p><ul id="jobs" class="plaques"></ul><h2>הישגים</h2><p id="got"></p><ul id="ach" class="plaques"></ul></div></section>
 <div id="guide" hidden><img src="menu/guide-hi.webp" alt=""><div><b>קיו</b><i></i><button id="guide-skip">דילוג על ההדרכה</button><p aria-live="polite"></p><button id="guide-next">המשך</button></div></div><div id="guide-hand" hidden aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M17 4Q23 0 27 5V25L41 29Q46 31 45 37L42 54Q41 58 37 58H20Q17 58 15 55L4 39Q2 35 6 33Q9 32 12 35L16 39V7Z"/></svg></div>
 <div id="toast" role="status"></div>
-<div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בחנות. לחץ כדי להמשיך</small></div></div>
+<div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בלוקר. לחץ כדי להמשיך</small></div></div>
 <style>
 #shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
 #shop[hidden]{display:none}
@@ -255,15 +255,18 @@ body,#panel button,#shop button{font-weight:700}
 #panel #page #duo .cell{flex:1 1 0;min-width:0;min-height:0}
 #duo .tag{bottom:9px;inset-inline-start:10px;padding:2px 9px;font-size:15px;white-space:nowrap}
 #achieve .tag,#open2 .tag{background:#fff}
+#open2 i img{object-position:50% 38%}
 #achieve i{background:#4aa6de}
 #achieve i img{object-position:50% 14%}
 #storyReplay i img{object-position:50% 32%}
 [dir=rtl] #achieve{--cut:polygon(4% 9%,100% 0,100% 100%,0 100%)}
 [dir=rtl] #storyReplay{--cut:polygon(0 0,100% 0,100% 100%,4% 100%)}
-[dir=rtl] #open2{--cut:polygon(0 5%,93% 0,100% 100%,0 100%)}
+[dir=rtl] #locker{--cut:polygon(0 0,96% 9%,100% 100%,0 100%)}
+[dir=rtl] #open2{--cut:polygon(0 0,100% 0,96% 100%,0 100%)}
 [dir=ltr] #achieve{--cut:polygon(0 0,96% 9%,100% 100%,0 100%)}
 [dir=ltr] #storyReplay{--cut:polygon(0 0,100% 0,96% 100%,0 100%)}
-[dir=ltr] #open2{--cut:polygon(7% 0,100% 5%,100% 100%,0 100%)}
+[dir=ltr] #locker{--cut:polygon(4% 9%,100% 0,100% 100%,0 100%)}
+[dir=ltr] #open2{--cut:polygon(0 0,100% 0,100% 100%,4% 100%)}
 #panel #page #storyReplay[hidden],#page #install[hidden]{display:none}
 @media (max-height:620px){#charge{height:66px}#play>i{bottom:27px}#foe{bottom:73px;padding:3px 9px 6px}#duo .tag{bottom:7px;font-size:13px}#duo .tag small{display:none}#storyReplay .tag{font-size:12px!important;padding-inline:6px!important}#versus .tag{font-size:14px}}
 #panel #page #install{flex:none;margin-top:8px;min-height:44px;border:2.5px solid var(--ink);background:#fff}
@@ -287,7 +290,16 @@ body,#panel button,#shop button{font-weight:700}
 #shop:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
 #shop>*{flex:none}
 #shop #goods{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-inline:4px;padding-bottom:8px}
-#shop .sealed img{filter:brightness(.55) saturate(.7)}
+/* What the player does not own has no colour, in the locker and in the shop alike */
+#shop #goods .missing img{filter:grayscale(1) contrast(.8) brightness(.92);opacity:.6}
+#shop #goods .missing span{color:#6d6a78}
+#shop:not(.hero) #goods .missing{background:#dedbe0}
+#shop.hero #goods .missing{background:#b9b6c2!important}
+main>canvas.missing{filter:grayscale(1) brightness(.8)}
+#where{position:absolute;top:calc(10px + var(--sat));inset-inline-start:14px;margin:0;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff}
+#where b{font:italic 900 26px/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#where span{padding:1px 8px;border:2px solid var(--ink);border-radius:8px;background:#ffe14a;color:var(--ink);font-size:14px;font-weight:900}
+#where span:empty,#shop #tabs [hidden]{display:none}
 #intro{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #intro[hidden]{display:none}
 #intro::before,#intro::after{content:"";position:absolute;inset-inline:0;height:9%;background:var(--ink)}
@@ -359,7 +371,7 @@ main:has(#shop:not([hidden])) #hud{z-index:6}
 #shop.hero #goods button[aria-pressed=true]{border-color:#fff;outline:2.5px solid var(--ink);background:#ffd23a}
 #shop.hero #goods img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;background:none}
 #shop.hero #goods :is(span,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#shop.hero #goods .sealed:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff4dd' stroke='%2317152e' stroke-width='1.500' d='M5 9V7a5 5 0 0 1 10 0v2h1v8H4V9zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z'/%3E%3C/svg%3E") center/21px no-repeat}
+#shop.hero #goods .locked:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff4dd' stroke='%2317152e' stroke-width='1.500' d='M5 9V7a5 5 0 0 1 10 0v2h1v8H4V9zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z'/%3E%3C/svg%3E") center/21px no-repeat}
 @media (max-height:620px){#suit-id{margin-top:7px}#suit-id h2{font-size:28px}#suit-stars{margin:4px 0}#suit-stars svg{width:19px}#kit i{width:44px;height:44px}#kit svg{width:23px}.hero #note{min-height:54px;padding-block:5px}#shop.hero #buy{min-height:46px}}
 /* Kyu, the guide of the first run */
 #guide{position:absolute;inset:calc(86px + var(--sat)) 10px auto;margin:auto;max-width:400px;z-index:3;display:flex;align-items:end;pointer-events:none}
@@ -484,7 +496,7 @@ h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;h
 .ja-fx>*{position:absolute;white-space:nowrap}
 .ja-sfx{display:block;font:italic 900 56px/1 'Dela Gothic One',sans-serif;color:var(--ink);-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
 </style>
-<section id="shop" aria-label="חנות" hidden><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="t-skill" data-t="skill">שדרוגים</button><button id="shut">סגור</button></div><div id="suit-id"><h2 id="suit-name"></h2><div id="suit-stars" role="img"></div><b id="suit-tier"></b><b id="suit-city"></b></div><div id="band"></div><div id="kit"></div><div id="drawer"><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></div></section>
+<section id="shop" aria-label="חנות" hidden><p id="where"><b></b><span></span></p><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="t-skill" data-t="skill">שדרוגים</button><button id="shut">סגור</button></div><div id="suit-id"><h2 id="suit-name"></h2><div id="suit-stars" role="img"></div><b id="suit-tier"></b><b id="suit-city"></b></div><div id="band"></div><div id="kit"></div><div id="drawer"><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></div></section>
 <dialog id="halt" aria-labelledby="halt-t"><h2 id="halt-t">המשחק נעצר</h2><div id="halt-set"></div><h3>חוזי נינג׳ה</h3><ul id="halt-jobs" class="plaques"></ul><button id="resume">המשך לשחק</button><button id="quit">תפריט ראשי</button><small>היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.</small></dialog>
 </main>
 <style>
@@ -1385,8 +1397,9 @@ try {
     water.position.z = bankG.position.z = N.position.z + (party.on ? -6 : 12); sun.target.position.set(N.position.x, 0, N.position.z + 1.5); sun.position.set(N.position.x - 4, 9, N.position.z + (state === 'shop' || party.on ? 6 : -2.5));
   };
 
-  // Shop: tapping an item tries it on, the big button buys or wears it
-  let tab = 'suit', pick = '', thumbs = null; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(1.02, 1.25, 0.3); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
+  // One stage, two windows. The locker is where the player wears, equips and upgrades; the shop is where things are bought.
+  // Tapping an item tries it on. What is not owned is grey in both
+  let tab = 'suit', pick = '', inLocker = true, thumbs = null; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(1.02, 1.25, 0.3); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
   const nextBoss = () => WORLDS.findIndex((w, i) => i >= conquered() || bank.fresh.includes(w.id)), atHome = () => (!$('panel').hidden || !$('sheet').hidden) && $('panel').dataset.view === 'home';
@@ -1433,17 +1446,25 @@ try {
     $('note').textContent = T(x.note) + '.'; const s = document.createElement('small'), v = l => '\u2066' + x.show(l) + '\u2069'; s.textContent = T(x.id === 'dragon' ? 'שורות בכל טיסה: {a}' : 'עכשיו: {a}', { a: v(at) }) + (full ? '' : ' · ' + T('ברמה הבאה: {b}', { b: v(at + 1) })) + ' · ' + T('לא פעיל במרוצים'); $('note').append(s);
     $('buy').setAttribute('aria-disabled', full || cash < COST[at]); $('buy').textContent = full ? T('הרמה הגבוהה ביותר') : cash < COST[at] ? T('חסרים לך {n} מטבעות', { n: COST[at] - cash }) : T('שדרג ב־{n} מטבעות', { n: COST[at] });
   };
+  // Which window this is, how much of the open tab the player owns, and no colour on the stage for what is still locked
+  const sign = () => {
+    const list = SHOP[tab]; $('shop').setAttribute('aria-label', T(inLocker ? 'לוקר' : 'חנות')); $('where').children[0].textContent = T(inLocker ? 'לוקר' : 'חנות'); $('where').children[1].textContent = list ? `\u2066${list.filter(i => has(tab, i.id)).length}/${list.length}\u2069` : '';
+    $('t-skill').hidden = !inLocker; renderer.domElement.classList.toggle('missing', inLocker && !!list && !has(tab, pick));
+  };
   const goods = () => {
+    sign();
     if (tab === 'skill') return skills();
-    const list = SHOP[tab], cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
+    const list = inLocker ? [...SHOP[tab]].sort((a, b) => has(tab, b.id) - has(tab, a.id)) : SHOP[tab], cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
     for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
-    $('goods').innerHTML = list.map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"${i.chest && !has(tab, i.id) ? ' class="sealed"' : ''}><img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span><small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : i.chest ? '🔒 ' + T('מתיבה') : `${i.price} <i class="coin"></i>`}</small></button>`).join(''); const sealed = x.chest && !mine;
-    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } if (tab === 'suit') { const s = SETS[pick]; if (s) { const i = new Image(); i.alt = ''; i.src = thumbs[s[0] + ':' + s[1]]; $('note').prepend(i); } } $('buy').setAttribute('aria-disabled', on && tab !== 'suit' || sealed || !mine && cash < x.price);
-    $('buy').textContent = on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : sealed ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : cash < x.price ? T('חסרים לך {n} מטבעות', { n: x.price - cash }) : T('קנה ב־{n} מטבעות', { n: x.price });
+    $('goods').innerHTML = list.map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"${has(tab, i.id) ? '' : ` class="missing${inLocker || i.chest ? ' locked' : ''}"`}><img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span><small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : i.chest ? '🔒 ' + T('מתיבה') : `${inLocker ? '🔒 ' : ''}${i.price} <i class="coin"></i>`}</small></button>`).join(''); const sealed = x.chest && !mine;
+    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } if (tab === 'suit') { const s = SETS[pick]; if (s) { const i = new Image(); i.alt = ''; i.src = thumbs[s[0] + ':' + s[1]]; $('note').prepend(i); } } $('buy').setAttribute('aria-disabled', sealed || (inLocker ? on && tab !== 'suit' : !mine && cash < x.price));
+    $('buy').textContent = mine && !inLocker ? T('שלך! פתח בלוקר') : on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : sealed ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : inLocker ? T('לקנייה בחנות') : cash < x.price ? T('חסרים לך {n} מטבעות', { n: x.price - cash }) : T('קנה ב־{n} מטבעות', { n: x.price });
   };
   const tryOn = id => { pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab === 'sword' || tab === 'star') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); card(); $('g-' + id).scrollIntoView({ block: 'nearest' }); };
-  const openShop = () => { $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); kept(); tryOn(LOOKS_AT(tab)); };
-  const shutShop = () => { showG.clear(); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
+  const openShop = (locker = false, t = tab, id = '') => { inLocker = locker; tab = t === 'skill' && !locker ? 'suit' : t; if (tab === 'skill' && !SKILLS.some(k => k.id === pick)) pick = SKILLS[0].id; $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); kept(); tryOn(id || LOOKS_AT(tab)); };
+  // From one window to the other, on the same item. The stage is already standing
+  const cross = (locker, t = tab, id = pick) => { wear(); inLocker = locker; tab = t; tryOn(id); };
+  const shutShop = () => { showG.clear(); renderer.domElement.classList.remove('missing'); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
   // Menu screens
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
   const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; from = Math.max(0, nextBoss()); reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
@@ -1509,14 +1530,14 @@ try {
   };
   const buy = () => {
     if (tab === 'skill') return train();
-    const x = item(tab, pick); if (using(tab).id === pick) { if (tab === 'suit') { shutShop(); modes(); } return; } wake();
+    const x = item(tab, pick), mine = has(tab, pick); if (inLocker ? !mine && !x.chest : mine) { wake(); sfx('swap'); return cross(!inLocker); } if (using(tab).id === pick) { if (tab === 'suit') { shutShop(); modes(); } return; } wake();
     if (!has(tab, pick)) { if (x.chest || coins() < x.price) return refuse(); bank.owned.push(tab + ':' + pick); bank.paid[tab + ':' + pick] = x.price; sfx('buy'); dojo.burst(['#ffc62e', '#fff', '#ff5a3c']); }
     sfx('ready'); bank[tab] = pick; picked = true; achieve(); store(true); wear(); goods();
     const [bx, by, r] = middle('buy'); buzz(30); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
-  $('open').onclick = $('open2').onclick = openShop; $('shut').onclick = shutShop; $('buy').onclick = buy;
+  $('open').onclick = $('open2').onclick = () => openShop(); $('locker').onclick = () => openShop(true); $('shut').onclick = shutShop; $('buy').onclick = buy;
   $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; if (t === 'skill') pick = SKILLS[0].id; tryOn(LOOKS_AT(t)); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
-  $('kit').onclick = e => { const t = e.target.closest('button')?.dataset.to; if (!t) return; $('t-' + t).click(); if (t === 'skill') tryOn('dragon'); };
+  $('kit').onclick = e => { const t = e.target.closest('button')?.dataset.to; if (!t) return; if (t === 'skill') return cross(true, t, 'dragon'); $('t-' + t).click(); };
   main.addEventListener('pointerdown', e => { if (state === 'shop' && e.isPrimary && !e.target.closest('button,#drawer')) dojo.grab(e.pointerId, e.clientX); });
   addEventListener('pointermove', e => dojo.turn(e.pointerId, e.clientX)); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => dojo.drop(e.pointerId)); addEventListener('blur', () => dojo.drop());
   $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); const [, y, r] = middle('g-' + id); manga.puff(r.right - 8, r.top + 8, 14); manga.ticks(r.left + 10, r.top + 4); } };
