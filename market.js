@@ -10,7 +10,7 @@ const GLOW = {
 const TURN = 130, SEEN = 7; // finger pixels for one item, and how many places the circle has
 export const artOf = (t, id) => `menu/${t === 'suit' ? 'lead' : 'arm-' + t}-${id}.webp`;
 
-export function createMarket({ $, T, goods, has, coins, badge, describe, buy, wear, sfx, calm }) {
+export function createMarket({ $, T, goods, has, coins, badge, describe, buy, wear, sfx, calm, actor }) {
   let tab = 'suit', list = [], pos = 0, goal = 0, front = -1, drag = null, frame = 0, last = 0, hush = 0, W = 0, H = 0;
   const ring = $('ring'), floor = $('floor'), coin = '<i class="coin"></i>', side = () => getComputedStyle($('market')).direction === 'rtl' ? -1 : 1;
   const sale = t => goods[t].filter(i => !i.chest && !has(t, i.id)).sort((a, b) => a.price - b.price), wrap = d => { const n = list.length; return ((d + n / 2) % n + n) % n - n / 2; };
@@ -36,12 +36,16 @@ export function createMarket({ $, T, goods, has, coins, badge, describe, buy, we
     if (now === front) return;
     ring.children[front]?.classList.remove('front'); if (front >= 0) sfx('tap'); front = now; ring.children[front].classList.add('front'); const i = list[front]; $('market').style.setProperty('--glow', GLOW[i.id] || i.trail || '#ff9a2e'); card();
   };
+  // Once the stage stands still, the picture in front gives way to the living ninja. A turn of the stage brings the picture back
+  let live = null;
+  const still = () => { live?.classList.remove('live'); live = null; };
+  const perform = name => { const b = ring.children[front]; if (calm || !actor || tab !== 'suit' || !b) return false; try { if (actor.canvas.parentNode !== b) b.append(actor.canvas); actor.start(list[front].id, name); live = b; b.classList.add('live'); return true; } catch (e) { console.warn(e); still(); actor = null; return false; } };
   const run = t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (!drag) { pos += (goal - pos) * (calm ? 1 : 1 - Math.exp(-dt * 8)); if (Math.abs(goal - pos) < 0.002) pos = goal; } lay(); frame = drag || pos !== goal ? requestAnimationFrame(run) : 0; };
   const roll = () => { if (!frame && list.length) { last = performance.now(); frame = requestAnimationFrame(run); } };
   const turn = by => { goal = Math.round(goal) + by; roll(); };
   const measure = () => { W = floor.clientWidth; H = floor.clientHeight; if (list.length && !$('market').hidden) lay(); };
   const fill = (t, id) => {
-    tab = t; list = sale(t); front = -1; pos = goal = Math.max(0, list.findIndex(i => i.id === id)); cancelAnimationFrame(frame); frame = 0; const none = !list.length;
+    still(); actor?.close(); tab = t; list = sale(t); front = -1; pos = goal = Math.max(0, list.findIndex(i => i.id === id)); cancelAnimationFrame(frame); frame = 0; const none = !list.length;
     for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.t === t);
     ring.className = t; ring.innerHTML = list.map((i, k) => `<button tabindex="-1" data-k="${k}" aria-label="${i.name}"><img alt="" draggable="false" data-src="${artOf(t, i.id)}"><b>${i.price} ${coin}</b></button>`).join('');
     $('tag').classList.toggle('none', none); $('w-prev').hidden = $('w-next').hidden = list.length < 2;
@@ -60,7 +64,7 @@ export function createMarket({ $, T, goods, has, coins, badge, describe, buy, we
   });
   const drop = e => {
     if (!drag || e.pointerId !== drag.id) return; const { moved, v, t, from } = drag, quick = e.timeStamp - t < 80 ? v : 0; drag = null; goal = Math.round(pos);
-    if (e.type === 'pointerup' && moved < 8) { const b = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.parentNode === ring); if (b) { const d = Math.round(wrap(+b.dataset.k - pos)); if (d) goal += d; else { jump(); sfx('dash'); } } }
+    if (e.type === 'pointerup' && moved < 8) { const b = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.parentNode === ring); if (b) { const d = Math.round(wrap(+b.dataset.k - pos)); if (d) goal += d; else if (!perform()) { jump(); sfx('dash'); } } }
     // A flick keeps the stage turning: the harder it is, the more items go by
     else if (list.length > 1) { const go = -side() * quick * 260 / TURN; goal = Math.round(pos + Math.max(-6, Math.min(6, go))); if (goal === Math.round(from) && Math.abs(quick) > 0.25) goal += Math.sign(go); }
     roll();
@@ -69,12 +73,14 @@ export function createMarket({ $, T, goods, has, coins, badge, describe, buy, we
   $('w-buy').onclick = () => {
     if (pos !== goal) { pos = goal; lay(); } const i = list[front]; if (!i) return; if (has(tab, i.id)) return wear(tab, i.id);
     if (!buy(tab, i)) { say(T('אין לך מספיק מטבעות. צא למסע וחזור אליי!'), 'point'); return; }
-    say(T('בחירה מעולה! זה כבר בלוקר שלך.'), 'cheer'); card(); jump(); $('market').classList.remove('sale'); void floor.offsetWidth; $('market').classList.add('sale');
+    say(T('בחירה מעולה! זה כבר בלוקר שלך.'), 'cheer'); card(); if (!perform('flip')) jump(); $('market').classList.remove('sale'); void floor.offsetWidth; $('market').classList.add('sale');
   };
   addEventListener('keydown', e => { if ($('market').hidden || !/^Arrow(Left|Right)$/.test(e.code)) return; e.preventDefault(); e.stopImmediatePropagation(); if (list.length > 1) turn((e.code === 'ArrowRight' ? 1 : -1) * side()); }, true);
   addEventListener('resize', measure);
   return {
     enter(t = 'suit', id) { $('market').hidden = false; $('market').classList.remove('sale'); say(T('ברוכים הבאים! סובבו את הבמה עם האצבע')); fill(t, id); },
-    leave() { cancelAnimationFrame(frame); frame = 0; drag = null; clearTimeout(hush); $('market').hidden = true; }
+    // Called on every frame of the game while the shop is open
+    draw(now) { if ($('market').hidden || tab !== 'suit' || !list.length) return; if (Math.abs(pos - Math.round(pos)) > 0.1 || !drag && Math.abs(goal - pos) > 0.1) return still(); if (live) actor.draw(now); else if (!drag) perform(); },
+    leave() { still(); actor?.close(); cancelAnimationFrame(frame); frame = 0; drag = null; clearTimeout(hush); $('market').hidden = true; }
   };
 }

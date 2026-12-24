@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v33-stage';
+self.VERSION = 'ninja-v34-acts';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -428,6 +428,8 @@ main:has(:is(#room,#market):not([hidden])) #hud{z-index:6}
 #goods .missing img{filter:grayscale(1) contrast(.8) brightness(.72);opacity:.75}
 #goods .missing:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff4dd' stroke='%2317152e' stroke-width='1.500' d='M5 9V7a5 5 0 0 1 10 0v2h1v8H4V9zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z'/%3E%3C/svg%3E") center/26px no-repeat}
 #goods .worn:after{content:"✓";position:absolute;inset-block-end:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;background:#19b98a;color:#fff;font:900 14px/20px Rubik,sans-serif}
+/* The canvas can be see-through, for the ninja in the shop. Black behind it keeps the game as it was */
+main>canvas,#duel{background:#000}
 main>canvas.missing{filter:grayscale(1) brightness(.8)}
 #note{min-height:42px;margin:0 2px 10px;font-size:14px;line-height:1.35;color:#dcd9ff}
 #note small,#w-note small{display:block;margin-top:2px;font-size:13px;font-weight:700}
@@ -455,6 +457,8 @@ main:has(#market:not([hidden])) #purse{background:var(--ink)}
 #ring img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}#ring.suit img{clip-path:inset(0 round 0 0 50% 50%/0 0 8% 8%)}
 #ring:not(.suit) img{object-position:50% 40%}#ring:not(.suit) .front img{animation:float 2.2s ease-in-out infinite alternate}@keyframes float{to{translate:0 -12px}}
 #ring b{position:absolute;left:50%;bottom:-6px;translate:-50%;padding:2px 12px;border:3px solid var(--ink);border-radius:9px;background:#fff;font-size:22px;font-weight:900;white-space:nowrap;transition:opacity .15s}#ring .front b,#ring .sold b,#ring .back b{opacity:0}
+/* The living ninja covers the picture, with room above it for a jump */
+#ring canvas{position:absolute;left:-21.05%;top:-44.68%;width:142.11%!important;height:144.68%!important;pointer-events:none;opacity:0;transition:opacity .12s}#ring .live canvas{opacity:1}#ring .live img{opacity:0;transition:opacity .1s .1s}
 #ring .jump{animation:none}#ring .jump img{animation:flip .7s ease-in-out!important}@keyframes flip{35%{transform:translateY(-15%) rotateY(200deg)}70%{transform:rotateY(360deg)}82%{transform:rotateY(360deg) scale(1.06,.93)}to{transform:rotateY(360deg)}}
 #market.sale #floor:before{animation:flash .9s}@keyframes flash{20%{opacity:1}}
 #keeper{position:absolute;z-index:22;bottom:-3px;inset-inline-end:max(8px,50cqw - 270px);height:clamp(70px,23cqh,104px);pointer-events:none}
@@ -618,7 +622,7 @@ try {
     lastHp: 1.25, lastWarn: 1, rescue: 100,
     // The dragon: landings to charge it, rows it flies at level 0, its bite, and how fast it goes
     dragonCd: 18, dragonRows: 4, dragonBite: 3, dragonSpeed: 12 };
-  const main = document.querySelector('main'), renderer = new THREE.WebGLRenderer({ antialias: true });
+  const main = document.querySelector('main'), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   main.prepend(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
@@ -847,7 +851,7 @@ try {
   const level = () => 1 + Math.floor(score / G.levelEvery);
   // Race against the bot: the rules live in race.js, this is what it may do to the player
   const { createStage, homeOf, tierOf, TIER } = await import('./stage.js');
-  const { createDuel } = await import('./duel.js'), { createMarket } = await import('./market.js');
+  const { createDuel } = await import('./duel.js'), { createMarket } = await import('./market.js'), { createActor } = await import('./actor.js');
   const { createCeremony } = await import('./ceremony.js');
   // The first run is a lesson: guide.js knows the words and the order, this puts what it needs on the stones ahead
   const { createGuide } = await import('./guide.js'), LEARNED = 'ninjahump.guide.done';
@@ -1445,7 +1449,7 @@ try {
     pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); if (tab === 'star') { const b = gear.thrower(id, starIn); b.rotation.x = 0.9; b.scale.setScalar(1.35); showG.add(b); }
     goods(); dojo.show(item('suit', tab === 'suit' ? id : using('suit').id), true, 'room', tab === 'sword' ? 'proud' : tab === 'star' ? 'calm' : ''); framed(); $('g-' + id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
-  const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, calm: calmMotion, badge: i => [tierOf(i), T(TIER[tierOf(i)])],
+  const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, calm: calmMotion, actor: createActor({ renderer, ninja, sfx, dress: id => { gear.suit(id, CLANS[clanAt]); gear.sword('katana'); }, undress: () => wear() }), badge: i => [tierOf(i), T(TIER[tierOf(i)])],
     buy: (t, x) => {
       wake(); if (has(t, x.id) || coins() < x.price) { refuse('w-buy'); return false; }
       bank.owned.push(t + ':' + x.id); bank.paid[t + ':' + x.id] = x.price; bank[t] = x.id; picked = true; achieve(); store(true); wear(); sfx('buy'); buzz(30); const [bx, by, r] = middle('w-buy'); manga.sfx(bx, r.top - 40, 'ドン!'); manga.shards(bx, by); return true;
@@ -1598,7 +1602,7 @@ try {
   hd.onclick = quality.onclick = () => selectGraphics(!enhanced);
   if (recall(pref) === '1') selectGraphics(true);
   const drawFrame = () => {
-    if (state === 'shop') return inLocker ? renderer.render(dojo.scene, dojo.cam) : 0;
+    if (state === 'shop') return inLocker ? renderer.render(dojo.scene, dojo.cam) : market.draw(performance.now());
     if (enhanced && $('sheet').hidden) {
       try {
         const { id, look } = WORLDS[world];
