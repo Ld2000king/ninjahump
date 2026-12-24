@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v29-locker';
+self.VERSION = 'ninja-v30-refresh';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -1467,7 +1467,9 @@ try {
   const shutShop = () => { showG.clear(); renderer.domElement.classList.remove('missing'); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
   // Menu screens
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
-  const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; from = Math.max(0, nextBoss()); reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; };
+  // Set once the game is saved on the device: loads the new version, if one is waiting
+  let fresher = () => { };
+  const home = () => { $('pop').classList.remove('on'); guide.stop(); race.on = false; from = Math.max(0, nextBoss()); reset(); $('sheet').hidden = true; $('ttl').textContent = 'Riverblade'; front(); view('home'); $('panel').hidden = false; fresher(); };
   // The menu shows the ninja in the outfit it is wearing
   const portrait = () => { const id = using('suit').id; return id === 'classic' ? 'classic-' + CLANS[clanAt].id : id; };
   const front = () => { $('chip').textContent = bank.name || T('פרופיל'); $('race-best').textContent = T('שלב {n} מתוך {all}', { n: Math.min(STAGES.length, bank.ladder[TIERS[tier].id] + 1), all: STAGES.length }); { const n = `${bank.done.length}/${ACHIEVEMENTS.length}`, en = lang === 'en'; $('ach-name').textContent = en ? T('חוזים') : 'הישגים'; $('ach-best').textContent = en ? `${T('הישגים')} ${n}` : n; } { const at = nextBoss(); $('foe').querySelector('small').textContent = at < 0 ? T('כל הבוסים הובסו!') : WORLDS[at].name; $('foe').querySelector('b').textContent = at < 0 ? T('אלופי הנחל') : WORLDS[at].boss; $('road').innerHTML = WORLDS.map((w, i) => `<i${i < conquered() && !bank.fresh.includes(w.id) ? ' class="on"' : ''}></i>`).join(''); } $('txt').textContent = ''; };
@@ -1627,7 +1629,7 @@ try {
   // Start preloading enemies only after the async imports and game state initialization.
   setInterval(() => { if ($('story').open || document.hidden || state === 'fly' || state === 'duel' || state === 'struck' || fighting()) return; if (!hire(world)) hire((world + 1) % WORLDS.length); }, 700);
   booting = false; $('charge').classList.remove('wait'); $('charge').querySelector('b').textContent = T('צא לקרב'); $('land').querySelector('img').loading = 'eager';
-  goOffline(() => !$('panel').hidden && $('panel').dataset.view === 'home' && !$('story').open);
+  fresher = goOffline(() => !$('panel').hidden && $('panel').dataset.view === 'home' && !$('story').open);
   const clock = new THREE.Clock();
   const sideways = matchMedia('(orientation:landscape) and (max-height:540px) and (pointer:coarse)');
   renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), 0.05); if ($('story').open) return; listen(); if (sideways.matches) return; if (!paused) step(dt); if (atHome() && !poster.off) poster(dt); if ($('panel').hidden || $('panel').dataset.view === 'result') drawFrame(); });

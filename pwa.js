@@ -18,15 +18,20 @@ export function setupPwa({ T, button, message }) {
 }
 
 // Saves the game on the device once it is up, so that this does not compete with the first load.
-// idle: is it fine to load the page again? A new version shows up at once, unless the player already touched something
+// idle: is it fine to load the page again? A new version shows up at once, unless the player already touched something.
+// Then it waits for the next quiet moment: the function returned here is called on each return to the home page,
+// and coming back to a game that was left open in the background counts as well
 export function goOffline(idle) {
-  const sw = navigator.serviceWorker; if (!sw) return; let touched = false;
+  const sw = navigator.serviceWorker; if (!sw) return () => { }; let touched = false;
   for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => { touched = true; }, { once: true, capture: true });
   const show = () => { if (!touched && idle()) self.renew(); }; show();
   // The new worker takes over first and clears the old copy a moment later
   sw.addEventListener('controllerchange', () => { show(); sw.controller?.addEventListener('statechange', show); });
   // Registering the same file again does not look for a new version, so ask for it
-  setTimeout(() => sw.register('./sw.js').then(r => r?.update()).catch(e => console.warn(e)), 2500);
+  const look = () => sw.register('./sw.js').then(r => r?.update()).catch(e => console.warn(e)), calm = () => { if (idle()) self.renew(); };
+  setTimeout(look, 2500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { touched = false; calm(); look(); } });
+  return calm;
 }
 
 export const buzz = pattern => { try { navigator.vibrate?.(pattern); } catch { } };
