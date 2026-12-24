@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v31-market';
+self.VERSION = 'ninja-v32-rooms';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -181,28 +181,11 @@ try { const p = localStorage.getItem('nahal-poster'); if (p) document.getElement
 <div id="toast" role="status"></div>
 <div id="prize" role="status" hidden><div><i id="p-kind">חליפה חדשה!</i><img id="p-img" alt=""><b id="p-name"></b><p id="p-note"></p><small>מחכה לך בלוקר. לחץ כדי להמשיך</small></div></div>
 <style>
-#shop{position:absolute;inset:auto 0 0;z-index:4;margin:auto;max-width:560px;max-height:64%;overflow-y:auto;touch-action:pan-y;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff4dd;color:#2a1a1f}
-#shop[hidden]{display:none}
-#shop button{border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#shop button:focus-visible{outline-color:#2a1a1f}
-#tabs{display:flex;gap:6px;margin-bottom:10px}
-#tabs button{flex:1;min-height:44px;border-radius:12px;background:#f0dcb4}
-#tabs button[aria-pressed=true]{background:#2a1a1f;color:#fff}
-#tabs #shut{flex:0 0 72px;background:none;box-shadow:inset 0 0 0 2px #2a1a1f}
-#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#goods button{padding:4px 4px 7px;border-radius:14px;background:#fff;font-size:15px;line-height:1.3;display:grid;justify-items:center;align-content:start}
-#goods button[aria-pressed=true]{box-shadow:0 0 0 3px #e5342b}
-#goods img{width:100%;height:72px;object-fit:contain;border-radius:10px;background:#f7e6c4}
-#goods small{font-size:14px}
-#note{margin:9px 0 8px;text-align:center}
-#buy{width:100%;min-height:50px;border-radius:14px;background:#e5342b!important;color:#fff!important;font-size:18px!important}
-#buy[aria-disabled=true]{background:#d9c7a3!important;color:#4c3b33!important;cursor:default}
-#kept{margin:7px 0 0;text-align:center;font-size:13px}
 </style>
 <style>
 /* Manga look, after the janimation kit: ink outlines, hard offset shadows, halftone paper, sound-effect lettering */
 :root{--ink:#17152e;--paper:#fff4dd}
-body,#panel button,#shop button{font-weight:700}
+body,#panel button{font-weight:700}
 #score,#pop,h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent)}
 #pop{rotate:-5deg}
 /* Main menu: a comic page whose panels are the buttons */
@@ -286,33 +269,6 @@ body,#panel button,#shop button{font-weight:700}
 #prize small{font-size:14px;line-height:1.3}
 @keyframes prize{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#prize>div{animation:none}}
-/* Only the goods scroll, so the description and the button stay in sight */
-#shop:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
-#shop>*{flex:none}
-#shop #goods{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-inline:4px;padding-bottom:8px}
-/* What the player does not own has no colour in the locker. The shop holds only what can still be bought, all of it in colour */
-#shop #goods .missing img{filter:grayscale(1) contrast(.8) brightness(.92);opacity:.6}
-#shop #goods .missing span{color:#6d6a78}
-#shop:not(.hero) #goods .missing{background:#dedbe0}
-#shop.hero #goods .missing{background:#b9b6c2!important}
-main>canvas.missing{filter:grayscale(1) brightness(.8)}
-/* The shop: a market stall with a striped awning, and big cards with a price tag */
-#shop.market #drawer{position:relative;margin-top:26px;max-height:60%;padding-top:20px;background:radial-gradient(#e5342b2b 1.2px,#0000 1.6px) 0 0/8px 8px,#ffdf8c}
-#shop.market #drawer:before{content:"";position:absolute;inset:-24px -3px auto;height:38px;background:repeating-linear-gradient(90deg,#e5342b 0 26px,#fff4dd 26px 52px);border-top:4px solid var(--ink);mask:linear-gradient(#000,#000) 0 0/100% 25px no-repeat,radial-gradient(13px at 50% 0,#000 97%,#0000) 0 25px/26px 13px repeat-x;pointer-events:none}
-#shop.market #goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-top:4px}
-#shop.market #goods button{position:relative;padding:5px 5px 8px;font-size:16px;border-radius:12px}
-#shop.market #goods img{height:92px;border-radius:8px}
-#shop.market #goods small{margin-top:3px;padding:1px 12px;border:2px solid var(--ink);border-radius:9px;background:#ffd23a;color:var(--ink);font-size:16px;font-weight:900}
-#shop.market #goods small.far{background:#e4ddd0}
-#shop.market #goods small.got{background:#0d8f86;color:#fff}
-#shop.market #goods q{position:absolute;top:9px;inset-inline-start:9px;padding:0 7px;border:2px solid var(--ink);border-radius:7px;background:#5d6378;color:#fff;font-size:12px;font-weight:900;quotes:none}
-#goods q[data-n="2"]{background:#1f8a4c!important}#goods q[data-n="3"]{background:#1f6fd0!important}#goods q[data-n="4"]{background:#8a3ff0!important}#goods q[data-n="5"]{background:#ffc62e!important;color:var(--ink)!important}#goods q[data-n="6"]{background:#113468!important;color:#affff4!important}
-@media (max-height:700px){#shop.market #goods img{height:70px}}
-@media (max-height:640px){#shop.market #drawer{max-height:66%}#shop.market #goods img{height:54px}#shop.market #kept{display:none}}
-#where{position:absolute;top:calc(10px + var(--sat));inset-inline-start:14px;margin:0;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff}
-#where b{font:italic 900 26px/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
-#where span{padding:1px 8px;border:2px solid var(--ink);border-radius:8px;background:#ffe14a;color:var(--ink);font-size:14px;font-weight:900}
-#where span:empty,#shop #tabs [hidden]{display:none}
 #intro{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #intro[hidden]{display:none}
 #intro::before,#intro::after{content:"";position:absolute;inset-inline:0;height:9%;background:var(--ink)}
@@ -342,50 +298,6 @@ main>canvas.missing{filter:grayscale(1) brightness(.8)}
 #stops .node.next:not([aria-pressed=true]){animation:beckon 1.2s ease-in-out infinite}
 @keyframes beckon{50%{scale:1.1}}
 @media (prefers-reduced-motion:reduce){#stops .node.next{animation:none!important}}
-/* The shop: a stage for the ninja, tabs on top, and a drawer of goods or the card of one suit below */
-#shop,#shop:not([hidden]){position:absolute;inset:0;max-width:560px;max-height:none;margin:auto;padding:calc(64px + var(--sat)) 12px calc(12px + var(--sab));overflow:visible;border:0;border-radius:0;background:none;pointer-events:none}
-#shop:not([hidden]){display:flex;flex-direction:column}
-#shop button,#shop #drawer{pointer-events:auto}
-#shop:before{content:"";position:absolute;inset:0 -50vw;z-index:-1;background:linear-gradient(#17152eb0,#17152e00 26%)}
-#shop.hero:before{background:linear-gradient(#17152eb0,#17152e00 26%,#17152e00 60%,#17152ee6 78%,#17152e)}
-#shop #tabs{margin:0}
-#shop #tabs button:not(#shut){background:#17152ed9!important;color:#fff!important;border-color:#17152e;box-shadow:none!important}
-#shop #tabs button[aria-pressed=true]:not(#shut){background:#ffe14a!important;color:var(--ink)!important}
-main:has(#shop:not([hidden])) #hud{z-index:6}
-#band{flex:1 1 0!important;min-height:0}
-#drawer{display:flex;flex-direction:column;max-height:56%;margin:0 -12px calc(-12px - var(--sab));padding:12px 14px calc(12px + var(--sab));border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
-#drawer>*{flex:none}#drawer #goods{flex:0 1 auto}
-#shop:not(.hero)>:is(#suit-id,#kit){display:none}
-#suit-id{position:relative;margin-top:12px;padding-inline-end:4px;text-align:start;color:#fff}
-#suit-id h2{margin:0;font:italic 900 clamp(30px,11vw,46px)/1.05 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink);text-wrap:balance}
-#suit-stars{display:flex;gap:3px;margin:7px 0}
-#suit-stars svg{width:24px;fill:#ffd23a;stroke:var(--ink);stroke-width:2.4}#suit-stars .off{fill:#17152e88}
-#suit-id b{display:inline-block;margin-inline-end:6px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:900}
-#suit-id #suit-tier[data-n="6"]{background:linear-gradient(110deg,#49217d,#113468);color:#affff4;border:1px solid #70f5e9}
-#suit-id:has(#suit-tier[data-n="6"]) #suit-stars svg{fill:#70f5e9}
-#suit-tier[data-n]{background:#5d6378;color:#fff}#suit-tier[data-n="2"]{background:#1f8a4c}#suit-tier[data-n="3"]{background:#1f6fd0}#suit-tier[data-n="4"]{background:#8a3ff0}#suit-tier[data-n="5"]{background:#ffc62e;color:var(--ink)}
-#kit{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:9px;color:#fff;text-align:center;font-size:13px;font-weight:700;line-height:1.2}
-#shop #kit button{padding:0;background:none;color:#fff}
-#kit>*{display:grid;justify-items:center;align-content:start;gap:4px}
-#kit i{position:relative;display:grid;place-items:center;width:54px;height:54px;border:3px solid #fff4dd66;border-radius:50%;background:#2a2648;font-style:normal}
-#kit svg{width:28px;fill:#fff}
-#kit span i{border-color:#fff;background:color-mix(in srgb,var(--glow) 78%,#17152e);box-shadow:0 0 20px var(--glow)}
-#kit em{position:absolute;bottom:-6px;inset-inline-end:-8px;min-width:24px;padding:0 5px;border:2px solid var(--ink);border-radius:9px;background:#ffd23a;color:var(--ink);font-style:normal;font-weight:900}
-.hero #drawer{max-height:none;margin:0;padding:0;border:0;background:none}
-.hero #note{position:relative;min-height:62px;margin:0 0 10px;padding:8px 12px;padding-inline-start:70px;border:3px solid var(--ink);border-radius:13px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.28;text-align:start;display:grid;align-content:center}
-.hero #note:not(:has(img)){padding-inline-start:12px}
-.hero #note img{position:absolute;inset-block:0;inset-inline-start:7px;width:56px;height:56px;margin:auto;border-radius:9px}
-.hero #note small{display:block;font-size:13px}
-#shop.hero #buy{min-height:54px;font-size:23px!important}
-.hero #kept{display:none}
-#shop.hero #goods{position:absolute;right:8px;top:var(--y0);height:calc(var(--y1) - var(--y0));width:56px;display:flex;flex-direction:column;gap:7px;padding:4px;overflow-y:auto;scrollbar-width:none;mask:linear-gradient(#0000,#000 10px,#000 calc(100% - 16px),#0000);pointer-events:auto}
-#shop.hero #goods::-webkit-scrollbar{display:none}
-#shop.hero #goods button{position:relative;flex:none;width:46px;height:46px;padding:0;overflow:hidden;border:2.5px solid var(--ink);border-radius:11px;background:#17152eb0;box-shadow:none;rotate:none}
-#shop.hero #goods button[aria-pressed=true]{border-color:#fff;outline:2.5px solid var(--ink);background:#ffd23a}
-#shop.hero #goods img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;background:none}
-#shop.hero #goods :is(span,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#shop.hero #goods .locked:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff4dd' stroke='%2317152e' stroke-width='1.500' d='M5 9V7a5 5 0 0 1 10 0v2h1v8H4V9zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z'/%3E%3C/svg%3E") center/21px no-repeat}
-@media (max-height:620px){#suit-id{margin-top:7px}#suit-id h2{font-size:28px}#suit-stars{margin:4px 0}#suit-stars svg{width:19px}#kit i{width:44px;height:44px}#kit svg{width:23px}.hero #note{min-height:54px;padding-block:5px}#shop.hero #buy{min-height:46px}}
 /* Kyu, the guide of the first run */
 #guide{position:absolute;inset:calc(86px + var(--sat)) 10px auto;margin:auto;max-width:400px;z-index:3;display:flex;align-items:end;pointer-events:none}
 #guide[hidden],#guide-hand[hidden]{display:none}
@@ -468,48 +380,106 @@ main:has(#shop:not([hidden])) #hud{z-index:6}
 #panel[data-view=result] #deals:not(:empty){display:grid;gap:6px;margin:0 0 10px;padding:0;color:var(--ink);text-align:start}
 #deals li{padding:5px 9px;box-shadow:none}
 #deals b{font-size:14px}
-#note small{display:block;margin-top:3px;font-size:13px;font-weight:700;color:#8a4b12}
-#note small.on{color:#127a4b}
 .plaques em{flex:none;min-width:52px;text-align:center;font-style:normal;font-size:13px;line-height:1.5}
 .plaques li.got em{font-size:26px;color:#1f9d55}
 #toast{position:absolute;left:50%;top:calc(70px + var(--sat));translate:-50% 0;z-index:6;width:max-content;max-width:88%;padding:9px 16px;border:3px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);background:var(--ink);box-shadow:5px 5px 0 var(--accent);text-align:center;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:none}
 h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;height:1.35em;margin-inline-end:10px;vertical-align:.15em;background:var(--accent);color:#fff;border:2.5px solid #fff;border-radius:8px;outline:2.5px solid var(--ink);font:24px/1 'Dela Gothic One',serif;-webkit-text-stroke:0;text-shadow:none;rotate:-8deg}
-#shop{border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;color:var(--ink);background:radial-gradient(#17152e1f 1.2px,#0000 1.6px) 0 0/8px 8px,var(--paper)}
-#shop #tabs{gap:8px}
-#shop #tabs button,#shop #tabs #shut,#shop #goods button,#shop #buy{border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-#shop #tabs button{border-radius:10px;background:#fff;font-style:italic;font-weight:900}
-#shop #tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--accent)}
-#shop button:active:not([aria-disabled=true]){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-#shop #goods{gap:10px;padding:1px 3px 4px 1px}
-#shop #goods button{border-radius:8px;background:#fff}
-#shop #goods button[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent),6px 6px 0 var(--ink);rotate:-1.5deg}
-#goods span{font-style:italic;font-weight:900}
-#goods img{border-bottom:2px solid var(--ink);border-radius:4px;background:radial-gradient(#e5342b33 1.3px,#0000 1.7px) 0 0/6px 6px,#f7e6c4}
-#note{position:relative;padding:8px 12px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font-size:14px}
-#shop #buy{border-radius:12px;font:italic 900 19px/1.2 'Dela Gothic One',Rubik,sans-serif!important}
-#shop #buy[aria-disabled=true]{box-shadow:none}
-#shop{padding-top:8px}
-#shop #tabs{margin-bottom:8px;gap:6px}
-#shop #tabs button{padding:0;font-size:14px}
-#shop #tabs #shut{flex:0 0 54px}
-[dir=ltr] #shop #tabs button{font-size:12px;letter-spacing:-.3px}
-#shop #tabs button{min-height:40px}
-#shop #goods{gap:8px}
-#shop #goods button{padding-bottom:4px;line-height:1.2}
-#goods img{height:54px}
-#goods em{width:100%;height:54px;display:grid;place-items:center;font:normal 900 32px/1 'Dela Gothic One',Rubik,sans-serif;color:var(--accent);border-bottom:2px solid var(--ink);border-radius:4px;background:radial-gradient(#e5342b33 1.3px,#0000 1.7px) 0 0/6px 6px,#f7e6c4}
-#goods u{display:flex;gap:3px;margin:3px 0;text-decoration:none}
-#goods s{width:13px;height:8px;border:1.5px solid var(--ink);border-radius:2px;background:#fff}
-#goods s.on{background:#0d8f86}
-#note{margin:6px 0;padding:5px 10px;font-size:13px;line-height:1.35}
-#shop #buy{position:sticky;bottom:0;z-index:1;min-height:44px}
-#kept{margin-top:5px;font-size:12px}
 .ja-fx{position:fixed;inset:0;direction:ltr;pointer-events:none;z-index:9999;overflow:hidden}
 .ja-fx>*{position:absolute;white-space:nowrap}
 .ja-sfx{display:block;font:italic 900 56px/1 'Dela Gothic One',sans-serif;color:var(--ink);-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
+/* The locker: the ninja's own room at night. Skills are bars on one side, the gear being worn is in slots on the other */
+#room[hidden],#market[hidden],#ware[hidden],#w-tier[hidden],#goods:empty{display:none}
+#room button,#market button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
+main:has(:is(#room,#market):not([hidden])) #hud{z-index:6}
+.place{position:absolute;z-index:7;top:calc(10px + var(--sat));inset-inline-start:max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;color:#fff}
+.place h2{margin:0;font:italic 900 27px/1 'Dela Gothic One',Rubik,sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.place button{width:44px;height:44px;padding:0;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)!important;display:grid;place-items:center}
+.place svg{width:20px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#room{position:absolute;inset:0;z-index:4;max-width:560px;margin:auto;padding-top:calc(62px + var(--sat));display:flex;flex-direction:column;color:#eceaff;pointer-events:none}
+#room button,#tray{pointer-events:auto}
+#band{flex:1 1 0;min-height:0;display:flex;justify-content:space-between;align-items:center;padding:6px 10px}
+#bars,#slots{display:grid;gap:9px}
+#bars button{width:88px;min-height:54px;padding:5px 7px 7px;border:2px solid #6f6bd0;border-radius:10px;background:#120f33d9;text-align:start;font-size:13px;line-height:1.25}
+#bars button[aria-pressed=true]{border-color:#7ff0ff;box-shadow:0 0 14px #4fe9ff88}
+.power{display:flex;gap:3px;margin-top:5px}
+.power s{flex:1;height:9px;border-radius:2px;background:#38346e;transform:skewX(-14deg)}
+.power .on{background:#5cecff;box-shadow:0 0 6px #4fe9ff}
+.power .new{animation:fill .7s ease-out}
+@keyframes fill{0%{background:#fff;transform:skewX(-14deg) scaleY(2.4)}}
+#slots button{position:relative;width:62px;height:62px;padding:0;overflow:hidden;border:3px solid #6f6bd0;border-radius:14px;background:#1b1746}
+#slots button[aria-pressed=true]{border-color:#7ff0ff;box-shadow:0 0 16px #4fe9ffaa}
+#slots img{display:block;width:100%;height:100%;object-fit:cover}
+#slots svg{width:36px;margin:auto;display:block;fill:#7ff5e0}
+#slots .power{position:absolute;inset:auto 6px 5px;margin:0}#slots .power s{height:6px}
+#tray{flex:none;padding:12px 12px calc(12px + var(--sab));border-top:2px solid #6f6bd0;border-radius:20px 20px 0 0;background:#120f33f2}
+#named{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
+#named h3{margin:0;font:italic 900 22px/1.15 'Dela Gothic One',Rubik,sans-serif;color:#fff}
+#named span{margin-inline-start:auto;color:#b9b4f0;font-size:14px;font-weight:700}
+.tier{padding:1px 9px;border-radius:7px;background:#5d6378;color:#fff;font-size:13px;font-weight:900;font-style:normal}
+.tier[data-n="2"]{background:#1f8a4c}.tier[data-n="3"]{background:#1f6fd0}.tier[data-n="4"]{background:#8a3ff0}.tier[data-n="5"]{background:#ffc62e;color:var(--ink)}.tier[data-n="6"]{background:linear-gradient(110deg,#49217d,#113468);color:#affff4}
+.tier:empty{display:none}
+#goods{display:flex;gap:8px;margin:0 -12px;padding:4px 14px 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x}
+#goods::-webkit-scrollbar{display:none}
+#goods button{position:relative;flex:none;width:70px;height:70px;padding:0;overflow:hidden;border:3px solid #48439a;border-radius:13px;background:#1b1746}
+#goods button[aria-pressed=true]{border-color:#7ff0ff;box-shadow:0 0 14px #4fe9ffaa}
+#goods img{display:block;width:100%;height:100%;object-fit:cover}
+/* What the player does not own has no colour */
+#goods .missing img{filter:grayscale(1) contrast(.8) brightness(.72);opacity:.75}
+#goods .missing:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff4dd' stroke='%2317152e' stroke-width='1.500' d='M5 9V7a5 5 0 0 1 10 0v2h1v8H4V9zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z'/%3E%3C/svg%3E") center/26px no-repeat}
+#goods .worn:after{content:"✓";position:absolute;inset-block-end:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;background:#19b98a;color:#fff;font:900 14px/20px Rubik,sans-serif}
+main>canvas.missing{filter:grayscale(1) brightness(.8)}
+#note{min-height:42px;margin:0 2px 10px;font-size:14px;line-height:1.35;color:#dcd9ff}
+#note small,#w-note small{display:block;margin-top:2px;font-size:13px;font-weight:700}
+#note small{color:#ffd97a}#note small.on{color:#6ff0b8}
+#room #buy{width:100%;min-height:50px;border:0;border-radius:14px;background:#5cecff;color:var(--ink);font:italic 900 20px/1.2 'Dela Gothic One',Rubik,sans-serif}
+#room #buy[aria-disabled=true]{background:#3a3670;color:#bdb8ee;cursor:default}
+#room button:active:not([aria-disabled=true]){scale:.97}
+#room button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-height:660px){#bars,#slots{gap:5px}#bars button{min-height:46px;padding-block:3px 5px}#slots button{width:50px;height:50px}#goods button{width:56px;height:56px}#note{margin-bottom:6px;font-size:13px}#room #buy{min-height:44px}#named{margin-bottom:4px}}
+/* The shop: a stall in the street market, on paper and wood, with no stage behind it */
+#market{position:absolute;inset:0;z-index:4;color:var(--ink);background:#ffd98a}
+#stall{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:calc(20px + var(--sab))}
+#front{position:relative;height:clamp(232px,36vh,330px);overflow:hidden;background:radial-gradient(circle at 50% 78%,#fff3b8 0 17%,#0000 17.3%),repeating-conic-gradient(from 3deg at 50% 78%,#ff8f3d 0 9deg,#ffa552 9deg 18deg)}
+/* The awning stays in sight while the shelves scroll under it */
+#market:before{content:"";position:absolute;z-index:5;pointer-events:none;inset:0 0 auto;height:calc(78px + var(--sat));background:repeating-linear-gradient(90deg,#e5342b 0 32px,#fff4dd 32px 64px);mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 16px) no-repeat,radial-gradient(16px at 50% 0,#000 97%,#0000) 0 100%/32px 16px repeat-x;}
+main:has(#market:not([hidden])) #purse{background:var(--ink)}
+#front:after{content:"";position:absolute;inset:auto 0 0;height:46px;border-block:4px solid var(--ink);background:repeating-linear-gradient(90deg,#a85c2c 0 78px,#8b4a22 78px 81px)}
+#front i{position:absolute;top:calc(78px + var(--sat));width:34px;height:42px;border:3px solid var(--ink);border-radius:45%;background:repeating-linear-gradient(#ff4a3c 0 8px,#d92a20 8px 10px);box-shadow:0 0 24px #ffe08a}
+#front i:first-child{inset-inline-start:6%}#front i:nth-child(2){inset-inline-end:6%}
+#keep{position:absolute;inset:auto 0 26px;max-width:480px;margin:auto;height:calc(100% - 108px - var(--sat));display:flex;justify-content:center;align-items:flex-end;gap:6px;padding-inline:14px}
+#keeper{height:112%;flex:none}
+#says{position:relative;align-self:center;flex:0 1 190px;margin:0 0 26px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:16px;font-weight:700;line-height:1.3}
+#shelves{max-width:620px;margin:auto;padding:6px 12px 0}
+#shelves h2{width:max-content;margin:16px auto 6px;padding:5px 26px;border:3px solid var(--ink);border-radius:8px;background:#e5342b;color:#fff;font:italic 900 21px/1.2 'Dela Gothic One',Rubik,sans-serif;rotate:-1.5deg}
+#shelves>section>p{margin:4px 0 14px;text-align:center;font-weight:700}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+#shelves button{position:relative;display:grid;justify-items:center;align-content:start;padding:6px 2px 4px;border:0;background:none;font-size:14px;line-height:1.2;text-align:center}
+#shelves :is(button,.gap):before{content:"";position:absolute;inset:116px 0 auto;height:17px;border-block:3px solid var(--ink);background:#b5672f}
+#shelves img{position:relative;width:100%;height:116px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 0 0 #17152e22);transition:translate .15s}
+#shelves [data-t=suit] img{height:138px}#row-suit :is(button,.gap):before{top:138px!important}.gap{position:relative}
+#shelves button:active img{translate:0 -6px}
+#shelves b{position:relative;margin-top:5px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;font-size:16px;font-weight:900;white-space:nowrap}
+#shelves .far b{background:#eadfca;color:#5f5148}
+#shelves span{margin-top:4px;padding-inline:3px}
+#kept{margin:22px 12px 0;text-align:center;font-size:13px}
+#ware{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#17152eb8}
+#ware>div{position:relative;width:min(100%,370px);max-height:100%;overflow-y:auto;padding-bottom:14px;border:4px solid var(--ink);border-radius:20px;background:var(--paper);text-align:center;animation:rise .22s ease-out}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+#w-art{display:block;width:100%;height:min(38vh,290px);object-fit:contain;border-bottom:4px solid var(--ink);background:repeating-conic-gradient(from 0deg at 50% 55%,#ffc62e 0 10deg,#ffd75e 10deg 20deg)}
+#ware h3{margin:12px 12px 6px;font:italic 900 28px/1.1 'Dela Gothic One',Rubik,sans-serif}
+#w-note{margin:10px 18px 14px;font-size:15px;line-height:1.4}
+#w-note small{color:#8a4b12}#w-note small.on{color:#127a4b}
+#market #ware button{display:block;width:calc(100% - 28px);min-height:50px;margin:0 14px;border:3px solid var(--ink);border-radius:13px}
+#market #w-buy{background:#e5342b;color:#fff;font:italic 900 20px/1.2 'Dela Gothic One',Rubik,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+#market #w-buy[aria-disabled=true]{background:#d9c7a3;color:#4c3b33;box-shadow:none}
+#market #ware #w-shut{margin-top:10px;min-height:44px;background:#fff}
+#market button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#ware>div,.power .new{animation:none}}
 </style>
-<section id="shop" aria-label="חנות" hidden><p id="where"><b></b><span></span></p><div id="tabs"><button id="t-suit" data-t="suit">חליפות</button><button id="t-sword" data-t="sword">חרבות</button><button id="t-star" data-t="star">כוכבים</button><button id="t-skill" data-t="skill">שדרוגים</button><button id="shut">סגור</button></div><div id="suit-id"><h2 id="suit-name"></h2><div id="suit-stars" role="img"></div><b id="suit-tier"></b><b id="suit-city"></b></div><div id="band"></div><div id="kit"></div><div id="drawer"><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button><p id="kept"></p></div></section>
+<section id="room" aria-labelledby="room-name" hidden><div class="place"><button id="shut" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="room-name">לוקר</h2></div><div id="band"><div id="bars" role="group" aria-label="שדרוגים"></div><div id="slots" role="group" aria-label="ציוד"></div></div><div id="tray"><div id="named"><h3></h3><i class="tier"></i><span></span></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button></div></section>
+<section id="market" aria-labelledby="market-name" hidden><div class="place"><button id="market-shut" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="market-name">חנות</h2></div><div id="stall"><div id="front"><i></i><i></i><div id="keep"><img id="keeper" src="menu/guide-hi.webp" alt="קיו"><p id="says" role="status"></p></div></div><div id="shelves"></div><p id="kept"></p></div>
+<div id="ware" role="dialog" aria-modal="true" aria-labelledby="w-name" hidden><div><img id="w-art" alt=""><h3 id="w-name"></h3><i id="w-tier" class="tier"></i><div id="w-note"></div><button id="w-buy"></button><button id="w-shut"></button></div></div></section>
 <dialog id="halt" aria-labelledby="halt-t"><h2 id="halt-t">המשחק נעצר</h2><div id="halt-set"></div><h3>חוזי נינג׳ה</h3><ul id="halt-jobs" class="plaques"></ul><button id="resume">המשך לשחק</button><button id="quit">תפריט ראשי</button><small>היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.</small></dialog>
 </main>
 <style>
@@ -878,7 +848,7 @@ try {
   const level = () => 1 + Math.floor(score / G.levelEvery);
   // Race against the bot: the rules live in race.js, this is what it may do to the player
   const { createStage, homeOf, tierOf, TIER } = await import('./stage.js');
-  const { createDuel } = await import('./duel.js');
+  const { createDuel } = await import('./duel.js'), { createMarket } = await import('./market.js');
   const { createCeremony } = await import('./ceremony.js');
   // The first run is a lesson: guide.js knows the words and the order, this puts what it needs on the stones ahead
   const { createGuide } = await import('./guide.js'), LEARNED = 'ninjahump.guide.done';
@@ -1410,10 +1380,9 @@ try {
     water.position.z = bankG.position.z = N.position.z + (party.on ? -6 : 12); sun.target.position.set(N.position.x, 0, N.position.z + 1.5); sun.position.set(N.position.x - 4, 9, N.position.z + (state === 'shop' || party.on ? 6 : -2.5));
   };
 
-  // One stage, two windows. The locker is where the player wears, equips and upgrades; the shop is where things are bought.
-  // Tapping an item tries it on. The locker shows everything, grey when it is not owned;
-  // the shop shows only what can still be bought
-  let tab = 'suit', pick = '', inLocker = true, thumbs = null; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(1.02, 1.25, 0.3); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
+  // Two places. The locker is the ninja's own room, where the player wears, equips and upgrades: it shows everything, grey when it is
+  // not owned. The shop, in market.js, is a stall where things are bought: it holds only what can still be bought
+  let tab = 'suit', pick = '', inLocker = true, thumbs = null, trained = ''; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(0, 2.2, 0); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
   const nextBoss = () => WORLDS.findIndex((w, i) => i >= conquered() || bank.fresh.includes(w.id)), atHome = () => (!$('panel').hidden || !$('sheet').hidden) && $('panel').dataset.view === 'home';
@@ -1442,47 +1411,51 @@ try {
     renderer.setPixelRatio(ratio); size();
   };
   // The ninja fills whatever the texts and the buttons leave free
-  const framed = () => { if ($('shop').hidden) return; const m = main.getBoundingClientRect(), b = $('band').getBoundingClientRect(), up = tab === 'suit' ? $('suit-id').offsetHeight * (m.height < 640 ? 0.15 : 0.4) : 0; $('shop').style.setProperty('--y0', b.top - m.top + 6 + 'px'); $('shop').style.setProperty('--y1', b.bottom - m.top - 4 + 'px'); dojo.frame((b.top - up - m.top) / m.height, (b.bottom - m.top) / m.height, m.width / m.height, tab === 'sword' || tab === 'star'); };
-  // The name, the stars and the four buttons of the suit being shown
-  const card = () => {
-    const full = tab === 'suit', x = item('suit', full ? pick : using('suit').id), n = tierOf(x), w = WORLDS.find(w => w.id === homeOf(x)); $('shop').classList.toggle('hero', full && inLocker); dojo.show(x, full); $('shop').style.setProperty('--glow', dojo.rim);
-    if (full && inLocker) {
-      $('suit-name').textContent = x.name; $('suit-stars').innerHTML = Array.from({ length: TIER.length - 1 }, (_, i) => i + 1).map(i => `<svg viewBox="0 0 28 28"${i > n ? ' class="off"' : ''}><path d="M14 2l3.7 7.8 8.3 1.1-6.100 5.900 1.500 8.400L14 21.100 6.600 25.200l1.500-8.400L2 10.900l8.300-1.100z"/></svg>`).join(''); $('suit-stars').setAttribute('aria-label', T('{n} כוכבים מתוך {all}', { n, all: TIER.length - 1 })); $('suit-tier').textContent = T(TIER[n]); $('suit-tier').dataset.n = n; $('suit-city').textContent = w.name;
-      const svg = id => $(id).querySelector('svg').outerHTML; $('kit').innerHTML = `<button data-to="sword"><i>${svg('sword')}</i>${T('חרב')}</button><span><i><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[x.power.id]}"/></svg>${x.power.auto ? '' : `<em aria-hidden="true">${quicker(x.power.cd || 0)}</em>`}</i>${T(x.power.name)}</span><button data-to="star"><i>${svg('star')}</i>${T('כוכב')}</button><button data-to="skill"><i>${svg('dragon')}</i>${T('דרקון')}</button>`;
-    }
-    framed();
+  const framed = () => { if ($('room').hidden) return; const m = main.getBoundingClientRect(), b = $('band').getBoundingClientRect(); dojo.frame((b.top - m.top) / m.height, (b.bottom - m.top) / m.height, m.width / m.height); };
+  // What an item does, and the set it belongs to: green once the rest of the set is on
+  const describe = (box, t, id) => {
+    const x = item(t, id); box.textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note;
+    const all = Object.entries(SETS).filter(([k, [v, w]]) => t === 'suit' ? k === id : v === t && w === id); if (!all.length) return;
+    const [, [v, w, gift]] = all[0], on = t === 'suit' ? using(v).id === w : all.some(([k]) => using('suit').id === k), who = t === 'suit' ? item(v, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small');
+    s.className = on ? 'on' : ''; s.textContent = (on ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); box.append(s);
   };
-  const forSale = (t, i) => !i.chest && !has(t, i.id), LOOKS_AT = t => t === 'skill' ? pick : (!inLocker && SHOP[t].find(i => forSale(t, i)) || using(t)).id;
-  const skills = () => {
-    const cash = coins(), x = SKILLS.find(k => k.id === pick), at = bank.skills[pick], full = at >= LEVELS;
-    for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
-    $('goods').innerHTML = SKILLS.map(k => { const l = bank.skills[k.id]; return `<button id="g-${k.id}" data-id="${k.id}" aria-pressed="${k.id === pick}"><em aria-hidden="true">${k.icon}</em><span>${T(k.name)}</span><u role="img" aria-label="${T('רמה {n}', { n: l })}">${Array.from({ length: LEVELS }, (_, i) => `<s${i < l ? ' class="on"' : ''}></s>`).join('')}</u><small>${l >= LEVELS ? T('מלא') : `${COST[l]} <i class="coin"></i>`}</small></button>`; }).join('');
-    $('note').textContent = T(x.note) + '.'; const s = document.createElement('small'), v = l => '\u2066' + x.show(l) + '\u2069'; s.textContent = T(x.id === 'dragon' ? 'שורות בכל טיסה: {a}' : 'עכשיו: {a}', { a: v(at) }) + (full ? '' : ' · ' + T('ברמה הבאה: {b}', { b: v(at + 1) })) + ' · ' + T('לא פעיל במרוצים'); $('note').append(s);
-    $('buy').setAttribute('aria-disabled', full || cash < COST[at]); $('buy').textContent = full ? T('הרמה הגבוהה ביותר') : cash < COST[at] ? T('חסרים לך {n} מטבעות', { n: COST[at] - cash }) : T('שדרג ב־{n} מטבעות', { n: COST[at] });
+  const LOOKS_AT = t => t === 'skill' ? 'dragon' : using(t).id, bar = id => `<span class="power" role="img" aria-label="${T('רמה {n}', { n: bank.skills[id] })}">${Array.from({ length: LEVELS }, (_, i) => `<s class="${i < bank.skills[id] ? 'on' : ''}${trained === id && i === bank.skills[id] - 1 ? ' new' : ''}"></s>`).join('')}</span>`;
+  // The bars of the skills and the four slots around the ninja
+  const gearUp = () => {
+    $('bars').innerHTML = SKILLS.filter(k => k.id !== 'dragon').map(k => `<button id="b-${k.id}" data-skill="${k.id}" aria-pressed="${tab === 'skill' && pick === k.id}">${T(k.name)}${bar(k.id)}</button>`).join('');
+    $('slots').innerHTML = [['suit', 'חליפות'], ['sword', 'חרבות'], ['star', 'כוכבים']].map(([t, name]) => `<button id="t-${t}" data-t="${t}" aria-label="${T(name)}" aria-pressed="${tab === t}"><img alt="" src="${thumbs[t + ':' + using(t).id]}"></button>`).join('') + `<button id="b-dragon" data-skill="dragon" aria-label="${T('מהלך הדרקון')}" aria-pressed="${tab === 'skill' && pick === 'dragon'}">${$('dragon').querySelector('svg').outerHTML}${bar('dragon')}</button>`;
   };
-  // Which window this is, how much of the open tab the player owns, and no colour on the stage for what is still locked
-  const sign = () => {
-    const list = SHOP[tab]; $('shop').setAttribute('aria-label', T(inLocker ? 'לוקר' : 'חנות')); $('where').children[0].textContent = T(inLocker ? 'לוקר' : 'חנות'); $('where').children[1].textContent = list && inLocker ? `\u2066${list.filter(i => has(tab, i.id)).length}/${list.length}\u2069` : '';
-    $('t-skill').hidden = !inLocker; $('shop').classList.toggle('market', !inLocker); renderer.domElement.classList.toggle('missing', inLocker && !!list && !has(tab, pick));
-  };
+  const named = (name, n, count) => { const [h, i, c] = $('named').children; h.textContent = name; i.textContent = n ? T(TIER[n]) : ''; i.dataset.n = n; c.textContent = count; };
   const goods = () => {
-    sign();
-    if (tab === 'skill') return skills();
-    const list = inLocker ? [...SHOP[tab]].sort((a, b) => has(tab, b.id) - has(tab, a.id)) : SHOP[tab].filter(i => forSale(tab, i) || i.id === pick), cash = coins(), x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick);
-    for (const b of $('tabs').querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === tab);
-    const face = i => `<img alt="" src="${thumbs[tab + ':' + i.id]}"><span>${i.name}</span>`, open = i => `<button id="g-${i.id}" data-id="${i.id}" aria-pressed="${i.id === pick}"`;
-    // The shop drops an item from the shelf once it is bought and the player looks at another one
-    $('goods').innerHTML = list.map(i => inLocker
-      ? `${open(i)}${has(tab, i.id) ? '' : ' class="missing locked"'}>${face(i)}<small>${using(tab).id === i.id ? T('בשימוש') : has(tab, i.id) ? T('שלך') : '🔒 ' + T(i.chest ? 'מתיבה' : 'בחנות')}</small></button>`
-      : `${open(i)}>${face(i)}${tab === 'suit' ? `<q data-n="${tierOf(i)}">${T(TIER[tierOf(i)])}</q>` : ''}${has(tab, i.id) ? `<small class="got">${T('שלך')}</small>` : `<small${cash < i.price ? ' class="far"' : ''}>${i.price} <i class="coin"></i></small>`}</button>`).join(''); const sealed = x.chest && !mine;
-    $('note').textContent = x.power ? T(x.power.auto ? '{name}: {note}.' : '{name}: {note}. נטענת ב־{cd} קפיצות.', { ...x.power, cd: quicker(x.power.cd || 0) }) : x.note; { const all = Object.entries(SETS).filter(([k, [t, w]]) => tab === 'suit' ? k === pick : t === tab && w === pick); if (all.length) { const [k, [t, w, gift]] = all[0], who = tab === 'suit' ? item(t, w).name : all.map(([k]) => item('suit', k).name).join(' / '), s = document.createElement('small'); s.className = setOn ? 'on' : ''; s.textContent = (setOn ? '✓ ' : '') + T('סט עם {name}', { name: who }) + ': ' + T(SET_NOTES[gift]); $('note').append(s); } } if (tab === 'suit' && inLocker) { const s = SETS[pick]; if (s) { const i = new Image(); i.alt = ''; i.src = thumbs[s[0] + ':' + s[1]]; $('note').prepend(i); } } $('buy').setAttribute('aria-disabled', sealed || (inLocker ? on && tab !== 'suit' : !mine && cash < x.price));
-    $('buy').textContent = mine && !inLocker ? T('שלך! פתח בלוקר') : on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : sealed ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : inLocker ? T('לקנייה בחנות') : cash < x.price ? T('חסרים לך {n} מטבעות', { n: x.price - cash }) : T('קנה ב־{n} מטבעות', { n: x.price });
+    if (!inLocker) return; gearUp(); const buy = (text, off) => { $('buy').textContent = text; $('buy').setAttribute('aria-disabled', !!off); };
+    renderer.domElement.classList.toggle('missing', tab !== 'skill' && !has(tab, pick));
+    if (tab === 'skill') {
+      const cash = coins(), x = SKILLS.find(k => k.id === pick), at = bank.skills[pick], full = at >= LEVELS, s = document.createElement('small'), v = l => '\u2066' + x.show(l) + '\u2069';
+      named(T(x.name), 0, T('רמה {n}', { n: `\u2066${at}/${LEVELS}\u2069` })); $('goods').innerHTML = ''; $('note').textContent = T(x.note) + '.';
+      s.textContent = T(x.id === 'dragon' ? 'שורות בכל טיסה: {a}' : 'עכשיו: {a}', { a: v(at) }) + (full ? '' : ' · ' + T('ברמה הבאה: {b}', { b: v(at + 1) })) + ' · ' + T('לא פעיל במרוצים'); $('note').append(s);
+      return buy(full ? T('הרמה הגבוהה ביותר') : cash < COST[at] ? T('חסרים לך {n} מטבעות', { n: COST[at] - cash }) : T('שדרג ב־{n} מטבעות', { n: COST[at] }), full || cash < COST[at]);
+    }
+    const all = SHOP[tab], x = item(tab, pick), on = using(tab).id === pick, mine = has(tab, pick), at = $('goods').dataset.t === tab ? $('goods').scrollLeft : 0;
+    named(x.name, tab === 'suit' ? tierOf(x) : 0, T('יש לך {n}', { n: `\u2066${all.filter(i => has(tab, i.id)).length}/${all.length}\u2069` }));
+    // What the player owns comes first
+    $('goods').innerHTML = [...all].sort((a, b) => has(tab, b.id) - has(tab, a.id)).map(i => `<button id="g-${i.id}" data-id="${i.id}" aria-label="${i.name}${has(tab, i.id) ? '' : ', ' + T(i.chest ? 'מתיבה' : 'בחנות')}" aria-pressed="${i.id === pick}" class="${using(tab).id === i.id ? 'worn' : has(tab, i.id) ? '' : 'missing'}"><img alt="" src="${thumbs[tab + ':' + i.id]}"></button>`).join(''); $('goods').dataset.t = tab; $('goods').scrollLeft = at;
+    describe($('note'), tab, pick);
+    buy(on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : x.chest ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : T('לקנייה בחנות'), on ? tab !== 'suit' : !mine && x.chest);
   };
-  const tryOn = id => { pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); showG.rotation.y = 0.6; if (tab === 'sword' || tab === 'star') { const b = tab === 'sword' ? gear.showBlade(id) : gear.thrower(id, starIn); if (tab === 'sword') { b.rotation.x = -Math.PI / 2; b.position.y = -0.35; } else { b.rotation.x = 0.9; b.scale.setScalar(2.1); } showG.add(b); } goods(); card(); $('g-' + id).scrollIntoView({ block: 'nearest' }); };
-  const openShop = (locker = false, t = tab, id = '') => { inLocker = locker; tab = t === 'skill' && !locker ? 'suit' : t; if (tab === 'skill' && !SKILLS.some(k => k.id === pick)) pick = SKILLS[0].id; $('pop').classList.remove('on'); race.on = false; reset(); state = 'shop'; $('panel').hidden = true; $('shop').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); kept(); tryOn(id || LOOKS_AT(tab)); };
-  // From one window to the other, on the same item. The stage is already standing
-  const cross = (locker, t = tab, id = pick) => { wear(); inLocker = locker; tab = t; tryOn(id); };
-  const shutShop = () => { showG.clear(); renderer.domElement.classList.remove('missing'); $('shop').hidden = true; dojo.close(); wear(); home(); yaw = 0; };
+  const tryOn = id => {
+    pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); if (tab === 'star') { const b = gear.thrower(id, starIn); b.rotation.x = 0.9; b.scale.setScalar(1.35); showG.add(b); }
+    goods(); dojo.show(item('suit', tab === 'suit' ? id : using('suit').id), true, 'room', tab === 'sword' ? 'proud' : tab === 'star' ? 'calm' : ''); framed(); $('g-' + id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, badge: i => [tierOf(i), T(TIER[tierOf(i)])],
+    buy: (t, x) => {
+      wake(); if (has(t, x.id) || coins() < x.price) { refuse('w-buy'); return false; }
+      bank.owned.push(t + ':' + x.id); bank.paid[t + ':' + x.id] = x.price; bank[t] = x.id; picked = true; achieve(); store(true); wear(); sfx('buy'); buzz(30); const [bx, by, r] = middle('w-buy'); manga.sfx(bx, r.top - 40, 'ドン!'); manga.shards(bx, by); return true;
+    }, wear: (t, id) => { sfx('swap'); openRoom(t, id); } });
+  const arrive = () => { $('pop').classList.remove('on'); race.on = false; if (state !== 'shop') reset(); state = 'shop'; $('panel').hidden = true; };
+  const openRoom = (t = 'suit', id = '') => { arrive(); market.leave(); inLocker = true; tab = t; trained = ''; $('room').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); tryOn(id || LOOKS_AT(t)); };
+  const leaveRoom = () => { showG.clear(); renderer.domElement.classList.remove('missing'); $('room').hidden = true; dojo.close(); wear(); };
+  const openShop = (t, id) => { arrive(); if (!$('room').hidden) leaveRoom(); inLocker = false; kept(); market.enter(t, id); };
+  const goHome = () => { if (!$('room').hidden) leaveRoom(); market.leave(); home(); yaw = 0; };
   // Menu screens
   const view = v => { $('panel').dataset.view = v; for (const b of $('row').children) b.classList.toggle('off', !b.dataset.v.split(' ').includes(v)); };
   // Set once the game is saved on the device: loads the new version, if one is waiting
@@ -1543,22 +1516,21 @@ try {
   $('pname-in').onchange = e => { bank.name = e.target.value.trim().slice(0, 16); store(true); };
   $('pname-in').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   const middle = id => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
-  const refuse = () => { const [, by, r] = middle('buy'); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); sfx('refuse'); };
+  const refuse = (id = 'buy') => { const [, by, r] = middle(id); manga.puff(r.left + 20, by, -20); manga.puff(r.right - 20, by, 20); sfx('refuse'); };
   const train = () => {
-    const at = bank.skills[pick]; wake(); if (at >= LEVELS || coins() < COST[at]) return refuse(); bank.paid[levelKey(pick, at)] = COST[at]; bank.skills[pick]++; picked = true; store(true); goods(); $('g-' + pick).scrollIntoView({ block: 'nearest' });
-    sfx('train'); dojo.burst(['#7ff5e0', '#fff', '#ffe14a']); const [bx, by, r] = middle('g-' + pick); buzz(30); manga.sfx(bx, r.top - 20, 'ドン!'); manga.speedLines(bx, by, r.height);
+    const at = bank.skills[pick]; wake(); if (at >= LEVELS || coins() < COST[at]) return refuse(); bank.paid[levelKey(pick, at)] = COST[at]; bank.skills[pick]++; picked = true; store(true); trained = pick; goods(); trained = '';
+    sfx('train'); dojo.burst(['#7ff5e0', '#fff', '#ffe14a']); const [bx, by, r] = middle('b-' + pick); buzz(30); manga.sfx(bx, r.top - 20, 'ドン!'); manga.speedLines(bx, by, r.height);
   };
   const buy = () => {
     if (tab === 'skill') return train();
-    const x = item(tab, pick), mine = has(tab, pick); if (inLocker ? !mine && !x.chest : mine) { wake(); sfx('swap'); return cross(!inLocker); } if (using(tab).id === pick) { if (tab === 'suit') { shutShop(); modes(); } return; } wake();
-    if (!has(tab, pick)) { if (x.chest || coins() < x.price) return refuse(); bank.owned.push(tab + ':' + pick); bank.paid[tab + ':' + pick] = x.price; sfx('buy'); dojo.burst(['#ffc62e', '#fff', '#ff5a3c']); }
+    const x = item(tab, pick); if (using(tab).id === pick) { if (tab === 'suit') { goHome(); modes(); } return; } wake();
+    if (!has(tab, pick)) { if (x.chest) return refuse(); sfx('swap'); return openShop(tab, pick); }
     sfx('ready'); bank[tab] = pick; picked = true; achieve(); store(true); wear(); goods();
     const [bx, by, r] = middle('buy'); buzz(30); manga.sfx(bx, r.top - 40, 'ドン!'); manga.speedLines(bx, by, r.height); manga.shards(bx, by);
   };
-  $('open').onclick = $('open2').onclick = () => openShop(); $('locker').onclick = () => openShop(true); $('shut').onclick = shutShop; $('buy').onclick = buy;
-  $('tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { wear(); tab = t; if (t === 'skill') pick = SKILLS[0].id; tryOn(LOOKS_AT(t)); const [x, , r] = middle('t-' + t); manga.ticks(x, r.top - 6); } });
-  $('kit').onclick = e => { const t = e.target.closest('button')?.dataset.to; if (!t) return; if (t === 'skill') return cross(true, t, 'dragon'); $('t-' + t).click(); };
-  main.addEventListener('pointerdown', e => { if (state === 'shop' && e.isPrimary && !e.target.closest('button,#drawer')) dojo.grab(e.pointerId, e.clientX); });
+  $('open').onclick = $('open2').onclick = () => openShop(); $('locker').onclick = () => openRoom(); $('shut').onclick = $('market-shut').onclick = goHome; $('buy').onclick = buy;
+  $('band').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { t, skill } = b.dataset; wear(); tab = skill ? 'skill' : t; tryOn(skill || LOOKS_AT(t)); const n = $(b.id); n.focus({ preventScroll: true }); const [x, , r] = middle(b.id); manga.ticks(x, r.top - 4); };
+  main.addEventListener('pointerdown', e => { if (state === 'shop' && e.isPrimary && inLocker && !e.target.closest('button,#tray')) dojo.grab(e.pointerId, e.clientX); });
   addEventListener('pointermove', e => dojo.turn(e.pointerId, e.clientX)); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => dojo.drop(e.pointerId)); addEventListener('blur', () => dojo.drop());
   $('goods').onclick = e => { const b = e.target.closest('button'); if (b) { const id = b.dataset.id; tryOn(id); $('g-' + id).focus({ preventScroll: true }); const [, y, r] = middle('g-' + id); manga.puff(r.right - 8, r.top + 8, 14); manga.ticks(r.left + 10, r.top + 4); } };
 
@@ -1571,7 +1543,7 @@ try {
   $('clans').onclick = e => { const b = e.target.closest('button'); if (b) { clan(+b.dataset.i); profile(); } };
   $('again').onclick = () => { if (!race.on) return again(); if (onward) stage++; start(true); };
   for (const [id, f] of [['sword', sword], ['star', throwStar], ['power', usePower], ['dragon', useDragon], ['trap', () => { wake(); if (state === 'aim') race.trap(); }]]) { $(id).addEventListener('pointerdown', e => { e.preventDefault(); f(); }); $(id).addEventListener('click', e => { if (!e.detail) f(); }); }
-  main.addEventListener('pointerdown', e => { if (!e.target.closest('button,input,#shop,#sheet') && e.isPrimary) press({ id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }); });
+  main.addEventListener('pointerdown', e => { if (!e.target.closest('button,input,#room,#market,#sheet') && e.isPrimary) press({ id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }); });
   addEventListener('pointermove', e => { if (drag && !drag.key && e.pointerId === drag.id) { drag.x = e.clientX - drag.x0; drag.y = e.clientY - drag.y0; } });
   addEventListener('pointerup', e => { if (drag && !drag.key && e.pointerId === drag.id) release(); }); addEventListener('pointercancel', cancel); addEventListener('blur', cancel);
   addEventListener('contextmenu', e => e.preventDefault());
@@ -1627,7 +1599,7 @@ try {
   hd.onclick = quality.onclick = () => selectGraphics(!enhanced);
   if (recall(pref) === '1') selectGraphics(true);
   const drawFrame = () => {
-    if (state === 'shop') return renderer.render(dojo.scene, dojo.cam);
+    if (state === 'shop') return inLocker ? renderer.render(dojo.scene, dojo.cam) : 0;
     if (enhanced && $('sheet').hidden) {
       try {
         const { id, look } = WORLDS[world];
