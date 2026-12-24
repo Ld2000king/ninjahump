@@ -1,0 +1,123 @@
+Riverblade - עדכון השבטים והחיות
+גרסה: ninja-v40-clans
+מצב: ממתין לבדיקה. עוד לא מוזג ל-main.
+
+========================================
+עברית
+========================================
+
+מה חדש
+
+1. מסך בחירת שבט
+   - מופיע לפני הסיפור, בכניסה הראשונה למשחק.
+   - ארבעה שבטים, ולכל אחד חיה משלו:
+       לילה - לוויתן הירח
+       אש   - עוף החול
+       יער  - צב הכוכבים
+       שלג  - נמר הברק
+   - החיה של השבט שנבחר היא מתנה חד-פעמית. את השאר אפשר לקנות בחנות.
+
+2. כפתור החיה
+   - לכל חיה יש ציור לבן משלה בסגנון הדרקון, עם השם שלה מתחת.
+
+3. מחירים
+   - ארבע חיות השבטים עולות 2,200 מטבעות כל אחת.
+     קודם: צב 1,200, לוויתן 1,800, עוף החול 2,500, נמר 3,200.
+
+4. הדרקון הוא הפרס הנדיר ביותר
+   - אי אפשר לקנות אותו. הוא מסתתר בתיבות האוצר.
+   - סיכוי של 1% בכל תיבה, ובתיבה ה-80 הוא מופיע בוודאות.
+   - כשמוצאים אותו השמיים מחשיכים, הוא יוצא מהתיבה ורוכבים עליו מיד.
+   - בלוקר הוא מוצג כצללית עם "?" ומונה תיבות, עד שמוצאים אותו.
+   - בהדרכה רוכבים עליו פעם אחת, וקיו מספר איפה הוא מסתתר.
+   - הוא חזק יותר: טס 6 שורות במקום 4, שורף את כל האויבים בדרך,
+     אוסף את כל המטבעות ונושך בוסים חזק יותר.
+   - המראה שלו לא השתנה.
+
+5. פרופיל
+   - השבט של השחקן מופיע ליד הדרגה.
+   - "צבע השבט" נקרא עכשיו "צבע החליפה". החלפת צבע לא מחליפה שבט.
+
+שחקנים קיימים
+   - מי שכבר שיחק שומר על הדרקון, ובוחר שבט פעם אחת.
+   - מי שכבר קנה את חיית השבט שבחר מקבל בחזרה את המטבעות ששילם עליה.
+
+מה כדאי לבדוק
+   [ ] שחקן חדש (חלון גלישה בסתר): מסך השבטים, ואחריו הסיפור
+   [ ] ההדרכה עם קיו, כולל הרכיבה על הדרקון
+   [ ] כפתור החיה בזמן משחק, לכל שבט
+   [ ] הלוקר והחנות, בלשונית החיות
+   [ ] שחקן קיים: ההתקדמות נשמרה והדרקון עדיין אצלו
+   [ ] אייפון ואנדרואיד אמיתיים (עד עכשיו נבדק רק בדפדפן בגודל טלפון)
+
+איך מריצים במחשב
+   git fetch origin
+   git checkout update/clans-and-beasts
+   python3 -m http.server 8000
+   ואז לפתוח בדפדפן: http://localhost:8000
+
+
+========================================
+English
+========================================
+
+Riverblade - the clans and beasts update
+Version: ninja-v40-clans
+Status: waiting to be tested. Not merged into main yet.
+
+What's new
+
+1. Clan screen
+   - Shown before the story, the first time the game is opened.
+   - Four clans, each with its own beast:
+       Night  - Moon Whale
+       Fire   - Phoenix
+       Forest - Star Turtle
+       Snow   - Lightning Tiger
+   - The beast of the chosen clan is a one-time gift. The others can be
+     bought in the shop.
+
+2. Beast button
+   - Every beast has its own white icon in the style of the dragon's,
+     with its name below.
+
+3. Prices
+   - The four clan beasts cost 2,200 coins each.
+     Before: turtle 1,200, whale 1,800, phoenix 2,500, tiger 3,200.
+
+4. The dragon is the rarest prize
+   - He cannot be bought. He hides in the treasure chests.
+   - A 1% chance in every chest, and guaranteed in the 80th.
+   - When he is found the sky goes dark, he rises out of the chest, and
+     the player rides him at once.
+   - In the locker he is a dark shape with a "?" and a chest counter
+     until he is found.
+   - The tutorial has one ride on him, and Kyu tells where he hides.
+   - He is stronger: flies 6 rows instead of 4, burns every enemy on the
+     way, collects all the coins and bites bosses harder.
+   - His look has not changed.
+
+5. Profile
+   - The player's clan is shown next to the rank.
+   - "Clan colour" is now "Outfit colour". Changing it does not change
+     the clan.
+
+Existing players
+   - Anyone who has already played keeps the dragon, and chooses a clan once.
+   - Anyone who had bought the beast of the clan they choose gets back the
+     coins they paid for it.
+
+What to test
+   [ ] New player (private window): the clan screen, then the story
+   [ ] The lesson with Kyu, including the dragon ride
+   [ ] The beast button during a run, for every clan
+   [ ] The beasts tab in the locker and in the shop
+   [ ] Existing player: progress is kept and the dragon is still there
+   [ ] A real iPhone and a real Android phone (so far tested only in a
+       phone-sized browser window)
+
+How to run it on a computer
+   git fetch origin
+   git checkout update/clans-and-beasts
+   python3 -m http.server 8000
+   Then open http://localhost:8000 in the browser
