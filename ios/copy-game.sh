@@ -7,7 +7,7 @@ OUT="${1:-${TARGET_BUILD_DIR:-}/${UNLOCALIZED_RESOURCES_FOLDER_PATH:-}/game}"
 case "$OUT" in //game) echo "error: say where to copy the game to"; exit 1;; esac
 rm -rf "$OUT"; mkdir -p "$OUT/icons"
 cp ./*.js manifest.webmanifest "$OUT/"; rm "$OUT/sw.js" # offline saving is for the website only
-cp -R menu fonts one-promise "$OUT/"; cp icons/logo-*.png "$OUT/icons/"
+cp -R menu fonts beasts one-promise "$OUT/"; cp icons/logo-*.png "$OUT/icons/"
 cp -R ios/three "$OUT/three"
 sed 's#https://cdn\.jsdelivr\.net/npm/three@0\.170\.0/#./three/#g' index.html > "$OUT/index.html"
 if grep -l 'https\{0,1\}://cdn\.' "$OUT"/*.html "$OUT"/*.js; then

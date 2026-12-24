@@ -1,11 +1,12 @@
 // The shop: a turning stage. The goods stand in a circle, a finger spins them, and whoever comes to the front gets the light,
 // the colour of the room and the card with the price. Kyu keeps the shop. Only what can still be bought is here: the rest is in the locker.
-// goods: { suit, sword, star }. describe fills an element with what the item does. buy pays for it and answers whether it worked
-const ROWS = [['suit', 'חליפות'], ['sword', 'חרבות'], ['star', 'כוכבים']];
+// goods: { suit, sword, star, beast }. describe fills an element with what the item does. buy pays for it and answers whether it worked
+const ROWS = [['suit', 'חליפות'], ['sword', 'חרבות'], ['star', 'כוכבים'], ['beast', 'חיה קוסמית']];
 // The light each item brings. A sword without a line here takes the colour of its own trail
 const GLOW = {
   samurai: '#d8402a', panda: '#5fbf5a', shadow: '#4a63e8', scout: '#a8763a', scarab: '#f0a81e', rush: '#8fd61e', paw: '#6fb4ee', dragon: '#1fa88a', crane: '#e8574a', ember: '#ff6a14', gold: '#ffc21e', jade: '#2fae5c', lionheart: '#e8942a', eclipse: '#8a3ff0',
-  kunai: '#7d8fb8', venom: '#7ac52a', feather: '#ffc21e', boomerang: '#e8872a', plasma: '#22bfe0', fireball: '#ff5a1a', magma: '#f0762a'
+  kunai: '#7d8fb8', venom: '#7ac52a', feather: '#ffc21e', boomerang: '#e8872a', plasma: '#22bfe0', fireball: '#ff5a1a', magma: '#f0762a',
+  turtle: '#5a4ae0', whale: '#3a6cf0', phoenix: '#ff6a14', tiger: '#4a5cf0'
 };
 const TURN = 130, SEEN = 7; // finger pixels for one item, and how many places the circle has
 export const artOf = (t, id) => `menu/${t === 'suit' ? 'stand' : 'arm-' + t}-${id}.webp`;
