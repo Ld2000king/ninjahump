@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v32-rooms';
+self.VERSION = 'ninja-v33-stage';
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -389,7 +389,7 @@ h1::before{content:"忍";display:inline-grid;place-content:center;width:1.35em;h
 .ja-fx>*{position:absolute;white-space:nowrap}
 .ja-sfx{display:block;font:italic 900 56px/1 'Dela Gothic One',sans-serif;color:var(--ink);-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 var(--accent)}
 /* The locker: the ninja's own room at night. Skills are bars on one side, the gear being worn is in slots on the other */
-#room[hidden],#market[hidden],#ware[hidden],#w-tier[hidden],#goods:empty{display:none}
+#room[hidden],#market[hidden],#w-tier[hidden],#goods:empty{display:none}
 #room button,#market button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
 main:has(:is(#room,#market):not([hidden])) #hud{z-index:6}
 .place{position:absolute;z-index:7;top:calc(10px + var(--sat));inset-inline-start:max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;color:#fff}
@@ -437,49 +437,48 @@ main>canvas.missing{filter:grayscale(1) brightness(.8)}
 #room button:active:not([aria-disabled=true]){scale:.97}
 #room button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-height:660px){#bars,#slots{gap:5px}#bars button{min-height:46px;padding-block:3px 5px}#slots button{width:50px;height:50px}#goods button{width:56px;height:56px}#note{margin-bottom:6px;font-size:13px}#room #buy{min-height:44px}#named{margin-bottom:4px}}
-/* The shop: a stall in the street market, on paper and wood, with no stage behind it */
-#market{position:absolute;inset:0;z-index:4;color:var(--ink);background:#ffd98a}
-#stall{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:calc(20px + var(--sab))}
-#front{position:relative;height:clamp(232px,36vh,330px);overflow:hidden;background:radial-gradient(circle at 50% 78%,#fff3b8 0 17%,#0000 17.3%),repeating-conic-gradient(from 3deg at 50% 78%,#ff8f3d 0 9deg,#ffa552 9deg 18deg)}
-/* The awning stays in sight while the shelves scroll under it */
-#market:before{content:"";position:absolute;z-index:5;pointer-events:none;inset:0 0 auto;height:calc(78px + var(--sat));background:repeating-linear-gradient(90deg,#e5342b 0 32px,#fff4dd 32px 64px);mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 16px) no-repeat,radial-gradient(16px at 50% 0,#000 97%,#0000) 0 100%/32px 16px repeat-x;}
+/* The shop: a turning stage under a spotlight, lit in the colour of whoever stands in front */
+#market{--glow:#ff9a2e;position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding-top:calc(62px + var(--sat));overflow:hidden;color:var(--ink);background:radial-gradient(circle at 50% 38%,#fff5 0,#0000 34%),radial-gradient(circle at 50% 42%,#17152e00 22%,#17152ed9 88%) var(--glow);transition:background-color .35s}
 main:has(#market:not([hidden])) #purse{background:var(--ink)}
-#front:after{content:"";position:absolute;inset:auto 0 0;height:46px;border-block:4px solid var(--ink);background:repeating-linear-gradient(90deg,#a85c2c 0 78px,#8b4a22 78px 81px)}
-#front i{position:absolute;top:calc(78px + var(--sat));width:34px;height:42px;border:3px solid var(--ink);border-radius:45%;background:repeating-linear-gradient(#ff4a3c 0 8px,#d92a20 8px 10px);box-shadow:0 0 24px #ffe08a}
-#front i:first-child{inset-inline-start:6%}#front i:nth-child(2){inset-inline-end:6%}
-#keep{position:absolute;inset:auto 0 26px;max-width:480px;margin:auto;height:calc(100% - 108px - var(--sat));display:flex;justify-content:center;align-items:flex-end;gap:6px;padding-inline:14px}
-#keeper{height:112%;flex:none}
-#says{position:relative;align-self:center;flex:0 1 190px;margin:0 0 26px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:16px;font-weight:700;line-height:1.3}
-#shelves{max-width:620px;margin:auto;padding:6px 12px 0}
-#shelves h2{width:max-content;margin:16px auto 6px;padding:5px 26px;border:3px solid var(--ink);border-radius:8px;background:#e5342b;color:#fff;font:italic 900 21px/1.2 'Dela Gothic One',Rubik,sans-serif;rotate:-1.5deg}
-#shelves>section>p{margin:4px 0 14px;text-align:center;font-weight:700}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
-#shelves button{position:relative;display:grid;justify-items:center;align-content:start;padding:6px 2px 4px;border:0;background:none;font-size:14px;line-height:1.2;text-align:center}
-#shelves :is(button,.gap):before{content:"";position:absolute;inset:116px 0 auto;height:17px;border-block:3px solid var(--ink);background:#b5672f}
-#shelves img{position:relative;width:100%;height:116px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 0 0 #17152e22);transition:translate .15s}
-#shelves [data-t=suit] img{height:138px}#row-suit :is(button,.gap):before{top:138px!important}.gap{position:relative}
-#shelves button:active img{translate:0 -6px}
-#shelves b{position:relative;margin-top:5px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;font-size:16px;font-weight:900;white-space:nowrap}
-#shelves .far b{background:#eadfca;color:#5f5148}
-#shelves span{margin-top:4px;padding-inline:3px}
-#kept{margin:22px 12px 0;text-align:center;font-size:13px}
-#ware{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#17152eb8}
-#ware>div{position:relative;width:min(100%,370px);max-height:100%;overflow-y:auto;padding-bottom:14px;border:4px solid var(--ink);border-radius:20px;background:var(--paper);text-align:center;animation:rise .22s ease-out}
-@keyframes rise{from{transform:translateY(26px);opacity:0}}
-#w-art{display:block;width:100%;height:min(38vh,290px);object-fit:contain;border-bottom:4px solid var(--ink);background:repeating-conic-gradient(from 0deg at 50% 55%,#ffc62e 0 10deg,#ffd75e 10deg 20deg)}
-#ware h3{margin:12px 12px 6px;font:italic 900 28px/1.1 'Dela Gothic One',Rubik,sans-serif}
-#w-note{margin:10px 18px 14px;font-size:15px;line-height:1.4}
+#kinds{position:relative;z-index:3;flex:none;display:flex;gap:7px;width:min(100% - 24px,420px);margin:4px auto 0}
+#kinds button{flex:1;min-height:44px;padding:0 6px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-size:16px}
+#kinds [aria-pressed=true]{background:#ffd23a;box-shadow:0 3px 0 var(--ink)}
+#floor{position:relative;flex:1 1 0;min-height:0;cursor:grab;touch-action:none;container-type:size}#floor:active{cursor:grabbing}
+#floor:before{content:"";position:absolute;left:50%;top:-130px;bottom:14%;width:min(94cqw,440px);translate:-50%;background:linear-gradient(#fffb,#fff1);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.42;pointer-events:none}
+#plate{--turn:0rad;position:absolute;left:50%;bottom:7cqh;width:min(96cqw,480px);aspect-ratio:4.1;translate:-50%;border:4px solid var(--ink);border-radius:50%;background:#e8a820;box-shadow:0 13px 0 -1px #a85c2c,0 17px 0 1px var(--ink);overflow:hidden}
+#plate:before{content:"";position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffd23a 0 12.857deg,#f0b428 12.857deg 25.714deg);transform:translateY(-50%) scaleY(.244) rotate(var(--turn))}
+#ring{position:absolute;left:50%;bottom:calc(7cqh + min(10cqw,50px))}
+#ring button{position:absolute;bottom:0;left:0;padding:0;border:0;background:none;transform-origin:50% 100%;visibility:hidden}
+#ring.suit button{width:min(64cqh,72cqw,350px);height:min(79cqh,89cqw,433px);margin-left:calc(min(64cqh,72cqw,350px)/-2)}
+#ring:not(.suit) button{bottom:5cqh;width:min(56cqh,66cqw,300px);height:min(68cqh,78cqw,360px);margin-left:calc(min(56cqh,66cqw,300px)/-2)}
+/* The stone under every ninja is cut flat in the picture: round it off */
+#ring img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}#ring.suit img{clip-path:inset(0 round 0 0 50% 50%/0 0 8% 8%)}
+#ring:not(.suit) img{object-position:50% 40%}#ring:not(.suit) .front img{animation:float 2.2s ease-in-out infinite alternate}@keyframes float{to{translate:0 -12px}}
+#ring b{position:absolute;left:50%;bottom:-6px;translate:-50%;padding:2px 12px;border:3px solid var(--ink);border-radius:9px;background:#fff;font-size:22px;font-weight:900;white-space:nowrap;transition:opacity .15s}#ring .front b,#ring .sold b,#ring .back b{opacity:0}
+#ring .jump{animation:none}#ring .jump img{animation:flip .7s ease-in-out!important}@keyframes flip{35%{transform:translateY(-15%) rotateY(200deg)}70%{transform:rotateY(360deg)}82%{transform:rotateY(360deg) scale(1.06,.93)}to{transform:rotateY(360deg)}}
+#market.sale #floor:before{animation:flash .9s}@keyframes flash{20%{opacity:1}}
+#keeper{position:absolute;z-index:22;bottom:-3px;inset-inline-end:max(8px,50cqw - 270px);height:clamp(70px,23cqh,104px);pointer-events:none}
+#says{position:absolute;z-index:23;bottom:7px;inset-inline-end:calc(max(8px,50cqw - 270px) + clamp(52px,17cqh,76px));max-width:230px;margin:0;padding:8px 12px;border:3px solid var(--ink);border-radius:15px;border-end-end-radius:3px;background:#fff;font-size:15px;font-weight:700;line-height:1.3;pointer-events:none;opacity:0;scale:.9;transition:opacity .2s,scale .2s}#says.on{opacity:1;scale:1}
+#tag{position:relative;z-index:5;flex:none;width:min(100% - 20px,480px);margin:0 auto calc(10px + var(--sab));padding:11px 12px 12px;border:4px solid var(--ink);border-radius:20px;background:var(--paper);text-align:center}
+#w-head{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:6px}
+#w-head h3{grid-column:2;margin:0;font:italic 900 25px/1.1 'Dela Gothic One',Rubik,sans-serif}
+#w-head button{grid-row:1;width:46px;height:46px;padding:0;border:3px solid var(--ink);border-radius:13px;background:#ffd23a;display:grid;place-items:center}#w-prev{grid-column:1}#w-next{grid-column:3}
+#w-head svg{width:20px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}[dir=rtl] #w-head svg{scale:-1 1}
+#w-head button[hidden]{display:none}
+#w-kind{display:flex;justify-content:center;gap:8px;margin-top:3px;font-size:14px;font-variant-numeric:tabular-nums}
+#w-note{min-height:59px;margin:5px 4px 9px;font-size:15px;line-height:1.32}
 #w-note small{color:#8a4b12}#w-note small.on{color:#127a4b}
-#market #ware button{display:block;width:calc(100% - 28px);min-height:50px;margin:0 14px;border:3px solid var(--ink);border-radius:13px}
-#market #w-buy{background:#e5342b;color:#fff;font:italic 900 20px/1.2 'Dela Gothic One',Rubik,sans-serif;box-shadow:3px 3px 0 var(--ink)}
-#market #w-buy[aria-disabled=true]{background:#d9c7a3;color:#4c3b33;box-shadow:none}
-#market #ware #w-shut{margin-top:10px;min-height:44px;background:#fff}
-#market button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){#ware>div,.power .new{animation:none}}
+#market #w-buy{display:block;width:100%;min-height:52px;border:3px solid var(--ink);border-radius:13px;background:#e5342b;color:#fff;font:italic 900 20px/1.2 'Dela Gothic One',Rubik,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+#market #w-buy.mine{background:#127a4b}#market #w-buy[aria-disabled=true]{background:#d9c7a3;color:#4c3b33;box-shadow:none}
+#market button:active:not([aria-disabled=true],#ring *){translate:0 2px}
+#tag.none #w-buy,#tag.none #w-kind{display:none}#tag.none #w-note{min-height:0}
+#kept{margin:8px 0 0;font-size:12px;font-weight:500}
+#market button:focus-visible{outline:3px solid #fff;outline-offset:2px}#tag button:focus-visible{outline-color:var(--ink)!important}
+@media (max-height:700px){#kept{display:none}#w-head h3{font-size:21px}#w-note{min-height:54px;margin-block:4px 7px;font-size:14px}#tag{padding-block:8px 9px}#market #w-buy{min-height:46px}}
+@media (prefers-reduced-motion:reduce){#ring *,#market.sale #floor:before,.power .new{animation:none!important}}
 </style>
 <section id="room" aria-labelledby="room-name" hidden><div class="place"><button id="shut" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="room-name">לוקר</h2></div><div id="band"><div id="bars" role="group" aria-label="שדרוגים"></div><div id="slots" role="group" aria-label="ציוד"></div></div><div id="tray"><div id="named"><h3></h3><i class="tier"></i><span></span></div><div id="goods"></div><p id="note" role="status"></p><button id="buy"></button></div></section>
-<section id="market" aria-labelledby="market-name" hidden><div class="place"><button id="market-shut" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="market-name">חנות</h2></div><div id="stall"><div id="front"><i></i><i></i><div id="keep"><img id="keeper" src="menu/guide-hi.webp" alt="קיו"><p id="says" role="status"></p></div></div><div id="shelves"></div><p id="kept"></p></div>
-<div id="ware" role="dialog" aria-modal="true" aria-labelledby="w-name" hidden><div><img id="w-art" alt=""><h3 id="w-name"></h3><i id="w-tier" class="tier"></i><div id="w-note"></div><button id="w-buy"></button><button id="w-shut"></button></div></div></section>
+<section id="market" aria-labelledby="market-name" hidden><div class="place"><button id="market-shut" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="market-name">חנות</h2></div><div id="kinds"></div><div id="floor"><div id="plate"></div><div id="ring"></div><img id="keeper" src="menu/guide-hi.webp" alt="קיו"><p id="says" role="status"></p></div><div id="tag"><div id="w-head"><button id="w-prev" aria-label="הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="w-name" aria-live="polite"></h3><button id="w-next" aria-label="הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="w-kind"><i id="w-tier" class="tier"></i><span id="w-count"></span></div><div id="w-note"></div><button id="w-buy"></button><p id="kept"></p></div></section>
 <dialog id="halt" aria-labelledby="halt-t"><h2 id="halt-t">המשחק נעצר</h2><div id="halt-set"></div><h3>חוזי נינג׳ה</h3><ul id="halt-jobs" class="plaques"></ul><button id="resume">המשך לשחק</button><button id="quit">תפריט ראשי</button><small>היציאה מסיימת את המשחק. המטבעות וההתקדמות בחוזים נשמרים.</small></dialog>
 </main>
 <style>
@@ -1381,7 +1380,7 @@ try {
   };
 
   // Two places. The locker is the ninja's own room, where the player wears, equips and upgrades: it shows everything, grey when it is
-  // not owned. The shop, in market.js, is a stall where things are bought: it holds only what can still be bought
+  // not owned. The shop, in market.js, is a turning stage where things are bought: it holds only what can still be bought
   let tab = 'suit', pick = '', inLocker = true, thumbs = null, trained = ''; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(0, 2.2, 0); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
@@ -1446,7 +1445,7 @@ try {
     pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); if (tab === 'star') { const b = gear.thrower(id, starIn); b.rotation.x = 0.9; b.scale.setScalar(1.35); showG.add(b); }
     goods(); dojo.show(item('suit', tab === 'suit' ? id : using('suit').id), true, 'room', tab === 'sword' ? 'proud' : tab === 'star' ? 'calm' : ''); framed(); $('g-' + id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
-  const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, badge: i => [tierOf(i), T(TIER[tierOf(i)])],
+  const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, calm: calmMotion, badge: i => [tierOf(i), T(TIER[tierOf(i)])],
     buy: (t, x) => {
       wake(); if (has(t, x.id) || coins() < x.price) { refuse('w-buy'); return false; }
       bank.owned.push(t + ':' + x.id); bank.paid[t + ':' + x.id] = x.price; bank[t] = x.id; picked = true; achieve(); store(true); wear(); sfx('buy'); buzz(30); const [bx, by, r] = middle('w-buy'); manga.sfx(bx, r.top - 40, 'ドン!'); manga.shards(bx, by); return true;
