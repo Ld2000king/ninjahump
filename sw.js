@@ -1,6 +1,6 @@
 // Keeps the game playable offline, and quick to open: every file comes from the device first, and is checked against the
 // network behind the scenes for the next visit. A new CACHE name brings a new version in one go together with VERSION in index.html.
-const CACHE = 'ninja-v36-app';
+const CACHE = 'ninja-v37-solo';
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const FILES = [
   'menu/stand-crane.webp', 'menu/stand-dragon.webp', 'menu/stand-eclipse.webp', 'menu/stand-ember.webp', 'menu/stand-gold.webp', 'menu/stand-jade.webp', 'menu/stand-lionheart.webp', 'menu/stand-panda.webp', 'menu/stand-paw.webp', 'menu/stand-rush.webp', 'menu/stand-samurai.webp', 'menu/stand-scarab.webp', 'menu/stand-scout.webp', 'menu/stand-shadow.webp',

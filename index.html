@@ -49,7 +49,7 @@
 <style>
 :root{color-scheme:light;--deep:#123f52;--sun:#ffd9a0;--accent:#e5342b}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:var(--page,100%)}
 body{margin:0;overflow:hidden;background:var(--deep);color:#fff;font:500 16px/1.45 Rubik,Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 main{position:relative;height:100%;overflow:hidden;touch-action:none}
 canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
@@ -161,7 +161,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 // Is this page older than the version saved on the device? VERSION is the CACHE name in sw.js: change both together.
 // The old copy is deleted only once the new one is complete. One reload per version at most
-self.VERSION = 'ninja-v36-app';
+self.VERSION = 'ninja-v37-solo';
+// Opened from the home screen, some iPhones report a page shorter than the screen by the height of the status bar, and leave a strip at the bottom
+if (navigator.standalone) { const fill = () => { const gap = screen.height - innerHeight; document.documentElement.style.setProperty('--page', innerWidth === screen.width && gap > 0 && gap <= 70 ? screen.height + 'px' : '100%'); }; fill(); addEventListener('resize', fill); }
 self.renew = async () => { try {
   const now = (await caches.keys()).filter(k => k.startsWith('ninja-')); if (!now.length || now.includes(VERSION) || sessionStorage.getItem('renewed') === now[0]) return;
   sessionStorage.setItem('renewed', now[0]); location.reload();
@@ -1300,7 +1302,7 @@ try {
     if (trail.visible) { trail.t += dt; const t = Math.max(0, trail.t) / 0.26; trail.position.set(N.position.x, N.position.y + 0.72, N.position.z); trail.rotation.set(0, yaw - 2.6 + t * 1.1, 0.16); trail.material.opacity = trail.t < 0 ? 0 : 0.85 * (1 - t) ; if (t >= 1) trail.visible = false; }
     for (const e of foes) if (e.bite && state !== 'struck') e.bite = Math.max(0, e.bite - dt * 3);
     if (claw.visible) { claw.t += dt; const e = S?.e || cur.e, t = Math.max(0, claw.t) / 0.24; if (e) { claw.position.set(e.root.position.x, 1.05, e.root.position.z); claw.rotation.set(0, e.root.rotation.y - 2.6 + t * 1.1, 0.2); } claw.material.opacity = claw.t < 0 ? 0 : 0.9 * (1 - t); if (t >= 1 || !e) claw.visible = false; }
-    if (state === 'shop') { yaw = dojo.tick(dt, time); showG.rotation.y += dt * 1.1; }
+    if (state === 'shop') { yaw = dojo.tick(dt, time); showG.rotation.y = yaw + (calmMotion ? 0 : Math.sin(time * 1.3) * 0.6); showG.position.y = TOP + 1.05 + (calmMotion ? 0 : Math.sin(time * 1.9) * 0.05); }
     for (const e of foes) if (e.root.visible) {
       const p = e.root.position;
       if (e.dead) { e.v.y -= 13 * dt; p.addScaledVector(e.v, dt); e.root.rotation.x -= dt * 9; if (p.y < -0.6 && e.v.y < 0) { ripple(p.x, p.z, 0.7); splash(p.x, p.z, 26, 3.8); sfx('plop', WORLDS[world].id); free(e); } }
@@ -1385,7 +1387,7 @@ try {
 
   // Two places. The locker is the ninja's own room, where the player wears, equips and upgrades: it shows everything, grey when it is
   // not owned. The shop, in market.js, is a turning stage where things are bought: it holds only what can still be bought
-  let tab = 'suit', pick = '', inLocker = true, thumbs = null, trained = ''; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(0, 2.2, 0); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
+  let tab = 'suit', pick = '', inLocker = true, thumbs = null, trained = ''; const showG = new THREE.Group(), KEYS = { suit: T('לבש'), sword: T('צייד'), star: T('צייד') }; showG.position.set(0, TOP + 1.05, 0); const dojo = createStage(ninja, calmMotion); dojo.home.add(showG);
   const duel = createDuel({ renderer, ninja, boss: id => bosses[id] ||= buildBoss(id), dress: t => gear.tick(t), trophy: party.trophy, calm: calmMotion });
   // The home page shows the first city whose boss is still standing. After the last one the ninja holds the cup
   const nextBoss = () => WORLDS.findIndex((w, i) => i >= conquered() || bank.fresh.includes(w.id)), atHome = () => (!$('panel').hidden || !$('sheet').hidden) && $('panel').dataset.view === 'home';
@@ -1446,7 +1448,9 @@ try {
     buy(on ? T(tab === 'suit' ? 'שחק' : 'בשימוש') : mine ? KEYS[tab] : x.chest ? T('מחכה בתיבות: {world}', { world: WORLDS.find(w => w.id === x.chest).name }) : T('לקנייה בחנות'), on ? tab !== 'suit' : !mine && x.chest);
   };
   const tryOn = id => {
-    pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); if (tab === 'star') { const b = gear.thrower(id, starIn); b.rotation.x = 0.9; b.scale.setScalar(1.35); showG.add(b); }
+    pick = id; wear(tab === 'skill' ? {} : { [tab]: id }); showG.clear(); N.visible = tab !== 'star';
+    // A throwing weapon is shown by itself, facing the player, and every one of them is the same size
+    if (tab === 'star') { const b = gear.thrower(id, starIn), g = new THREE.Group(), box = new THREE.Box3(); b.rotation.x = 1.3; g.add(b); g.updateMatrixWorld(true); box.setFromObject(g); const dim = box.getSize(new THREE.Vector3()), k = Math.min(1.3 / dim.x, 1.5 / dim.y); b.position.sub(box.getCenter(new THREE.Vector3())); g.scale.setScalar(k); showG.add(g); }
     goods(); dojo.show(item('suit', tab === 'suit' ? id : using('suit').id), true, 'room', tab === 'sword' ? 'proud' : tab === 'star' ? 'calm' : ''); framed(); $('g-' + id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
   const market = createMarket({ $, T, goods: SHOP, has, coins, describe, sfx, calm: calmMotion, actor: createActor({ renderer, ninja, sfx, dress: id => { gear.suit(id, CLANS[clanAt]); gear.sword('katana'); }, undress: () => wear() }), badge: i => [tierOf(i), T(TIER[tierOf(i)])],
@@ -1456,7 +1460,7 @@ try {
     }, wear: (t, id) => { sfx('swap'); openRoom(t, id); } });
   const arrive = () => { $('pop').classList.remove('on'); race.on = false; if (state !== 'shop') reset(); state = 'shop'; $('panel').hidden = true; };
   const openRoom = (t = 'suit', id = '') => { arrive(); market.leave(); inLocker = true; tab = t; trained = ''; $('room').hidden = false; if (!thumbs) snap(); dojo.open(N.position.y); tryOn(id || LOOKS_AT(t)); };
-  const leaveRoom = () => { showG.clear(); renderer.domElement.classList.remove('missing'); $('room').hidden = true; dojo.close(); wear(); };
+  const leaveRoom = () => { showG.clear(); N.visible = true; renderer.domElement.classList.remove('missing'); $('room').hidden = true; dojo.close(); wear(); };
   const openShop = (t, id) => { arrive(); if (!$('room').hidden) leaveRoom(); inLocker = false; kept(); market.enter(t, id); };
   const goHome = () => { if (!$('room').hidden) leaveRoom(); market.leave(); home(); yaw = 0; };
   // Menu screens
