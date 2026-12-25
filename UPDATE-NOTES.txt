@@ -1,6 +1,6 @@
 Riverblade - עדכון השבטים והחיות
 גרסה: ninja-v40-clans
-מצב: ממתין לבדיקה. עוד לא מוזג ל-main.
+מצב: מוזג ל-main ועלה לאתר ב-25.12.2026. עוד לא נבדק על אייפון ואנדרואיד אמיתיים.
 
 ========================================
 עברית
@@ -63,7 +63,7 @@ English
 
 Riverblade - the clans and beasts update
 Version: ninja-v40-clans
-Status: waiting to be tested. Not merged into main yet.
+Status: merged into main and live on the site since 2026-12-25. Not yet tested on a real iPhone or Android phone.
 
 What's new
 
