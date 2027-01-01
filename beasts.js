@@ -2,6 +2,9 @@
 // is first needed. All movement of wings, legs and fins happens on the graphics card, in MOVE.
 import * as THREE from 'three';
 
+// What one call takes off a boss, all its blows together, at level l of the dragon move. A boss has 12 to 27 health, so a call is a good
+// push and never the whole fight. The power skill and the sets do not add to it: those are for the ninja's own sword and stars
+export const BITE = { tiger: l => 2.4 + l * 0.48, phoenix: l => 1.8 + l * 0.36, whale: l => 1.2 + l * 0.24 };
 // gain: the word before the number that grows with every level of the dragon move, and show: that number
 // tag: the short name on the button. The four beasts of the clans cost the same; the dragon is not for sale and waits in the chests (RARE in chest.js)
 export const BEASTS = [
@@ -9,7 +12,7 @@ export const BEASTS = [
   { id: 'turtle', name: 'צב הכוכבים', tag: 'צב', price: 2200, note: 'לא נופלים ולא נפגעים. מי שמפספס אבן, הצב תופס אותו', gain: 'שניות של הגנה', show: l => 6 + l },
   { id: 'whale', name: 'לוויתן הירח', tag: 'לוויתן', price: 2200, note: 'גל ענק מביא אליך את כל המטבעות. מול בוס הוא גם פוגע ומחזיר לב', gain: 'מטבעות נוספים בכל גל', show: l => 5 + l * 3 },
   { id: 'phoenix', name: 'עוף החול', tag: 'עוף החול', price: 2200, note: 'יורה כדורי אש על כל האויבים עד 3 שורות ממך. מול בוס כולם פוגעים בו', gain: 'מטבעות נוספים על כל אויב', show: l => 1 + l },
-  { id: 'tiger', name: 'נמר הברק', tag: 'נמר', price: 2200, note: 'מזנק עם ברק מאויב לאויב, עד 5 אויבים. מול בוס: 3 מכות חזקות', gain: 'נזק לבוס', show: l => Math.round((4.2 + l * 1.05) * 10) }
+  { id: 'tiger', name: 'נמר הברק', tag: 'נמר', price: 2200, note: 'מזנק עם ברק מאויב לאויב, עד 5 אויבים. מול בוס: 3 מכות חזקות', gain: 'נזק לבוס', show: l => Math.round(BITE.tiger(l) * 10) }
 ];
 // The head of each beast, for the button that calls it. All in a box of 48 by 48
 export const FACES = {

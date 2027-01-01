@@ -1,7 +1,7 @@
 // What each cosmic beast does when it is called. The river dragon stays in index.html, for it carries the ninja; the others are here.
 // g: what this needs from the game. A call lasts a few seconds, and the player goes on playing meanwhile.
 import * as THREE from 'three';
-import { BEASTS, beast } from './beasts.js';
+import { BEASTS, BITE, beast } from './beasts.js';
 
 const soft = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); }, basic = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity === 1 });
 const FIRE = ['#ffe14a', '#ff9a2e', '#f2542b'], BOLT = ['#fff', '#ffe94a', '#7af0ff'], SEA = ['#fff', '#8fe8ff', '#5cc8ff'], JADE = ['#7ff5c8', '#fff', '#b98aff'];
@@ -36,7 +36,7 @@ export function createCosmic(g) {
         s.list.forEach((e, i) => { if (!s.shots[i] && s.t > 0.8 + i * 0.17) { r.updateMatrixWorld(); s.shots[i] = { e, f: 0, from: r.localToWorld(V().set(0, 1.12, 0.75)) }; balls[i].visible = true; g.sfx('fire'); } });
         s.shots.forEach((q, i) => { if (q.f >= 1) return; const e = q.e, o = balls[i]; if (s.foe) { if (boss() !== s.foe) { q.f = 1; o.visible = false; return; } b.copy(s.foe.root.position); b.y = 1.7; b.x += (i - 1) * 0.4; } else { if (!free(e)) { q.f = 1; o.visible = false; return; } chest(e); }
           q.f = Math.min(1, q.f + dt / 0.36); a.copy(o.position); o.position.lerpVectors(q.from, b, q.f); o.position.y += Math.sin(q.f * Math.PI) * 0.5; if (q.f < 1) o.lookAt(b); o.scale.setScalar(0.8 + Math.sin(t * 40 + i) * 0.08); g.puff(o.position.x, o.position.y, o.position.z, 1, FIRE, 0.6);
-          if (q.f === 1) { o.visible = false; g.quake(0.22); g.sfx('boom'); if (s.foe) g.hurt(0.8 + s.level * 0.25); else hit(e, FIRE, 'נשרף!', g.show('phoenix', s.level)); } });
+          if (q.f === 1) { o.visible = false; g.quake(0.22); g.sfx('boom'); if (s.foe) g.hurt(BITE.phoenix(s.level) / 3); else hit(e, FIRE, 'נשרף!', g.show('phoenix', s.level)); } });
         return off < 1;
       }
     },
@@ -46,7 +46,7 @@ export function createCosmic(g) {
         const r = s.m.root; if (s.t < 0.45) { r.position.copy(s.p); r.rotation.set(-0.12, 0, 0); s.m.pose(t, 0.15); return true; }
         s.leg += dt / s.T;
         if (s.leg >= 1) {
-          if (s.at >= 0 && s.at < s.list.length && !s.done) { const e = s.list[s.at]; if (s.foe ? boss() === s.foe : free(e)) { const c = s.foe ? a.copy(s.foe.root.position).setY(1.6) : a.copy(chest(e)); zap(b.set(c.x + 1, 9, c.z + 1), c); g.quake(0.3); g.sfx('claw'); g.sfx('boom'); if (s.foe) g.hurt(g.show('tiger', s.level) / 30); else hit(e, BOLT, 'הוכה בברק!', 0); } }
+          if (s.at >= 0 && s.at < s.list.length && !s.done) { const e = s.list[s.at]; if (s.foe ? boss() === s.foe : free(e)) { const c = s.foe ? a.copy(s.foe.root.position).setY(1.6) : a.copy(chest(e)); zap(b.set(c.x + 1, 9, c.z + 1), c); g.quake(0.3); g.sfx('claw'); g.sfx('boom'); if (s.foe) g.hurt(BITE.tiger(s.level) / 3); else hit(e, BOLT, 'הוכה בברק!', 0); } }
           s.at++; while (!s.foe && s.at < s.list.length && !free(s.list[s.at])) s.at++; if (s.foe && boss() !== s.foe) s.at = 99;
           if (s.done) return false; s.leg = 0; s.from.copy(r.position); const last = s.at >= s.list.length;
           if (last) { s.done = true; s.to.set(s.from.x * 0.4, TOP, s.from.z + 11); s.T = 0.75; } else { if (s.foe) { const q = s.foe.root.position; s.to.set(q.x + [1.5, -1.5, 0.9][s.at], TOP, q.z + [-0.9, -0.7, -1.4][s.at]); } else { const q = s.list[s.at].root.position; s.to.set(q.x, TOP, q.z - 0.55); } s.T = Math.max(0.26, s.from.distanceTo(s.to) / 17); a.copy(s.from).setY(1.2); if (s.at) zap(a, b.copy(s.to).setY(1.2)); g.sfx('pounce'); }
@@ -72,7 +72,7 @@ export function createCosmic(g) {
         if (k > 0.45 && Math.random() < 0.6) g.puff(r.position.x, r.position.y + 0.8, r.position.z, 1, SEA, 1.6);
         if (!s.down) return true; s.w -= dt * 7.4; const z = s.z + s.w, big = soft((5.8 - s.w) / 1.4) * soft((s.w + 3.4) / 2); wave.position.set(s.x, -0.25, z); sea.t.value = t; wave.scale.set(1, Math.max(0.01, big) * 0.85, 1); wave.children.forEach((m, i) => { if (i) m.position.y = m.userData.y + Math.sin(t * 9 + i) * 0.06; }); g.puff(s.x + (Math.random() - 0.5) * 6, 1.1 * big, z, 1, SEA, 1.8);
         // It reaches the ninja: every coin on the stones comes along
-        if (!s.paid && s.w < 0.6) { s.paid = true; g.sweep(g.show('whale', s.level)); g.puff(N.position.x, 1, N.position.z, 22, SEA, 3.4); g.sfx('splash'); if (s.foe && boss() === s.foe) { g.heal(); g.hurt(1.5 + s.level * 0.4); } }
+        if (!s.paid && s.w < 0.6) { s.paid = true; g.sweep(g.show('whale', s.level)); g.puff(N.position.x, 1, N.position.z, 22, SEA, 3.4); g.sfx('splash'); if (s.foe && boss() === s.foe) { g.heal(); g.hurt(BITE.whale(s.level)); } }
         return s.w > -3.4;
       }
     }
