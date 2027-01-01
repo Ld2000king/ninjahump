@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riverblade · Support</title>
+<meta name="description" content="Riverblade: Support">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header><img src="icons/logo-192.png" alt=""><h1>Riverblade</h1></header>
+<main>
+<nav><a href="?lang=en" data-l="en" lang="en">English</a><a href="?lang=he" data-l="he" lang="he">עברית</a></nav>
+<section id="en" lang="en" dir="ltr">
+<h2>Support</h2>
+<p>Riverblade is a 3D ninja game: leap between river stones, fight bosses and call cosmic beasts.</p>
+<h2>Contact us</h2>
+<p>Found a problem, or have a question or an idea? Write to us:</p>
+<p><a class="mail" dir="ltr" href="mailto:liavdimri15@gmail.com">liavdimri15@gmail.com</a></p>
+<p>When you report a problem, please tell us your device model, your system version and what happened just before it.</p>
+<h2>Common questions</h2>
+<h3>How do I jump?</h3><p>Swipe toward a stone and release. In a boss fight, tap the stone you want to jump to.</p>
+<h3>How do I beat a boss?</h3><p>Stay away from the stones marked in red. When the boss is tired, tap it to strike.</p>
+<h3>How do I change the language?</h3><p>Tap the language button at the top of the home screen.</p>
+<h3>How do I turn off the sound?</h3><p>At the top of the home screen there is one button for all sound and one for music only.</p>
+<h3>Do I need internet?</h3><p>The iPhone app works without internet.</p>
+<h3>Are there real-money purchases?</h3><p>No. Coins are earned only by playing, and there are no ads.</p>
+<h3>Where is my progress saved?</h3><p>Only on your device. Deleting the app also deletes your progress, and we have no way to restore it.</p>
+<p><a href="privacy.html?lang=en">Privacy policy</a></p>
+</section>
+<section id="he" lang="he" dir="rtl">
+<h2>תמיכה</h2>
+<p>Riverblade הוא משחק נינג׳ה בתלת־ממד: קופצים בין אבני הנחל, נלחמים בבוסים ומזמנים חיות קוסמיות.</p>
+<h2>יצירת קשר</h2>
+<p>מצאת תקלה, יש לך שאלה או רעיון? כתוב לנו:</p>
+<p><a class="mail" dir="ltr" href="mailto:liavdimri15@gmail.com">liavdimri15@gmail.com</a></p>
+<p>בדיווח על תקלה כדאי לציין את דגם המכשיר, את גרסת המערכת ומה קרה רגע לפני התקלה.</p>
+<h2>שאלות נפוצות</h2>
+<h3>איך קופצים?</h3><p>מחליקים אצבע לעבר אבן ומשחררים. בקרב מול בוס לוחצים על האבן שרוצים לקפוץ אליה.</p>
+<h3>איך מביסים בוס?</h3><p>מתחמקים מהאבנים המסומנות באדום. כשהבוס מותש, לוחצים עליו כדי לתקוף.</p>
+<h3>איך מחליפים שפה?</h3><p>במסך הראשי לוחצים על הכפתור EN או עב.</p>
+<h3>איך משתיקים את הצליל?</h3><p>בראש המסך הראשי יש כפתור לכל הצלילים וכפתור למוזיקה בלבד.</p>
+<h3>צריך אינטרנט?</h3><p>האפליקציה לאייפון עובדת בלי אינטרנט.</p>
+<h3>יש רכישות בכסף אמיתי?</h3><p>לא. את המטבעות מרוויחים רק במשחק, ואין פרסומות.</p>
+<h3>איפה נשמרת ההתקדמות?</h3><p>במכשיר שלך בלבד. מחיקת האפליקציה מוחקת גם את ההתקדמות, ואין לנו דרך לשחזר אותה.</p>
+<p><a href="privacy.html?lang=he">מדיניות פרטיות</a></p>
+</section>
+</main>
+<script>
+  // One language at a time. Without this script both are shown
+  const asked = new URLSearchParams(location.search).get('lang'), lang = asked === 'he' || asked !== 'en' && /^(he|iw)/.test(navigator.language) ? 'he' : 'en';
+  document.documentElement.classList.add('js'); document.getElementById(lang).classList.add('on'); document.documentElement.lang = lang;
+  document.querySelector(`[data-l=${lang}]`).setAttribute('aria-current', 'true');
+</script>
+</body>
+</html>

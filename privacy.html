@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riverblade · Privacy policy</title>
+<meta name="description" content="Riverblade: Privacy policy">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header><img src="icons/logo-192.png" alt=""><h1>Riverblade</h1></header>
+<main>
+<nav><a href="?lang=en" data-l="en" lang="en">English</a><a href="?lang=he" data-l="he" lang="he">עברית</a></nav>
+<section id="en" lang="en" dir="ltr">
+<h2>Privacy policy</h2>
+<p>Updated January 1, 2027</p>
+<p><b>In short: the Riverblade app does not collect any data about you.</b></p>
+<h2>The iPhone app</h2>
+<ul><li>No sign-up and no account.</li><li>No ads, no tracking and no analytics.</li><li>The game runs from files inside the app and sends no data to us or to anyone else.</li></ul>
+<h2>What is kept on your device</h2>
+<p>Your progress, coins, items, settings and the name you choose to type in your profile are saved only on your device. We cannot access them. To delete them, delete the app.</p>
+<h2>The browser version and these web pages</h2>
+<p>In the browser, progress is also saved on your device. The site is hosted on GitHub Pages, and the browser version loads software files from jsDelivr. As with any website, these services receive technical details such as your IP address, under their own privacy policies: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>.</p>
+<h2>If you write to us</h2>
+<p>If you email us, we use your address and message only to reply to you. You can ask us to delete the conversation.</p>
+<h2>Children</h2>
+<p>The app does not collect data from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we will update this page and the date at the top.</p>
+<h2>Contact</h2><p><a class="mail" dir="ltr" href="mailto:liavdimri15@gmail.com">liavdimri15@gmail.com</a></p>
+<p><a href="support.html?lang=en">Support</a></p>
+</section>
+<section id="he" lang="he" dir="rtl">
+<h2>מדיניות פרטיות</h2>
+<p>עודכן ב־1 בינואר 2027</p>
+<p><b>בקצרה: אפליקציית Riverblade לא אוספת מידע עליך.</b></p>
+<h2>האפליקציה לאייפון</h2>
+<ul><li>אין הרשמה ואין חשבון.</li><li>אין פרסומות, אין כלי מעקב ואין כלי ניתוח שימוש.</li><li>המשחק רץ מקבצים שבתוך האפליקציה, ולא שולח אלינו או לאחרים מידע.</li></ul>
+<h2>מה נשמר במכשיר</h2>
+<p>ההתקדמות, המטבעות, הפריטים, ההגדרות והשם שבחרת להקליד בפרופיל נשמרים במכשיר שלך בלבד. אין לנו גישה אליהם. כדי למחוק אותם, מוחקים את האפליקציה.</p>
+<h2>גרסת הדפדפן ועמודי האתר</h2>
+<p>גם בדפדפן ההתקדמות נשמרת במכשיר. האתר מאוחסן ב־GitHub Pages, וגרסת הדפדפן טוענת קובצי תוכנה מ־jsDelivr. כמו בכל אתר, השירותים האלה מקבלים פרטים טכניים כמו כתובת IP, לפי מדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>.</p>
+<h2>אם כותבים לנו</h2>
+<p>אם תשלח לנו מייל, נשתמש בכתובת ובתוכן שלו רק כדי לענות לך. אפשר לבקש שנמחק את ההתכתבות.</p>
+<h2>ילדים</h2>
+<p>האפליקציה לא אוספת מידע מאף אחד, וגם לא מילדים.</p>
+<h2>שינויים</h2>
+<p>אם המדיניות תשתנה, נעדכן את העמוד הזה ואת התאריך שבראשו.</p>
+<h2>יצירת קשר</h2><p><a class="mail" dir="ltr" href="mailto:liavdimri15@gmail.com">liavdimri15@gmail.com</a></p>
+<p><a href="support.html?lang=he">תמיכה</a></p>
+</section>
+</main>
+<script>
+  // One language at a time. Without this script both are shown
+  const asked = new URLSearchParams(location.search).get('lang'), lang = asked === 'he' || asked !== 'en' && /^(he|iw)/.test(navigator.language) ? 'he' : 'en';
+  document.documentElement.classList.add('js'); document.getElementById(lang).classList.add('on'); document.documentElement.lang = lang;
+  document.querySelector(`[data-l=${lang}]`).setAttribute('aria-current', 'true');
+</script>
+</body>
+</html>
